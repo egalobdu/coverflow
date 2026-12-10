@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090b" />
+  <title>COVERFLOW — 立体淘碟</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23090a0c' stroke='%23f4f0e7' stroke-opacity='.6'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f4f0e7'/%3E%3C/svg%3E" />
+  <meta name="description" content="一个可以翻阅、拿起、端详的 3D 唱片档案。" />
+  <link rel="stylesheet" href="style.css?v=20261209-15" />
+</head>
+<body>
+  <main class="app" id="app">
+    <div class="atmosphere" aria-hidden="true">
+      <div class="wash" id="washA"></div>
+      <div class="wash" id="washB"></div>
+      <div class="orb orb--a"></div>
+      <div class="orb orb--b"></div>
+      <div class="orb orb--c"></div>
+      <div class="shade"></div>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+    </div>
+
+    <canvas id="stage" aria-label="一列可以上下翻阅的 3D 唱片"></canvas>
+
+    <div class="ui-shade" aria-hidden="true"></div>
+
+
+    <div class="ui">
+      <div class="header-overlay">
+        <img class="header-art" src="status-header.png" alt="" aria-hidden="true" width="402" height="106" />
+        <button class="header-hit header-hit--back" id="headerBack" type="button" aria-label="返回"></button>
+        <button class="header-hit header-hit--camera" id="cameraLauncher" type="button" aria-label="相机参数" aria-controls="cameraPanel" aria-expanded="false"></button>
+      </div>
+
+      <img class="collection-art" src="collection-description.png" alt="淘碟箱描述" width="362" height="108" />
+
+      <p class="side-note" aria-hidden="true">轻触 · 提起 · 翻阅</p>
+
+      <nav class="rail" id="rail" aria-hidden="true"></nav>
+
+      <section class="now" aria-live="polite" aria-atomic="true">
+        <div class="now-top">
+          <span class="now-label" id="stateLabel">NOW BROWSING</span>
+          <span class="now-line" aria-hidden="true"></span>
+          <span class="now-side">SIDE A · 12″</span>
+        </div>
+        <h1 class="now-title" id="title">Pilgrimage of the Soul</h1>
+        <p class="now-artist">
+          <span id="artist">MONO</span>
+          <span class="bullet" aria-hidden="true"></span>
+          <span class="now-format">33⅓ RPM</span>
+        </p>
+
+        <div class="bottom-row">
+          <p class="hint">
+            <svg class="drag-icon" viewBox="0 0 12 20" aria-hidden="true">
+              <path d="M6 1v18M2 5l4-4 4 4M2 15l4 4 4-4" />
+            </svg>
+            <span id="hintText">上下滑动 · 轻触唱片</span>
+          </p>
+          <button class="close-btn" id="closeBtn" type="button" aria-label="收起唱片" aria-hidden="true" tabindex="-1">
+            <span>收起</span>
+            <span class="close-x" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <img class="interaction-art" src="interaction-bar.png" alt="唱片互动区" width="322" height="64" />
+    </div>
+
+    <div class="axis-gizmo" id="axisGizmo" aria-hidden="true">
+      <div class="axis-gizmo-head">
+        <span>AXES</span>
+        <em>世界坐标</em>
+      </div>
+      <svg viewBox="0 0 84 84" role="presentation">
+        <defs>
+          <marker id="axisArrowX" viewBox="0 0 6 6" refX="4.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+            <path d="M0 0L6 3L0 6Z" fill="#e8a18e" />
+          </marker>
+          <marker id="axisArrowY" viewBox="0 0 6 6" refX="4.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+            <path d="M0 0L6 3L0 6Z" fill="#b7d59e" />
+          </marker>
+          <marker id="axisArrowZ" viewBox="0 0 6 6" refX="4.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+            <path d="M0 0L6 3L0 6Z" fill="#99b9e8" />
+          </marker>
+        </defs>
+        <circle class="axis-orbit" cx="42" cy="42" r="29" />
+        <line class="axis-line axis-line--x" id="axisLineX" x1="42" y1="42" x2="42" y2="42" marker-end="url(#axisArrowX)" />
+        <line class="axis-line axis-line--y" id="axisLineY" x1="42" y1="42" x2="42" y2="42" marker-end="url(#axisArrowY)" />
+        <line class="axis-line axis-line--z" id="axisLineZ" x1="42" y1="42" x2="42" y2="42" marker-end="url(#axisArrowZ)" />
+        <circle class="axis-origin" cx="42" cy="42" r="1.6" />
+        <circle class="axis-dot axis-dot--x" id="axisDotX" cx="42" cy="42" r="2" />
+        <circle class="axis-dot axis-dot--y" id="axisDotY" cx="42" cy="42" r="2" />
+        <circle class="axis-dot axis-dot--z" id="axisDotZ" cx="42" cy="42" r="2" />
+        <text class="axis-label axis-label--x" id="axisLabelX" x="42" y="42">X</text>
+        <text class="axis-label axis-label--y" id="axisLabelY" x="42" y="42">Y</text>
+        <text class="axis-label axis-label--z" id="axisLabelZ" x="42" y="42">Z</text>
+      </svg>
+      <span class="axis-gizmo-note">圆点 = 朝向镜头</span>
+    </div>
+
+    <aside class="camera-panel" id="cameraPanel" aria-label="相机与唱片参数" aria-hidden="true">
+      <div class="camera-head">
+        <div class="camera-heading">
+          <span class="camera-live" aria-hidden="true"></span>
+          <span>CAMERA</span>
+          <em>手动调整</em>
+        </div>
+        <div class="camera-head-actions">
+          <button class="camera-auto" id="cameraAutoAim" type="button" aria-pressed="false" title="位置改变时自动看向唱片架中心">AUTO AIM</button>
+          <button class="camera-close" id="cameraClose" type="button" aria-label="关闭相机参数面板">×</button>
+        </div>
+      </div>
+
+      <div class="camera-columns">
+        <fieldset class="camera-group">
+          <legend>POSITION <span>世界坐标</span></legend>
+          <div class="camera-row">
+            <span class="camera-axis">X</span>
+            <input class="camera-range" type="range" min="-10" max="10" step="0.01" data-kind="position" data-axis="x" aria-label="相机位置 X" />
+            <input class="camera-number" type="number" min="-10" max="10" step="0.01" inputmode="decimal" data-kind="position" data-axis="x" aria-label="相机位置 X 数值" />
+          </div>
+          <div class="camera-row">
+            <span class="camera-axis">Y</span>
+            <input class="camera-range" type="range" min="0" max="14" step="0.01" data-kind="position" data-axis="y" aria-label="相机位置 Y" />
+            <input class="camera-number" type="number" min="0" max="14" step="0.01" inputmode="decimal" data-kind="position" data-axis="y" aria-label="相机位置 Y 数值" />
+          </div>
+          <div class="camera-row">
+            <span class="camera-axis">Z</span>
+            <input class="camera-range" type="range" min="0.5" max="18" step="0.01" data-kind="position" data-axis="z" aria-label="相机位置 Z" />
+            <input class="camera-number" type="number" min="0.5" max="18" step="0.01" inputmode="decimal" data-kind="position" data-axis="z" aria-label="相机位置 Z 数值" />
+          </div>
+        </fieldset>
+
+        <fieldset class="camera-group">
+          <legend>ROTATION <span>角度 DEG</span></legend>
+          <div class="camera-row">
+            <span class="camera-axis">X</span>
+            <input class="camera-range" type="range" min="-180" max="180" step="1" data-kind="rotation" data-axis="x" aria-label="相机旋转 X" />
+            <input class="camera-number" type="number" min="-180" max="180" step="0.1" inputmode="decimal" data-kind="rotation" data-axis="x" aria-label="相机旋转 X 数值" />
+          </div>
+          <div class="camera-row">
+            <span class="camera-axis">Y</span>
+            <input class="camera-range" type="range" min="-180" max="180" step="1" data-kind="rotation" data-axis="y" aria-label="相机旋转 Y" />
+            <input class="camera-number" type="number" min="-180" max="180" step="0.1" inputmode="decimal" data-kind="rotation" data-axis="y" aria-label="相机旋转 Y 数值" />
+          </div>
+          <div class="camera-row">
+            <span class="camera-axis">Z</span>
+            <input class="camera-range" type="range" min="-180" max="180" step="1" data-kind="rotation" data-axis="z" aria-label="相机旋转 Z" />
+            <input class="camera-number" type="number" min="-180" max="180" step="0.1" inputmode="decimal" data-kind="rotation" data-axis="z" aria-label="相机旋转 Z 数值" />
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="camera-layout-grid">
+        <div class="camera-shelf">
+          <span class="camera-shelf-label">间距</span>
+          <input class="camera-range" type="range" min="0.5" max="3" step="0.01" data-kind="layout" data-axis="spacing" aria-label="唱片之间的间距" />
+          <input class="camera-number" type="number" min="0.5" max="3" step="0.01" inputmode="decimal" data-kind="layout" data-axis="spacing" aria-label="唱片之间的间距数值" />
+        </div>
+        <div class="camera-shelf">
+          <span class="camera-shelf-label">厚度</span>
+          <input class="camera-range" type="range" min="0.02" max="0.35" step="0.01" data-kind="layout" data-axis="thickness" aria-label="唱片厚度" />
+          <input class="camera-number" type="number" min="0.02" max="0.35" step="0.01" inputmode="decimal" data-kind="layout" data-axis="thickness" aria-label="唱片厚度数值" />
+        </div>
+        <div class="camera-shelf">
+          <span class="camera-shelf-label">上半 X°</span>
+          <input class="camera-range" type="range" min="-180" max="180" step="1" data-kind="layout" data-axis="tiltUpper" aria-label="屏幕上半部分唱片的X轴倾角" />
+          <input class="camera-number" type="number" min="-180" max="180" step="0.1" inputmode="decimal" data-kind="layout" data-axis="tiltUpper" aria-label="屏幕上半部分唱片的X轴倾角数值" />
+        </div>
+        <div class="camera-shelf">
+          <span class="camera-shelf-label">下半 X°</span>
+          <input class="camera-range" type="range" min="-180" max="180" step="1" data-kind="layout" data-axis="tiltLower" aria-label="屏幕下半部分唱片的X轴倾角" />
+          <input class="camera-number" type="number" min="-180" max="180" step="0.1" inputmode="decimal" data-kind="layout" data-axis="tiltLower" aria-label="屏幕下半部分唱片的X轴倾角数值" />
+        </div>
+      </div>
+
+      <div class="camera-foot">
+        <span class="camera-status" id="cameraStatus">拖动即生效 · 选中唱片始终居中</span>
+        <div class="camera-actions">
+          <button class="camera-action" id="cameraReset" type="button">RESET</button>
+          <button class="camera-action camera-action--primary" id="cameraCopy" type="button">复制参数</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="loader" id="loader">
+      <div class="loader-inner">
+        <div class="loader-disc" aria-hidden="true"><i></i></div>
+        <p class="loader-name">COVERFLOW</p>
+        <p class="loader-copy">正在整理唱片档案</p>
+        <div class="loader-meter" aria-hidden="true"><i id="loaderBar"></i></div>
+        <p class="loader-count"><span id="loaderNumber">00</span><span> / 16</span></p>
+      </div>
+    </div>
+
+    <p class="fallback" id="fallback" hidden>这个浏览器暂时无法开启 3D 唱片架。<br />请使用支持 WebGL 的浏览器再试一次。</p>
+  </main>
+
+  <noscript>
+    <p class="noscript">请开启 JavaScript，才能翻阅这列唱片。</p>
+  </noscript>
+
+  <script type="module" src="app.js?v=20261209-15"></script>
+</body>
+</html>
