@@ -112,7 +112,106 @@ const ALBUMS = [
     artist: "奇怪的日子",
     description: "暮色里的站台，人群与城市一起被酿成一杯温热的旧日时光。",
   },
+ ];
+
+const BOX1_ALBUMS = [
+  {
+    file: "box1-1.jpg",
+    title: "1965–1969",
+    artist: "The Velvet Underground",
+    description:
+      "香蕉、工厂与地下纽约，Lo-Fi 的粗粝里长出一整条另类摇滚的谱系。",
+  },
+  {
+    file: "box1-2.jpeg",
+    title: "冀西南林路行",
+    artist: "万能青年旅店",
+    description:
+      "太行山下的时代切片，铜管与吉他一起在雾里缓缓轰鸣。",
+  },
+  {
+    file: "box1-3.jpg",
+    title: "In the Court of the Crimson King",
+    artist: "King Crimson",
+    description:
+      "红黄撞色的前卫摇滚宣言，长笛、梅隆琴与不安的宫廷。",
+  },
+  {
+    file: "box1-4.jpg",
+    title: "The Bends",
+    artist: "Radiohead",
+    description:
+      "英伦摇滚的另一种忧郁，吉他在失真与脆弱之间轻轻下坠。",
+  },
+  {
+    file: "box1-5.jpg",
+    title: "Black Ice",
+    artist: "AC/DC",
+    description:
+      "黑冰上的高压电流，老派硬摇滚的 riff 一如既往直接。",
+  },
+  {
+    file: "box1-6.jpg",
+    title: "Drones",
+    artist: "Muse",
+    description:
+      "关于无人机、控制与反抗的概念专辑，合唱与失真一起升空。",
+  },
 ];
+
+const BOX3_ALBUMS = [
+  {
+    file: "box3-1.jpg",
+    title: "So Tonight That I Might See",
+    artist: "Mazzy Star",
+    description:
+      "紫色绒面上的迷幻民谣，Hope Sandoval 的声音像一场缓慢的梦。",
+  },
+  {
+    file: "box3-2.jpg",
+    title: "Doppler Shift",
+    artist: "SHAO",
+    description:
+      "菱形声场里的电子脉冲，SHAO 用合成器描出多普勒频移的冷光。",
+  },
+  {
+    file: "box3-3.jpeg",
+    title: "Chopin: The Nocturnes",
+    artist: "Arthur Rubinstein",
+    description:
+      "鲁宾斯坦指尖下的肖邦夜曲，黑白琴键里流动着旧时代的呼吸。",
+  },
+  {
+    file: "box3-4.jpeg",
+    title: "The Evpatoria Report",
+    artist: "The Evpatoria Report",
+    description:
+      "后摇滚的深空信号，缓慢的器乐段落在黑暗里持续发亮。",
+  },
+  {
+    file: "box3-5.jpeg",
+    title: "平等路",
+    artist: "野孩子",
+    description:
+      "河酒吧时代的民谣底色，野孩子把西北的风唱进了城市的夜。",
+  },
+  {
+    file: "box3-6.png",
+    title: "x",
+    artist: "Ed Sheeran",
+    description:
+      "绿色叉号与乘法符号，流行吉他被折进一张轻快的专辑里。",
+  },
+  {
+    file: "box3-7.jpg",
+    title: "Wet Leg",
+    artist: "Wet Leg",
+    description:
+      "岛上的新浪潮玩笑，两个女孩用贝斯和冷幽默拆解摇滚。",
+  },
+];
+
+const ALL_ALBUMS = [...ALBUMS, ...BOX1_ALBUMS, ...BOX3_ALBUMS];
 
 /* ── tuning ─────────────────────────────────────────────────── */
 
@@ -133,7 +232,7 @@ const REST_TILT = -Math.PI / 2 + 0.045; // sleeves rest flat, just lifted toward
 const REST_YAW = 0.085;
 const DEFAULT_TILT_UPPER = 85; // degrees
 const DEFAULT_TILT_LOWER = 95; // degrees
-const INITIAL_INDEX = 15;
+const INITIAL_INDEX = 0;
 
 let tiltUpper = DEFAULT_TILT_UPPER;
 let tiltLower = DEFAULT_TILT_LOWER;
@@ -173,6 +272,7 @@ const orbEls = [
   document.querySelector(".orb--c"),
 ];
 const rail = document.getElementById("rail");
+const crateLayer = document.getElementById("crateLayer");
 const titleEl = document.getElementById("title");
 const artistEl = document.getElementById("artist");
 const stateLabel = document.getElementById("stateLabel");
@@ -188,7 +288,7 @@ const easeInOutCubic = (t) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 document.querySelector(".loader-count span:last-child").textContent =
-  ` / ${pad(ALBUMS.length)}`;
+  ` / ${pad(ALL_ALBUMS.length)}`;
 loaderNumber.textContent = "00";
 
 headerBack?.addEventListener("click", () => {
@@ -448,7 +548,7 @@ async function init() {
     const clickableMeshes = [];
     let loadedCount = 0;
 
-    const jobs = ALBUMS.map(async (album, rawIndex) => {
+    const jobs = ALL_ALBUMS.map(async (album, rawIndex) => {
       try {
         const record = await createRecord({
           album,
@@ -465,7 +565,7 @@ async function init() {
       } finally {
         loadedCount += 1;
         loaderNumber.textContent = pad(loadedCount);
-        loaderBar.style.transform = `scaleX(${loadedCount / ALBUMS.length})`;
+        loaderBar.style.transform = `scaleX(${loadedCount / ALL_ALBUMS.length})`;
       }
     });
 
@@ -489,6 +589,51 @@ async function init() {
 
     document.querySelector(".loader-count span:last-child").textContent =
       ` / ${pad(records.length)}`;
+
+    const allRecords = records.slice();
+    const centerStart = 0;
+    const box1Start = ALBUMS.length;
+    const box3Start = ALBUMS.length + BOX1_ALBUMS.length;
+    const sequences = [
+      {
+        id: 0,
+        records: allRecords.slice(box1Start, box3Start),
+      },
+      {
+        id: 1,
+        records: allRecords.slice(centerStart, box1Start),
+      },
+      {
+        id: 2,
+        records: allRecords.slice(box3Start),
+      },
+    ];
+    const initialSequence = 1;
+    const initialActive = sequences[initialSequence].records;
+
+    // `records` and `clickableMeshes` are the mutable views used by all
+    // interaction and layout code; only the active crate's sequence is in
+    // these arrays at any time.
+    records.splice(0, records.length, ...initialActive);
+    clickableMeshes.splice(
+      0,
+      clickableMeshes.length,
+      ...initialActive.map((record) => record.mesh),
+    );
+    initialActive.forEach((record, index) => {
+      record.index = index;
+    });
+    const initialActiveSet = new Set(initialActive);
+    for (const record of allRecords) {
+      if (initialActiveSet.has(record)) continue;
+      record.group.visible = false;
+      record.storyOn = false;
+      record.storyMix = 0;
+      record.storyMaterial.opacity = 0;
+      record.storyMesh.visible = false;
+      record.glow.visible = false;
+      record.glowMaterial.opacity = 0;
+    }
     buildRail(records.length);
 
     const initialIndex = clamp(INITIAL_INDEX, 0, records.length - 1);
@@ -502,6 +647,9 @@ async function init() {
       paging: false,
       pagingPhase: "idle",
       pageMotion: null,
+      boxActive: initialSequence,
+      boxTransition: null,
+      updateBoxTransition: null,
     };
 
     resize();
@@ -516,12 +664,19 @@ async function init() {
     resizeObserver.observe(app);
     window.addEventListener("resize", resize, { passive: true });
 
-    bindInteractions({ records, clickableMeshes, camera, state });
-    setupCameraPanel(camera, records);
+    bindInteractions({
+      records,
+      clickableMeshes,
+      camera,
+      state,
+      allRecords,
+      sequences,
+    });
+    setupCameraPanel(camera, allRecords);
 
-    // Open the archive on the last record, already lifted.
+    // Open the active crate on its first record, already lifted.
     if (records.length > 0 && window.coverflow) {
-      window.coverflow.select(records.length - 1);
+      window.coverflow.select(0);
     }
 
     let elapsed = 0;
@@ -535,14 +690,21 @@ async function init() {
       if (dt <= 0) return;
       elapsed += dt;
 
-      updateShelf({
-        records,
-        state,
-        camera,
-        dt,
-        time: elapsed,
-        onFocusChange: (index) => setFocus(index, records),
-      });
+      if (state.boxTransition) {
+        if (state.updateBoxTransition) {
+          state.updateBoxTransition(now, dt, elapsed);
+        }
+        updateDust(dt, elapsed);
+      } else {
+        updateShelf({
+          records,
+          state,
+          camera,
+          dt,
+          time: elapsed,
+          onFocusChange: (index) => setFocus(index, records),
+        });
+      }
 
       if (app.classList.contains("is-camera-open")) {
         updateAxisGizmo(camera);
@@ -650,7 +812,14 @@ async function init() {
       }
     }
 
-    function bindInteractions({ records, clickableMeshes, camera, state }) {
+    function bindInteractions({
+      records,
+      clickableMeshes,
+      camera,
+      state,
+      allRecords,
+      sequences,
+    }) {
       const raycaster = new THREE.Raycaster();
       const ndc = new THREE.Vector2();
 
@@ -835,6 +1004,573 @@ async function init() {
         return true;
       };
 
+      /* ── neighbouring record crates ───────────────────────── */
+
+      const BOX_COLLAPSE_MS = 480;
+      const BOX_CARRY_MS = 380;
+      const BOX_OPEN_MS = 1120;
+      const BOX_OPEN_ROTATE_MS = 430;
+      const BOX_OPEN_FADE_START = 300;
+      const BOX_OPEN_FADE_MS = 340;
+      const BOX_OPEN_SPREAD_START = 260;
+      const BOX_COMPACT_SCALE = 0.48;
+      const CRATE_HALF_W = 88;
+
+      const smoothStep = (edge0, edge1, value) => {
+        const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+      const lerpNumber = (a, b, t) => a + (b - a) * t;
+
+      const getCrateGeometry = () => {
+        const width = app.clientWidth;
+        const height = app.clientHeight;
+        const peek = 33;
+        return {
+          width,
+          height,
+          centerX: width / 2,
+          centerY: height / 2,
+          leftX: -CRATE_HALF_W + peek,
+          rightX: width + CRATE_HALF_W - peek,
+          sideY: height * 0.54,
+        };
+      };
+
+      const setCratePose = (el, pose) => {
+        if (!el) return;
+        const {
+          x = 0,
+          y = 0,
+          rx = 0,
+          ry = 0,
+          scale = 1,
+          opacity = 1,
+        } = pose;
+        el.style.opacity = String(clamp(opacity, 0, 1));
+        el.style.transform =
+          `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) ` +
+          `translate(-50%, -50%) perspective(1000px) ` +
+          `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) ` +
+          `scale(${scale.toFixed(4)})`;
+      };
+
+      const crates = sequences.map((sequence) => {
+        const el = document.createElement("div");
+        el.className = "crate-box";
+        el.dataset.sequence = String(sequence.id);
+
+        const covers = document.createElement("div");
+        covers.className = "crate-covers";
+        const preview = sequence.records.slice(0, 4);
+        [...preview].reverse().forEach((record) => {
+          const cover = document.createElement("div");
+          cover.className = "crate-cover";
+          const img = document.createElement("img");
+          img.alt = "";
+          img.draggable = false;
+          img.src = encodeURI(record.album.file);
+          cover.appendChild(img);
+          covers.appendChild(cover);
+        });
+
+        const glass = document.createElement("div");
+        glass.className = "crate-glass";
+        el.append(covers, glass);
+        crateLayer?.appendChild(el);
+        return el;
+      });
+
+      const applyNormalCrates = (activeSequence) => {
+        const g = getCrateGeometry();
+        const left = (activeSequence + 2) % 3;
+        const right = (activeSequence + 1) % 3;
+        crates.forEach((el, id) => {
+          if (id === left) {
+            setCratePose(el, {
+              x: g.leftX,
+              y: g.sideY,
+              rx: 2,
+              ry: 14,
+              scale: 0.96,
+              opacity: 1,
+            });
+          } else if (id === right) {
+            setCratePose(el, {
+              x: g.rightX,
+              y: g.sideY,
+              rx: 2,
+              ry: -14,
+              scale: 0.96,
+              opacity: 1,
+            });
+          } else {
+            setCratePose(el, {
+              x: g.centerX,
+              y: g.centerY,
+              rx: 0,
+              ry: 0,
+              scale: 1,
+              opacity: 0,
+            });
+          }
+        });
+      };
+
+      applyNormalCrates(state.boxActive ?? 1);
+      window.addEventListener(
+        "resize",
+        () => {
+          if (!state.boxTransition) {
+            applyNormalCrates(state.boxActive ?? 1);
+          }
+        },
+        { passive: true },
+      );
+
+      const compactOffset = (pose, index) =>
+        new THREE.Vector3(
+          0,
+          0.02 * Math.min(index, 3),
+          -0.028 * index,
+        ).applyQuaternion(pose.quaternion);
+
+      const targetFinalPose = (index, centerPose) => {
+        if (index === 0) {
+          return {
+            position: centerPose.position.clone(),
+            quaternion: centerPose.quaternion.clone(),
+            scale: 1,
+          };
+        }
+        const tilt = THREE.MathUtils.degToRad(tiltLower);
+        return {
+          position: new THREE.Vector3(
+            0,
+            shelfCenterY - index * shelfPitch + NEIGHBOR_PULL,
+            -Math.min(index, 4) * 0.024,
+          ),
+          quaternion: new THREE.Quaternion().setFromEuler(
+            new THREE.Euler(tilt, REST_YAW, 0, "YXZ"),
+          ),
+          scale: 1 - Math.min(index, 3) * 0.012,
+        };
+      };
+
+      const finalizeBoxTransition = (transition) => {
+        const toSeq = transition.toSeq;
+        const activeList = sequences[toSeq].records;
+
+        records.splice(0, records.length, ...activeList);
+        clickableMeshes.splice(
+          0,
+          clickableMeshes.length,
+          ...activeList.map((record) => record.mesh),
+        );
+        activeList.forEach((record, index) => {
+          record.index = index;
+        });
+        buildRail(activeList.length);
+
+        const activeSet = new Set(activeList);
+        for (const record of allRecords) {
+          record.glow.visible = false;
+          record.glowMaterial.opacity = 0;
+          if (activeSet.has(record)) {
+            record.group.visible = true;
+          } else {
+            record.group.visible = false;
+            record.storyOn = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+          }
+        }
+
+        activeList.forEach((record, index) => {
+          if (index === 0) {
+            record.dim = 0;
+            record.storyOn = false; // setSelected() turns it back on just below
+            for (const material of record.materials) {
+              material.color.setScalar(1);
+            }
+          } else {
+            record.dim = 1;
+            record.tiltCurrent = THREE.MathUtils.degToRad(tiltLower);
+            record.storyOn = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+            for (const material of record.materials) {
+              material.color.setScalar(0.5);
+            }
+          }
+        });
+
+        state.selected = -1;
+        state.scroll = 0;
+        state.scrollTarget = 0;
+        state.focus = 0;
+        state.scrollVelocity = 0;
+        state.paging = false;
+        state.pagingPhase = "idle";
+        state.pageMotion = null;
+        state.boxActive = toSeq;
+        state.boxTransition = null;
+        window.clearTimeout(pagePhaseTimer);
+        window.clearTimeout(pageEndTimer);
+
+        applyNormalCrates(toSeq);
+        setSelected(0);
+      };
+
+      const updateBoxTransition = (now, dt, time) => {
+        const transition = state.boxTransition;
+        if (!transition) return;
+
+        const elapsed = now - transition.start;
+        const g = getCrateGeometry();
+        const centerPose = transition.centerPose;
+        const fromEl = crates[transition.fromSeq];
+        const toEl = crates[transition.toSeq];
+        const thirdEl = crates[transition.thirdSeq];
+
+        const incoming =
+          transition.swipeDir > 0
+            ? { x: g.rightX, ry: -14 }
+            : { x: g.leftX, ry: 14 };
+        const outgoing =
+          transition.swipeDir > 0
+            ? { x: g.leftX, ry: 14 }
+            : { x: g.rightX, ry: -14 };
+        const thirdOld =
+          transition.swipeDir > 0
+            ? { x: g.leftX, ry: 14 }
+            : { x: g.rightX, ry: -14 };
+        const thirdNew =
+          transition.swipeDir > 0
+            ? { x: g.rightX, ry: -14 }
+            : { x: g.leftX, ry: 14 };
+
+        // 1 — collapse the active sequence into its crate
+        if (elapsed < BOX_COLLAPSE_MS) {
+          const raw = clamp(elapsed / BOX_COLLAPSE_MS, 0, 1);
+          const progress = easeInOutCubic(raw);
+          const storyFade =
+            1 - clamp(elapsed / (BOX_COLLAPSE_MS * 0.5), 0, 1);
+
+          for (const item of transition.fromData) {
+            const record = item.record;
+            record.group.visible = true;
+            record.group.position.lerpVectors(
+              item.fromPosition,
+              item.toPosition,
+              progress,
+            );
+            record.group.quaternion
+              .copy(item.fromQuaternion)
+              .slerp(item.toQuaternion, progress);
+            record.group.scale.setScalar(
+              lerpNumber(item.fromScale, item.toScale, progress),
+            );
+            const opacity = item.fromStory * storyFade;
+            record.storyMix = opacity;
+            record.storyMaterial.opacity = opacity;
+            record.storyMesh.visible = opacity > 0.002;
+          }
+
+          const appear = smoothStep(0.68, 1, raw);
+          setCratePose(fromEl, {
+            x: g.centerX,
+            y: g.centerY,
+            rx: 0,
+            ry: 0,
+            scale: 0.98,
+            opacity: appear,
+          });
+          setCratePose(toEl, {
+            x: incoming.x,
+            y: g.sideY,
+            rx: 2,
+            ry: incoming.ry,
+            scale: 0.96,
+            opacity: 1,
+          });
+          setCratePose(thirdEl, {
+            x: thirdOld.x,
+            y: g.sideY,
+            rx: 2,
+            ry: thirdOld.ry,
+            scale: 0.96,
+            opacity: 1,
+          });
+          return;
+        }
+
+        if (!transition.collapsed) {
+          transition.collapsed = true;
+          for (const item of transition.fromData) {
+            const record = item.record;
+            record.group.visible = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+          }
+        }
+
+        // 2 — shift the three crates around the carousel
+        if (elapsed < BOX_COLLAPSE_MS + BOX_CARRY_MS) {
+          const raw = clamp(
+            (elapsed - BOX_COLLAPSE_MS) / BOX_CARRY_MS,
+            0,
+            1,
+          );
+          const progress = easeInOutCubic(raw);
+
+          setCratePose(fromEl, {
+            x: lerpNumber(g.centerX, outgoing.x, progress),
+            y: lerpNumber(g.centerY, g.sideY, progress),
+            rx: 2 * progress,
+            ry: outgoing.ry * progress,
+            scale: lerpNumber(0.98, 0.96, progress),
+            opacity: 1,
+          });
+          setCratePose(toEl, {
+            x: lerpNumber(incoming.x, g.centerX, progress),
+            y: lerpNumber(g.sideY, g.centerY, progress),
+            rx: 2 * (1 - progress),
+            ry: incoming.ry * (1 - progress),
+            scale: lerpNumber(0.96, 1, progress),
+            opacity: 1,
+          });
+          if (raw < 0.5) {
+            setCratePose(thirdEl, {
+              x: thirdOld.x,
+              y: g.sideY,
+              rx: 2,
+              ry: thirdOld.ry,
+              scale: 0.96,
+              opacity: 1 - raw / 0.5,
+            });
+          } else {
+            setCratePose(thirdEl, {
+              x: thirdNew.x,
+              y: g.sideY,
+              rx: 2,
+              ry: thirdNew.ry,
+              scale: 0.96,
+              opacity: (raw - 0.5) / 0.5,
+            });
+          }
+          return;
+        }
+
+        // 3 — rotate the incoming crate to the top-down view, fade it,
+        // then let its records spread into the shelf sequence.
+        if (!transition.openStarted) {
+          transition.openStarted = true;
+          for (const item of transition.toData) {
+            const record = item.record;
+            record.group.visible = true;
+            record.storyOn = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+            record.dim = 0;
+            record.glowMix = 0;
+            record.glow.visible = false;
+            record.glowMaterial.opacity = 0;
+            for (const material of record.materials) {
+              material.color.setScalar(1);
+            }
+            record.group.position.copy(item.fromPosition);
+            record.group.quaternion.copy(item.fromQuaternion);
+            record.group.scale.setScalar(item.fromScale);
+          }
+        }
+
+        const openElapsed = elapsed - BOX_COLLAPSE_MS - BOX_CARRY_MS;
+        const openRaw = clamp(openElapsed / BOX_OPEN_MS, 0, 1);
+
+        const rotateRaw = clamp(openElapsed / BOX_OPEN_ROTATE_MS, 0, 1);
+        const rotateProgress = easeInOutCubic(rotateRaw);
+        const boxRx = 68 * rotateProgress;
+        const boxScale = 1 + 0.07 * rotateProgress;
+        const fadeProgress = smoothStep(
+          BOX_OPEN_FADE_START,
+          BOX_OPEN_FADE_START + BOX_OPEN_FADE_MS,
+          openElapsed,
+        );
+
+        setCratePose(toEl, {
+          x: g.centerX,
+          y: g.centerY,
+          rx: boxRx,
+          ry: 0,
+          scale: boxScale,
+          opacity: 1 - fadeProgress,
+        });
+        setCratePose(fromEl, {
+          x: outgoing.x,
+          y: g.sideY,
+          rx: 2,
+          ry: outgoing.ry,
+          scale: 0.96,
+          opacity: 1,
+        });
+        setCratePose(thirdEl, {
+          x: thirdNew.x,
+          y: g.sideY,
+          rx: 2,
+          ry: thirdNew.ry,
+          scale: 0.96,
+          opacity: 1,
+        });
+
+        const spreadRaw = clamp(
+          (openElapsed - BOX_OPEN_SPREAD_START) /
+            (BOX_OPEN_MS - BOX_OPEN_SPREAD_START),
+          0,
+          1,
+        );
+        const spreadProgress = easeInOutCubic(spreadRaw);
+        const storyProgress = smoothStep(0.55, 1, spreadRaw);
+        const dimProgress = smoothStep(0.25, 0.9, spreadRaw);
+
+        for (const item of transition.toData) {
+          const record = item.record;
+          record.group.position.lerpVectors(
+            item.fromPosition,
+            item.toPosition,
+            spreadProgress,
+          );
+          record.group.quaternion
+            .copy(item.fromQuaternion)
+            .slerp(item.toQuaternion, spreadProgress);
+          record.group.scale.setScalar(
+            lerpNumber(item.fromScale, item.toScale, spreadProgress),
+          );
+
+          if (item.index === 0) {
+            record.storyMix = storyProgress;
+            record.storyMaterial.opacity = storyProgress;
+            record.storyMesh.visible = storyProgress > 0.002;
+            for (const material of record.materials) {
+              material.color.setScalar(1);
+            }
+            record.dim = 0;
+          } else {
+            const shade = 1 - 0.5 * dimProgress;
+            for (const material of record.materials) {
+              material.color.setScalar(shade);
+            }
+            record.dim = dimProgress;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+          }
+        }
+
+        if (openRaw >= 1) {
+          finalizeBoxTransition(transition);
+        }
+      };
+
+      state.updateBoxTransition = updateBoxTransition;
+
+      const startBoxSwipe = (swipeDir) => {
+        if (!state.ready || state.boxTransition || state.paging) return false;
+        const fromSeq = state.boxActive;
+        const toSeq = (fromSeq + swipeDir + 3) % 3;
+        if (toSeq === fromSeq) return false;
+
+        const fromSequence = sequences[fromSeq];
+        const toSequence = sequences[toSeq];
+        if (
+          !fromSequence ||
+          !toSequence ||
+          !fromSequence.records.length ||
+          !toSequence.records.length
+        ) {
+          return false;
+        }
+
+        const now = performance.now();
+        const centerPose = selectedTargetPose();
+
+        const fromData = fromSequence.records.map((record, index) => {
+          const offset = compactOffset(centerPose, index);
+          const stackIndex = Math.min(index, 3);
+          return {
+            record,
+            index,
+            fromPosition: record.group.position.clone(),
+            fromQuaternion: record.group.quaternion.clone(),
+            fromScale: record.group.scale.x,
+            fromStory: record.storyMix || 0,
+            toPosition: centerPose.position.clone().add(offset),
+            toQuaternion: centerPose.quaternion.clone(),
+            toScale:
+              index < 4
+                ? BOX_COMPACT_SCALE * (1 - 0.012 * stackIndex)
+                : 0.05,
+          };
+        });
+
+        const toData = toSequence.records.map((record, index) => {
+          const offset = compactOffset(centerPose, index);
+          const stackIndex = Math.min(index, 3);
+          const finalPose = targetFinalPose(index, centerPose);
+          return {
+            record,
+            index,
+            fromPosition: centerPose.position.clone().add(offset),
+            fromQuaternion: centerPose.quaternion.clone(),
+            fromScale: BOX_COMPACT_SCALE * (1 - 0.012 * stackIndex),
+            toPosition: finalPose.position,
+            toQuaternion: finalPose.quaternion,
+            toScale: finalPose.scale,
+          };
+        });
+
+        for (const record of fromSequence.records) {
+          record.storyOn = false;
+        }
+
+        window.clearTimeout(pagePhaseTimer);
+        window.clearTimeout(pageEndTimer);
+        state.paging = true;
+        state.pagingPhase = "box";
+        state.boxTransition = {
+          start: now,
+          swipeDir,
+          fromSeq,
+          toSeq,
+          thirdSeq: 3 - fromSeq - toSeq,
+          fromData,
+          toData,
+          centerPose: {
+            position: centerPose.position.clone(),
+            quaternion: centerPose.quaternion.clone(),
+          },
+          collapseEnd: now + BOX_COLLAPSE_MS,
+          carryEnd: now + BOX_COLLAPSE_MS + BOX_CARRY_MS,
+          openEnd: now + BOX_COLLAPSE_MS + BOX_CARRY_MS + BOX_OPEN_MS,
+          collapsed: false,
+          openStarted: false,
+        };
+
+        if (
+          state.ready &&
+          typeof navigator.vibrate === "function" &&
+          !reducedMotion
+        ) {
+          navigator.vibrate(8);
+        }
+        return true;
+      };
+
+
       const pickRecord = (clientX, clientY) => {
         const rect = canvas.getBoundingClientRect();
         ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
@@ -974,7 +1710,7 @@ async function init() {
       };
 
       const onPointerDown = (event) => {
-        if (!state.ready) return;
+        if (!state.ready || state.boxTransition) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
         if (activePointer !== null) return;
 
@@ -1018,6 +1754,9 @@ async function init() {
 
         if (!isDragging) return;
 
+        // A horizontal drag is reserved for switching record crates.
+        if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.15) return;
+
         const dt = Math.max(now - pointerLast.t, 1);
         dragVelocity = (event.clientY - pointerLast.y) / dt;
         pointerLast = { x: event.clientX, y: event.clientY, t: now };
@@ -1041,9 +1780,13 @@ async function init() {
         isDragging = false;
 
         if (wasSelectedGesture) {
+          const horizontal =
+            Math.abs(dx) >= 34 && Math.abs(dx) > Math.abs(dy) * 1.15;
           const vertical =
             Math.abs(dy) >= 34 && Math.abs(dy) > Math.abs(dx) * 1.15;
-          if (vertical) {
+          if (horizontal) {
+            startBoxSwipe(dx < 0 ? 1 : -1);
+          } else if (vertical) {
             stepSelection(dy < 0 ? 1 : -1);
           } else if (Math.hypot(dx, dy) <= 10) {
             onTap(event.clientX, event.clientY);
@@ -1052,7 +1795,14 @@ async function init() {
         }
 
         if (wasDragging) {
-          snap(idle > 90 ? 0 : dragVelocity);
+          const horizontal =
+            Math.abs(dx) >= 34 && Math.abs(dx) > Math.abs(dy) * 1.15;
+          if (horizontal) {
+            state.scrollTarget = startScroll;
+            startBoxSwipe(dx < 0 ? 1 : -1);
+          } else {
+            snap(idle > 90 ? 0 : dragVelocity);
+          }
         } else if (Math.hypot(dx, dy) <= 10) {
           onTap(event.clientX, event.clientY);
         }
@@ -1071,6 +1821,7 @@ async function init() {
       const onWheel = (event) => {
         if (!state.ready) return;
         event.preventDefault();
+        if (state.boxTransition) return;
 
         if (state.selected >= 0) {
           const delta =
@@ -1102,7 +1853,7 @@ async function init() {
       };
 
       const onKeyDown = (event) => {
-        if (!state.ready) return;
+        if (!state.ready || state.boxTransition) return;
 
         const target = event.target;
         if (
@@ -1171,9 +1922,13 @@ async function init() {
 
       // A deliberately small hook for embedding — and for testing the scene.
       window.coverflow = {
-        select: (index) => setSelected(clamp(Math.round(index), 0, records.length - 1)),
+        select: (index) => {
+          if (state.boxTransition) return;
+          setSelected(clamp(Math.round(index), 0, records.length - 1));
+        },
         close: clearSelected,
         scrollTo: (index) => {
+          if (state.boxTransition) return;
           if (state.selected >= 0) clearSelected();
           state.scrollTarget = clamp(
             Math.round(index),
@@ -1181,12 +1936,15 @@ async function init() {
             records.length - 1,
           );
         },
+        swipeBox: (direction) => startBoxSwipe(direction >= 0 ? 1 : -1),
         state: () => ({
           selected: state.selected,
           focus: state.focus,
           scroll: state.scroll,
           scrollTarget: state.scrollTarget,
           ready: state.ready,
+          boxActive: state.boxActive,
+          boxSwitching: Boolean(state.boxTransition),
         }),
         selectedScreen: () => {
           if (state.selected < 0) return null;
