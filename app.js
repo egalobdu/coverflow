@@ -157,6 +157,34 @@ const BOX1_ALBUMS = [
     description:
       "关于无人机、控制与反抗的概念专辑，合唱与失真一起升空。",
   },
+  {
+    file: "box1-7.jpeg",
+    title: "Aladdin Sane",
+    artist: "David Bowie",
+    description:
+      "闪电妆与橘红短发，Bowie 把华丽摇滚的焦虑与眩目一起画在脸上。",
+  },
+  {
+    file: "box1-8.jpg",
+    title: "Animals",
+    artist: "Pink Floyd",
+    description:
+      "巴特西电站上空飘着粉色飞猪，三段长曲在冷酷的寓言里缓缓升空。",
+  },
+  {
+    file: "box1-9.jpeg",
+    title: "The Division Bell",
+    artist: "Pink Floyd",
+    description:
+      "荒原上相对的两尊金属巨像，Gilmour 的吉他让分歧在回声里慢慢和解。",
+  },
+  {
+    file: "box1-10.jpg",
+    title: "Mellon Collie and the Infinite Sadness",
+    artist: "The Smashing Pumpkins",
+    description:
+      "维多利亚拼贴铺满暗色天幕，双专辑把忧郁与无限写得盛大而破碎。",
+  },
 ];
 
 const BOX3_ALBUMS = [
@@ -209,15 +237,188 @@ const BOX3_ALBUMS = [
     description:
       "岛上的新浪潮玩笑，两个女孩用贝斯和冷幽默拆解摇滚。",
   },
+  {
+    file: "box3-8.jpeg",
+    title: "Cinema",
+    artist: "The Marías",
+    description:
+      "深红房间里的白色天鹅，The Marías 用慵懒的贝斯与气声拍出一部慢镜头电影。",
+  },
+  {
+    file: "box3-9.jpg",
+    title: "Skeletons",
+    artist: "KESHI",
+    description:
+      "楼梯间的一次闪光定格，KESHI 把 Lo-Fi 吉他与心事藏进骨架般的旋律里。",
+  },
+  {
+    file: "box3-10.jpeg",
+    title: "Marvin the Album",
+    artist: "Frente!",
+    description:
+      "橘色鱼群与涂鸦白影，Frente! 用清脆的独立流行唱出九十年代的轻快与古怪。",
+  },
+  {
+    file: "box3-11.jpg",
+    title: "Dookie",
+    artist: "Green Day",
+    description:
+      "漫画式的炸弹与混乱人群，Green Day 用三分钟朋克把九十年代的躁动点燃。",
+  },
 ];
 
-const ALL_ALBUMS = [...ALBUMS, ...BOX1_ALBUMS, ...BOX3_ALBUMS];
+const BOX4_ALBUMS = [
+  {
+    file: "box4-1.jpeg",
+    title: "Sabina之淚",
+    artist: "My Little Airport",
+    description:
+      "黑白闪光灯下的叛逆肖像，My Little Airport 把青春期的倔强与眼泪唱成一首首小诗。",
+  },
+  {
+    file: "box4-2.jpeg",
+    title: "在動物園散步才是正經事",
+    artist: "My Little Airport",
+    description:
+      "白衬衫与窗边的午后，两个女孩用轻快的吉他和悄悄话记录初恋般的小事。",
+  },
+  {
+    file: "box4-3.jpg",
+    title: "介乎法國與旺角的詩意",
+    artist: "My Little Airport",
+    description:
+      "蓝白红的法式拼贴与港式街角，MLA 用俏皮旋律写下关于成长与城市的诗。",
+  },
+  {
+    file: "box4-4.jpeg",
+    title: "寂寞的星期五",
+    artist: "My Little Airport",
+    description:
+      "黑色眼圈的小丑妆容，寂寞周五的合成器与呢喃，把都市人的孤独唱得轻盈。",
+  },
+  {
+    file: "box4-5.jpg",
+    title: "適婚的年齡",
+    artist: "My Little Airport",
+    description:
+      "米色柔光里的近景凝视，MLA 把适婚年纪的犹疑与温柔藏进一首首短歌。",
+  },
+  {
+    file: "box4-6.jpeg",
+    title: "我們在炎熱與抑鬱的夏天，無法停止抽煙",
+    artist: "My Little Airport",
+    description:
+      "黑白照片里两个女孩低头点烟，炎热又抑郁的夏天被写成一张青涩的独立流行唱片。",
+  },
+  {
+    file: "box4-7.jpeg",
+    title: "你說之後會找我",
+    artist: "My Little Airport",
+    description:
+      "暖色毛衣与老式木窗，MLA 用懒散的节奏讲述那些失约与再相见的旧故事。",
+  },
+];
+
+const ALL_ALBUMS = [
+  ...ALBUMS,
+  ...BOX1_ALBUMS,
+  ...BOX3_ALBUMS,
+  ...BOX4_ALBUMS,
+];
+
+// Description art shown above the shelf for each crate, in sequence order:
+// 0 = 第一箱, 1 = 中箱, 2 = 第三箱, 3 = 第四箱.
+const BOX_DESCRIPTION_FILES = [
+  "box1-Description.png",
+  "collection-description.png",
+  "box3-Description.png",
+  "box4-Description.png",
+];
+
+// Bottom interaction bar art for each crate, in the same sequence order.
+const BOX_INTERACTION_FILES = [
+  "box1-interactionBar.png",
+  "interaction-bar.png",
+  "box3-interactionBar.png",
+  "box4-interactionBar.png",
+];
+
+// Home screen caption below the crate, one entry per sequence. The avatar is
+// cropped out of that crate's description PNG (bbox in the 2x PNG pixels).
+const HOME_CAPTIONS = [
+  {
+    title: "具有神秘色彩的摇滚系列",
+    author: "沙漠里的喵",
+    file: "box1-Description.png",
+    avatar: [197, 144, 228, 175],
+    avatarUrl: "",
+  },
+  {
+    title: "我的后摇系列",
+    author: "Adonisas",
+    file: "collection-description.png",
+    avatar: [206, 184, 237, 212],
+    avatarUrl: "",
+  },
+  {
+    title: "具有艺术价值的唱片封面",
+    author: "Egalobdu",
+    file: "box3-Description.png",
+    avatar: [204, 144, 235, 175],
+    avatarUrl: "",
+  },
+  {
+    title: "香港Indie Pop推荐",
+    author: "Selene",
+    file: "box4-Description.png",
+    avatar: [219, 146, 249, 175],
+    avatarUrl: "",
+  },
+];
+const HOME_CAPTION_DASH_COUNT = 5;
+
+async function buildHomeCaptionAvatars() {
+  await Promise.all(
+    HOME_CAPTIONS.map(async (caption) => {
+      try {
+        const image = await loadImage(encodeURI(caption.file));
+        const [x0, y0, x1, y1] = caption.avatar;
+        const cx = (x0 + x1) / 2;
+        const cy = (y0 + y1) / 2;
+        const half = 19;
+        const size = 128;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2 - 1, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(
+          image,
+          cx - half,
+          cy - half,
+          half * 2,
+          half * 2,
+          0,
+          0,
+          size,
+          size,
+        );
+        caption.avatarUrl = canvas.toDataURL("image/png");
+      } catch (error) {
+        caption.avatarUrl = "";
+      }
+    }),
+  );
+}
 
 /* ── tuning ─────────────────────────────────────────────────── */
 
 const COVER_SIZE = 1.96;
 const COVER_DEPTH = 0.03;
-const SHELF_PITCH = 0.75;
+const SHELF_PITCH = 0.8;
 const NEIGHBOR_PULL = 0.35;
 let shelfPitch = SHELF_PITCH;
 let shelfCenterY = 0;
@@ -232,25 +433,32 @@ const REST_TILT = -Math.PI / 2 + 0.045; // sleeves rest flat, just lifted toward
 const REST_YAW = 0.085;
 const DEFAULT_TILT_UPPER = 85; // degrees
 const DEFAULT_TILT_LOWER = 95; // degrees
-const INITIAL_INDEX = 0;
+const INITIAL_INDEX = 15;
 
 let tiltUpper = DEFAULT_TILT_UPPER;
 let tiltLower = DEFAULT_TILT_LOWER;
 
 const TEXTURE_SIZE = 768;
+// Covers get a slight rounded corner: 2 px at the 230 px home crate cover.
+const COVER_CORNER_RADIUS_PX = 2;
+const HOME_FRONT_COVER_PX = 230;
+const COVER_CORNER_RADIUS_UV = COVER_CORNER_RADIUS_PX / HOME_FRONT_COVER_PX;
 const STORY_TEXTURE_SIZE = 768;
 const STORY_PAD = 16;
 const STORY_BOTTOM = 18;
 const STORY_BUTTON = 46;
 const STORY_GAP = 12;
-// Story type is printed into each sleeve using the same proportions as the
-// 402 x 874 design, so 14px / 24px on screen becomes 14px / 24px on the cover.
-const STORY_REFERENCE_CARD =
-  (COVER_SIZE /
-    (2 *
-      CAMERA_FOCUS_DISTANCE *
-      Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2)))) *
-  874;
+// The extracted sleeve is displayed at 322 × 322 CSS px on the 402 × 874
+// stage (the 1.96-unit cover at focus distance 8.2 would naturally be
+// 331.28px, so it is scaled by SELECTED_SCALE).
+const STORY_REFERENCE_CARD = 322;
+const FOCUS_PX_PER_UNIT =
+  874 /
+  (2 *
+    CAMERA_FOCUS_DISTANCE *
+    Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2)));
+const SELECTED_SCALE =
+  STORY_REFERENCE_CARD / (COVER_SIZE * FOCUS_PX_PER_UNIT);
 const DRAG_PX_PER_RECORD = 238;
 const MAX_PIXEL_RATIO = 2;
 const PAGE_RETRACT_MS = 500;
@@ -261,24 +469,67 @@ const PAGE_OVERLAP_AT = PAGE_RETRACT_MS * 0.5;
 
 const app = document.getElementById("app");
 const canvas = document.getElementById("stage");
+const stageSnap = document.createElement("canvas");
+stageSnap.id = "stageSnap";
+stageSnap.className = "stage-snap";
+stageSnap.setAttribute("aria-hidden", "true");
+if (canvas && canvas.parentNode) {
+  canvas.parentNode.insertBefore(stageSnap, canvas.nextSibling);
+}
+const crateMaskCanvas = document.getElementById("crateMask");
+const crateMaskCtx = crateMaskCanvas
+  ? crateMaskCanvas.getContext("2d")
+  : null;
 const loader = document.getElementById("loader");
 const loaderBar = document.getElementById("loaderBar");
 const loaderNumber = document.getElementById("loaderNumber");
 const fallback = document.getElementById("fallback");
-const washEls = [document.getElementById("washA"), document.getElementById("washB")];
 const orbEls = [
   document.querySelector(".orb--a"),
   document.querySelector(".orb--b"),
   document.querySelector(".orb--c"),
 ];
 const rail = document.getElementById("rail");
-const crateLayer = document.getElementById("crateLayer");
 const titleEl = document.getElementById("title");
 const artistEl = document.getElementById("artist");
 const stateLabel = document.getElementById("stateLabel");
 const hintText = document.getElementById("hintText");
 const closeBtn = document.getElementById("closeBtn");
 const headerBack = document.getElementById("headerBack");
+const collectionArtLayers = [
+  document.getElementById("collectionArtCurrent"),
+  document.getElementById("collectionArtIncoming"),
+].filter(Boolean);
+const interactionArtLayers = [
+  document.getElementById("interactionArtCurrent"),
+  document.getElementById("interactionArtIncoming"),
+].filter(Boolean);
+const homeCaptionTitle = document.getElementById("homeCaptionTitle");
+const homeCaptionAuthor = document.getElementById("homeCaptionAuthor");
+const homeCaptionAvatar = document.getElementById("homeCaptionAvatar");
+const homeCaptionDashes = Array.from(
+  document.querySelectorAll("#homeCaptionDashes span"),
+);
+const crateBlurEls = Array.from(document.querySelectorAll(".crate-blur"));
+
+// Update the home caption (title / author / avatar / active dash) for a crate.
+const setHomeCaption = (sequenceId) => {
+  const caption = HOME_CAPTIONS[sequenceId] || HOME_CAPTIONS[1];
+  if (!caption) return;
+  if (homeCaptionTitle) homeCaptionTitle.textContent = caption.title;
+  if (homeCaptionAuthor) homeCaptionAuthor.textContent = caption.author;
+  if (homeCaptionAvatar) {
+    if (caption.avatarUrl) homeCaptionAvatar.src = caption.avatarUrl;
+    homeCaptionAvatar.alt = caption.author;
+  }
+  const activeDash = Math.max(
+    0,
+    Math.min(HOME_CAPTION_DASH_COUNT - 1, sequenceId + 1),
+  );
+  homeCaptionDashes.forEach((dash, index) => {
+    dash.classList.toggle("is-active", index === activeDash);
+  });
+};
 
 const pad = (value) => String(value).padStart(2, "0");
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -296,10 +547,94 @@ headerBack?.addEventListener("click", () => {
     document.getElementById("cameraClose")?.click();
     return;
   }
+  // In the crate detail view the back icon is the only header hot zone, and
+  // it returns to the home screen. Fall back to putting a lifted sleeve back.
+  if (window.coverflow?.back?.()) return;
   window.coverflow?.close?.();
 });
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ── crate art (top description + bottom interaction bar) ───── */
+
+// On a crate switch the visible art fades fully out first, and only after
+// that has finished does the new crate's art fade in. The description PNG
+// and the bottom interaction bar PNG share this timing and logic.
+const DESCRIPTION_FADE_OUT_MS = 300;
+const DESCRIPTION_FADE_IN_MS = 600;
+app.style.setProperty("--desc-fade-out", `${DESCRIPTION_FADE_OUT_MS}ms`);
+app.style.setProperty("--desc-fade-in", `${DESCRIPTION_FADE_IN_MS}ms`);
+
+// Preload every crate art file so the fades never wait on the network.
+[...BOX_DESCRIPTION_FILES, ...BOX_INTERACTION_FILES].forEach((file) => {
+  const image = new Image();
+  image.src = file;
+});
+
+// Build a switcher for a pair of stacked <img> layers. `files[sequenceId]`
+// is the PNG for that crate, `altText` is its accessible label. Two layers
+// let the old PNG fade out completely before the new one fades in.
+const makeCrateArtSwitcher = (layers, files, altText) => {
+  let layerIndex = 0;
+  let sequence = -1;
+  let timer = 0;
+  const applySource = (layer, file, sequenceId) => {
+    layer.src = file;
+    layer.dataset.sequence = String(sequenceId);
+  };
+  return (sequenceId, immediate = false) => {
+    if (!layers.length) return;
+    if (sequenceId === sequence) return;
+    const file = files[sequenceId] ?? files[1];
+    const first = sequence < 0;
+    sequence = sequenceId;
+    const active = layers[layerIndex];
+    const next = layers[1 - layerIndex];
+    if (first || immediate || reducedMotion) {
+      window.clearTimeout(timer);
+      timer = 0;
+      active.classList.remove("is-leaving");
+      applySource(active, file, sequenceId);
+      active.alt = altText;
+      active.removeAttribute("aria-hidden");
+      active.classList.add("is-current");
+      next.classList.remove("is-current", "is-leaving");
+      next.alt = "";
+      next.setAttribute("aria-hidden", "true");
+      return;
+    }
+    window.clearTimeout(timer);
+    timer = 0;
+    // Phase 1: fade the current art out completely. The incoming PNG is
+    // staged underneath (opacity 0) so it is decoded before phase 2.
+    next.classList.remove("is-current", "is-leaving");
+    applySource(next, file, sequenceId);
+    next.alt = altText;
+    next.removeAttribute("aria-hidden");
+    active.alt = "";
+    active.setAttribute("aria-hidden", "true");
+    active.classList.add("is-leaving");
+    active.classList.remove("is-current");
+    layerIndex = 1 - layerIndex;
+    // Phase 2: only once phase 1 has finished, fade the new art in.
+    timer = window.setTimeout(() => {
+      timer = 0;
+      active.classList.remove("is-leaving");
+      next.classList.add("is-current");
+    }, DESCRIPTION_FADE_OUT_MS);
+  };
+};
+
+const setBoxDescription = makeCrateArtSwitcher(
+  collectionArtLayers,
+  BOX_DESCRIPTION_FILES,
+  "淘碟箱描述",
+);
+const setBoxInteraction = makeCrateArtSwitcher(
+  interactionArtLayers,
+  BOX_INTERACTION_FILES,
+  "唱片互动区",
+);
 
 /* ── tiny color helpers ─────────────────────────────────────── */
 
@@ -366,109 +701,507 @@ function vividTone(rgb, extraLightness = 0) {
 
 const cssRgb = (rgb) => `rgb(${rgb[0]} ${rgb[1]} ${rgb[2]})`;
 
-/**
- * A small, deterministic palette study of the artwork. The literal,
- * blurred cover remains the main atmosphere; these are the two pure
- * accents that make the room feel lit by the record.
- */
-function extractPalette(canvasSource) {
-  const sample = 60;
-  const c = document.createElement("canvas");
-  c.width = sample;
-  c.height = sample;
-  const ctx = c.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(canvasSource, 0, 0, sample, sample);
+/* ── palette extraction (AndroidX Palette port) ───────────────
+   Ported from the Java implementation in bigfat-will/palette
+   (ColorCutQuantizer + Palette targets + ColorUtils). */
 
-  let pixels;
+const PALETTE_MAX_COLORS = 32;
+const PALETTE_RESIZE_AREA = 112 * 112;
+// Which Palette swatch supplies the background colour, in order.
+const PALETTE_TYPE_PRIORITY = ["MUTED", "DARK_VIBRANT", "VIBRANT"];
+
+function paletteRgbToHsl(r, g, b) {
+  const rf = r / 255;
+  const gf = g / 255;
+  const bf = b / 255;
+  const max = Math.max(rf, gf, bf);
+  const min = Math.min(rf, gf, bf);
+  const delta = max - min;
+  let h = 0;
+  let s = 0;
+  const l = (max + min) / 2;
+
+  if (max !== min) {
+    if (max === rf) {
+      h = ((gf - bf) / delta) % 6;
+    } else if (max === gf) {
+      h = (bf - rf) / delta + 2;
+    } else {
+      h = (rf - gf) / delta + 4;
+    }
+    s = delta / (1 - Math.abs(2 * l - 1));
+  }
+
+  h = (h * 60) % 360;
+  if (h < 0) h += 360;
+
+  return [
+    Math.min(Math.max(h, 0), 360),
+    Math.min(Math.max(s, 0), 1),
+    Math.min(Math.max(l, 0), 1),
+  ];
+}
+
+function paletteDefaultFilter(rgb, hsl) {
+  // AndroidX Palette.Builder.DEFAULT_FILTER:
+  // drop near-black, near-white and the "near red I-line" hues.
+  const blackMaxLightness = 0.05;
+  const whiteMinLightness = 0.95;
+  return !(
+    hsl[2] <= blackMaxLightness ||
+    hsl[2] >= whiteMinLightness ||
+    (hsl[0] >= 10 && hsl[0] <= 37 && hsl[1] <= 0.82)
+  );
+}
+
+function makePaletteSwatch(rgb, population) {
+  return {
+    rgb: [rgb[0], rgb[1], rgb[2]],
+    packed: (rgb[0] << 16) | (rgb[1] << 8) | rgb[2],
+    population,
+    hsl: paletteRgbToHsl(rgb[0], rgb[1], rgb[2]),
+  };
+}
+
+function paletteCutQuantize(pixels, maxColors, filters) {
+  const QUANTIZE_WORD_WIDTH = 5;
+  const hist = new Int32Array(1 << (QUANTIZE_WORD_WIDTH * 3));
+
+  const quantizeFromRgb888 = (r, g, b) =>
+    (((r & 0xff) >> 3) << 10) | (((g & 0xff) >> 3) << 5) | ((b & 0xff) >> 3);
+  const quantizedRed = (color) => (color >> 10) & 31;
+  const quantizedGreen = (color) => (color >> 5) & 31;
+  const quantizedBlue = (color) => color & 31;
+  // Matches the Java port's modifyWordWidth(value, 5, 8): a plain shift,
+  // so expanded channels are multiples of 8.
+  const approximateToRgb888 = (r, g, b) => [
+    (r << 3) & 0xff,
+    (g << 3) & 0xff,
+    (b << 3) & 0xff,
+  ];
+  const approximateColorToRgb = (color) =>
+    approximateToRgb888(
+      quantizedRed(color),
+      quantizedGreen(color),
+      quantizedBlue(color),
+    );
+  const isAllowed = (rgb, hsl) =>
+    filters.every((filter) => filter(rgb, hsl));
+
+  for (let i = 0; i < pixels.length; i += 1) {
+    const c = pixels[i];
+    hist[quantizeFromRgb888(c >> 16, c >> 8, c)] += 1;
+  }
+
+  let distinctColorCount = 0;
+  for (let color = 0; color < hist.length; color += 1) {
+    if (hist[color] > 0) {
+      const rgb = approximateColorToRgb(color);
+      if (!isAllowed(rgb, paletteRgbToHsl(rgb[0], rgb[1], rgb[2]))) {
+        hist[color] = 0;
+      }
+      if (hist[color] > 0) distinctColorCount += 1;
+    }
+  }
+
+  const colors = [];
+  for (let color = 0; color < hist.length; color += 1) {
+    if (hist[color] > 0) colors.push(color);
+  }
+
+  if (distinctColorCount <= maxColors) {
+    return colors.map((color) =>
+      makePaletteSwatch(approximateColorToRgb(color), hist[color]),
+    );
+  }
+
+  /* VBox median-cut quantizer (mirrors ColorCutQuantizer.Vbox). */
+  const fitBox = (box) => {
+    let minRed = 31;
+    let maxRed = 0;
+    let minGreen = 31;
+    let maxGreen = 0;
+    let minBlue = 31;
+    let maxBlue = 0;
+    let count = 0;
+    for (let i = box.lower; i <= box.upper; i += 1) {
+      const color = colors[i];
+      count += hist[color];
+      const r = quantizedRed(color);
+      const g = quantizedGreen(color);
+      const b = quantizedBlue(color);
+      if (r > maxRed) maxRed = r;
+      if (r < minRed) minRed = r;
+      if (g > maxGreen) maxGreen = g;
+      if (g < minGreen) minGreen = g;
+      if (b > maxBlue) maxBlue = b;
+      if (b < minBlue) minBlue = b;
+    }
+    box.minRed = minRed;
+    box.maxRed = maxRed;
+    box.minGreen = minGreen;
+    box.maxGreen = maxGreen;
+    box.minBlue = minBlue;
+    box.maxBlue = maxBlue;
+    box.population = count;
+  };
+  const makeBox = (lower, upper) => {
+    const box = { lower, upper, population: 0 };
+    fitBox(box);
+    return box;
+  };
+  const getVolume = (box) =>
+    (box.maxRed - box.minRed + 1) *
+    (box.maxGreen - box.minGreen + 1) *
+    (box.maxBlue - box.minBlue + 1);
+  const canSplit = (box) => 1 + box.upper - box.lower > 1;
+  const getLongestDimension = (box) => {
+    const redLength = box.maxRed - box.minRed;
+    const greenLength = box.maxGreen - box.minGreen;
+    const blueLength = box.maxBlue - box.minBlue;
+    if (redLength >= greenLength && redLength >= blueLength) return 0; // red
+    if (greenLength >= redLength && greenLength >= blueLength) return 1; // green
+    return 2; // blue
+  };
+  const modifySignificantOctet = (dimension, lower, upper) => {
+    if (dimension === 0) return;
+    for (let i = lower; i <= upper; i += 1) {
+      const color = colors[i];
+      if (dimension === 1) {
+        colors[i] =
+          (quantizedGreen(color) << 10) |
+          (quantizedRed(color) << 5) |
+          quantizedBlue(color);
+      } else {
+        colors[i] =
+          (quantizedBlue(color) << 10) |
+          (quantizedGreen(color) << 5) |
+          quantizedRed(color);
+      }
+    }
+  };
+  const findSplitPoint = (box) => {
+    const dimension = getLongestDimension(box);
+    modifySignificantOctet(dimension, box.lower, box.upper);
+    const slice = colors.slice(box.lower, box.upper + 1).sort((a, b) => a - b);
+    for (let i = 0; i < slice.length; i += 1) colors[box.lower + i] = slice[i];
+    modifySignificantOctet(dimension, box.lower, box.upper);
+
+    const midPoint = Math.floor(box.population / 2);
+    let count = 0;
+    for (let i = box.lower; i <= box.upper; i += 1) {
+      count += hist[colors[i]];
+      if (count >= midPoint) return Math.min(box.upper - 1, i);
+    }
+    return box.lower;
+  };
+  const splitBox = (box) => {
+    const splitPoint = findSplitPoint(box);
+    const newBox = makeBox(splitPoint + 1, box.upper);
+    box.upper = splitPoint;
+    fitBox(box);
+    return newBox;
+  };
+  const averageSwatch = (box) => {
+    let redSum = 0;
+    let greenSum = 0;
+    let blueSum = 0;
+    let totalPopulation = 0;
+    for (let i = box.lower; i <= box.upper; i += 1) {
+      const color = colors[i];
+      const population = hist[color];
+      totalPopulation += population;
+      redSum += population * quantizedRed(color);
+      greenSum += population * quantizedGreen(color);
+      blueSum += population * quantizedBlue(color);
+    }
+    const redMean = Math.floor(redSum / totalPopulation + 0.5);
+    const greenMean = Math.floor(greenSum / totalPopulation + 0.5);
+    const blueMean = Math.floor(blueSum / totalPopulation + 0.5);
+    return makePaletteSwatch(
+      approximateToRgb888(redMean, greenMean, blueMean),
+      totalPopulation,
+    );
+  };
+
+  // PriorityQueue<Vbox> ordered by volume, largest first.
+  const heap = [];
+  const compareBoxes = (a, b) => getVolume(b) - getVolume(a);
+  const siftUp = (index) => {
+    let k = index;
+    const item = heap[k];
+    while (k > 0) {
+      const parent = (k - 1) >> 1;
+      const parentItem = heap[parent];
+      if (compareBoxes(item, parentItem) >= 0) break;
+      heap[k] = parentItem;
+      k = parent;
+    }
+    heap[k] = item;
+  };
+  const offerBox = (box) => {
+    heap.push(box);
+    siftUp(heap.length - 1);
+  };
+  const siftDown = (index) => {
+    const size = heap.length;
+    let k = index;
+    const item = heap[k];
+    const half = size >> 1;
+    while (k < half) {
+      let child = (k << 1) + 1;
+      let childItem = heap[child];
+      const right = child + 1;
+      if (right < size && compareBoxes(heap[right], childItem) < 0) {
+        child = right;
+        childItem = heap[right];
+      }
+      if (compareBoxes(childItem, item) >= 0) break;
+      heap[k] = childItem;
+      k = child;
+    }
+    heap[k] = item;
+  };
+  const pollBox = () => {
+    if (!heap.length) return null;
+    const result = heap[0];
+    const last = heap.pop();
+    if (heap.length) {
+      heap[0] = last;
+      siftDown(0);
+    }
+    return result;
+  };
+
+  offerBox(makeBox(0, colors.length - 1));
+  while (heap.length < maxColors) {
+    const box = pollBox();
+    if (box && canSplit(box)) {
+      offerBox(splitBox(box));
+      offerBox(box);
+    } else {
+      break;
+    }
+  }
+
+  const swatches = [];
+  for (const box of heap) {
+    const swatch = averageSwatch(box);
+    if (isAllowed(swatch.rgb, swatch.hsl)) swatches.push(swatch);
+  }
+  return swatches;
+}
+
+function makePaletteTarget() {
+  return {
+    sat: [0, 0.5, 1],
+    light: [0, 0.5, 1],
+    weights: [0.24, 0.52, 0.24],
+    exclusive: true,
+  };
+}
+
+const PALETTE_TARGETS = (() => {
+  const lightVibrant = makePaletteTarget();
+  lightVibrant.light = [0.55, 0.74, 1];
+  lightVibrant.sat = [0.35, 1, 1];
+
+  const vibrant = makePaletteTarget();
+  vibrant.light = [0.3, 0.5, 0.7];
+  vibrant.sat = [0.35, 1, 1];
+
+  const darkVibrant = makePaletteTarget();
+  darkVibrant.light = [0, 0.26, 0.45];
+  darkVibrant.sat = [0.35, 1, 1];
+
+  const lightMuted = makePaletteTarget();
+  lightMuted.light = [0.55, 0.74, 1];
+  lightMuted.sat = [0, 0.3, 0.4];
+
+  const muted = makePaletteTarget();
+  muted.light = [0.3, 0.5, 0.7];
+  muted.sat = [0, 0.3, 0.4];
+
+  const darkMuted = makePaletteTarget();
+  darkMuted.light = [0, 0.26, 0.45];
+  darkMuted.sat = [0, 0.3, 0.4];
+
+  return [
+    { key: "LIGHT_VIBRANT", target: lightVibrant },
+    { key: "VIBRANT", target: vibrant },
+    { key: "DARK_VIBRANT", target: darkVibrant },
+    { key: "LIGHT_MUTED", target: lightMuted },
+    { key: "MUTED", target: muted },
+    { key: "DARK_MUTED", target: darkMuted },
+  ];
+})();
+
+function selectPaletteTargets(swatches) {
+  let dominant = null;
+  let maxPopulation = -Infinity;
+  for (const swatch of swatches) {
+    if (swatch.population > maxPopulation) {
+      dominant = swatch;
+      maxPopulation = swatch.population;
+    }
+  }
+  const maxPop = dominant ? dominant.population : 1;
+  const used = new Set();
+  const selected = {};
+
+  for (const { key, target } of PALETTE_TARGETS) {
+    let weightSum = 0;
+    for (const weight of target.weights) if (weight > 0) weightSum += weight;
+    const weights = target.weights.map((weight) =>
+      weight > 0 && weightSum !== 0 ? weight / weightSum : weight,
+    );
+
+    let best = null;
+    let bestScore = 0;
+    for (const swatch of swatches) {
+      const hsl = swatch.hsl;
+      if (
+        hsl[1] < target.sat[0] ||
+        hsl[1] > target.sat[2] ||
+        hsl[2] < target.light[0] ||
+        hsl[2] > target.light[2]
+      ) {
+        continue;
+      }
+      if (used.has(swatch.packed)) continue;
+
+      let score = 0;
+      if (weights[0] > 0) {
+        score += weights[0] * (1 - Math.abs(hsl[1] - target.sat[1]));
+      }
+      if (weights[1] > 0) {
+        score += weights[1] * (1 - Math.abs(hsl[2] - target.light[1]));
+      }
+      if (weights[2] > 0) {
+        score += weights[2] * (swatch.population / maxPop);
+      }
+      if (best === null || score > bestScore) {
+        best = swatch;
+        bestScore = score;
+      }
+    }
+    if (best && target.exclusive) used.add(best.packed);
+    selected[key] = best;
+  }
+  selected.DOMINANT = dominant;
+  return selected;
+}
+
+function extractPalette(canvasSource) {
   try {
-    pixels = ctx.getImageData(0, 0, sample, sample).data;
-  } catch {
+    const srcWidth = canvasSource.width;
+    const srcHeight = canvasSource.height;
+    if (!srcWidth || !srcHeight) return makeFallbackPalette();
+    const ctx = canvasSource.getContext("2d", { willReadFrequently: true });
+    const data = ctx.getImageData(0, 0, srcWidth, srcHeight).data;
+
+    let width = srcWidth;
+    let height = srcHeight;
+    const area = srcWidth * srcHeight;
+    if (area > PALETTE_RESIZE_AREA) {
+      const ratio = Math.sqrt(PALETTE_RESIZE_AREA / area);
+      width = Math.ceil(srcWidth * ratio);
+      height = Math.ceil(srcHeight * ratio);
+    }
+
+    // Nearest-neighbour downscale, matching the Java palette library.
+    const pixels = new Int32Array(width * height);
+    for (let y = 0; y < height; y += 1) {
+      const sourceY = Math.min(
+        srcHeight - 1,
+        Math.floor(((y + 0.5) * srcHeight) / height),
+      );
+      const rowOffset = sourceY * srcWidth;
+      for (let x = 0; x < width; x += 1) {
+        const sourceX = Math.min(
+          srcWidth - 1,
+          Math.floor(((x + 0.5) * srcWidth) / width),
+        );
+        const index = (rowOffset + sourceX) * 4;
+        pixels[y * width + x] =
+          (data[index] << 16) | (data[index + 1] << 8) | data[index + 2];
+      }
+    }
+
+    const swatches = paletteCutQuantize(pixels, PALETTE_MAX_COLORS, [
+      paletteDefaultFilter,
+    ]);
+    if (!swatches.length) return makeFallbackPalette();
+
+    const selected = selectPaletteTargets(swatches);
+
+    let chosen = null;
+    let chosenType = null;
+    for (const type of PALETTE_TYPE_PRIORITY) {
+      if (selected[type]) {
+        chosen = selected[type];
+        chosenType = type;
+        break;
+      }
+    }
+    if (!chosen) {
+      chosen = selected.DOMINANT;
+      chosenType = "DOMINANT";
+    }
+    if (!chosen) return makeFallbackPalette();
+
+    // The remaining atmosphere layers keep using palette swatches: next
+    // entries of the priority list, then dominant and the remaining targets.
+    const ranked = [];
+    const pushUnique = (swatch) => {
+      if (swatch && !ranked.includes(swatch)) ranked.push(swatch);
+    };
+    for (const type of PALETTE_TYPE_PRIORITY) pushUnique(selected[type]);
+    pushUnique(selected.DOMINANT);
+    pushUnique(selected.LIGHT_VIBRANT);
+    pushUnique(selected.LIGHT_MUTED);
+    pushUnique(selected.DARK_MUTED);
+
+    const primarySwatch = ranked[1] || chosen;
+    const secondarySwatch = ranked[2] || chosen;
+    const accentRgb = chosen.rgb.slice();
+
+    const byType = {};
+    for (const type of [
+      "MUTED",
+      "DARK_VIBRANT",
+      "VIBRANT",
+      "LIGHT_VIBRANT",
+      "LIGHT_MUTED",
+      "DARK_MUTED",
+      "DOMINANT",
+    ]) {
+      if (selected[type]) {
+        byType[type] = {
+          rgb: selected[type].rgb.slice(),
+          population: selected[type].population,
+        };
+      }
+    }
+
+    return {
+      primary: primarySwatch.rgb.slice(),
+      secondary: secondarySwatch.rgb.slice(),
+      accent: accentRgb,
+      primaryCss: cssRgb(primarySwatch.rgb),
+      secondaryCss: cssRgb(secondarySwatch.rgb),
+      accentCss: cssRgb(accentRgb),
+      type: chosenType,
+      swatches: swatches.map((swatch) => ({
+        rgb: swatch.rgb.slice(),
+        population: swatch.population,
+        hsl: swatch.hsl.slice(),
+      })),
+      selected: byType,
+    };
+  } catch (error) {
     return makeFallbackPalette();
   }
-
-  const buckets = new Map();
-  for (let i = 0; i < pixels.length; i += 4) {
-    const a = pixels[i + 3];
-    if (a < 180) continue;
-
-    const r = pixels[i];
-    const g = pixels[i + 1];
-    const b = pixels[i + 2];
-    const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
-
-    let bucket = buckets.get(key);
-    if (!bucket) {
-      bucket = { n: 0, r: 0, g: 0, b: 0 };
-      buckets.set(key, bucket);
-    }
-    bucket.n += 1;
-    bucket.r += r;
-    bucket.g += g;
-    bucket.b += b;
-  }
-
-  const samples = [...buckets.values()].map((bucket) => {
-    const rgb = [
-      bucket.r / bucket.n,
-      bucket.g / bucket.n,
-      bucket.b / bucket.n,
-    ].map(Math.round);
-    const [h, s, l] = rgbToHsl(rgb[0], rgb[1], rgb[2]);
-    return { rgb, n: bucket.n, h, s, l };
-  });
-
-  if (!samples.length) return makeFallbackPalette();
-
-  const colourful = samples.filter(
-    (s) => s.n >= 5 && s.s > 0.14 && s.l > 0.075 && s.l < 0.93,
-  );
-
-  const luminousScore = (s) =>
-    Math.pow(s.n, 0.56) *
-    (0.34 + s.s * 1.65) *
-    (1 - Math.abs(s.l - 0.5) * 0.44);
-
-  const primary =
-    colourful.length > 0
-      ? colourful.slice().sort((a, b) => luminousScore(b) - luminousScore(a))[0]
-      : samples.slice().sort((a, b) => b.n - a.n)[0];
-
-  let secondary = null;
-  let bestScore = -Infinity;
-
-  for (const s of samples) {
-    if (s === primary) continue;
-    const distance = Math.hypot(
-      s.rgb[0] - primary.rgb[0],
-      s.rgb[1] - primary.rgb[1],
-      s.rgb[2] - primary.rgb[2],
-    );
-    const score =
-      distance *
-      Math.pow(s.n, 0.26) *
-      (0.46 + s.s * 0.92) *
-      (1 - Math.abs(s.l - 0.5) * 0.25);
-    if (score > bestScore) {
-      bestScore = score;
-      secondary = s;
-    }
-  }
-
-  const primaryGlow = vividTone(primary.rgb);
-  const secondaryGlow = vividTone(
-    secondary ? secondary.rgb : primary.rgb,
-    0.035,
-  );
-  const accentRgb = vividTone(primary.rgb, 0.075);
-
-  return {
-    primary: primaryGlow,
-    secondary: secondaryGlow,
-    accent: accentRgb,
-    primaryCss: cssRgb(primaryGlow),
-    secondaryCss: cssRgb(secondaryGlow),
-    accentCss: cssRgb(accentRgb),
-  };
 }
 
 function makeFallbackPalette() {
@@ -481,6 +1214,7 @@ function makeFallbackPalette() {
     primaryCss: cssRgb(primary),
     secondaryCss: cssRgb(secondary),
     accentCss: cssRgb([170, 158, 138]),
+    type: "FALLBACK",
   };
 }
 
@@ -542,6 +1276,12 @@ async function init() {
     const storyGeometry = new THREE.PlaneGeometry(COVER_SIZE, COVER_SIZE);
     const glowTexture = makeGlowTexture();
     const glowGeometry = new THREE.PlaneGeometry(5.7, 5.7);
+    const shadowInfo = makeSelectionShadowTexture();
+    const shadowTexture = makeTexture(shadowInfo.canvas, 1);
+    const shadowGeometry = new THREE.PlaneGeometry(
+      shadowInfo.worldSize,
+      shadowInfo.worldSize,
+    );
     const dustTexture = makeSoftDotTexture();
 
     const records = [];
@@ -557,6 +1297,8 @@ async function init() {
           storyGeometry,
           glowGeometry,
           glowTexture,
+          shadowGeometry,
+          shadowTexture,
           maxAnisotropy,
         });
         records.push(record);
@@ -569,7 +1311,23 @@ async function init() {
       }
     });
 
-    await Promise.all(jobs);
+    // Contact shadow artwork for the home crates (355 × 53, dark bottom edge).
+    const projectionJob = loadImage(encodeURI("投影.png"))
+      .then((image) => {
+        const texture = new THREE.Texture(image);
+        texture.needsUpdate = true;
+        texture.minFilter = THREE.LinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        texture.generateMipmaps = false;
+        crateProjectionTexture = texture;
+      })
+      .catch((error) => {
+        console.warn("投影.png failed to load; using fallback shadow", error);
+      });
+
+    const captionAvatarsJob = buildHomeCaptionAvatars();
+
+    await Promise.all([...jobs, projectionJob, captionAvatarsJob]);
 
     if (!records.length) {
       showFatalError();
@@ -594,6 +1352,7 @@ async function init() {
     const centerStart = 0;
     const box1Start = ALBUMS.length;
     const box3Start = ALBUMS.length + BOX1_ALBUMS.length;
+    const box4Start = box3Start + BOX3_ALBUMS.length;
     const sequences = [
       {
         id: 0,
@@ -605,11 +1364,18 @@ async function init() {
       },
       {
         id: 2,
-        records: allRecords.slice(box3Start),
+        records: allRecords.slice(box3Start, box4Start),
+      },
+      {
+        id: 3,
+        records: allRecords.slice(box4Start),
       },
     ];
     const initialSequence = 1;
     const initialActive = sequences[initialSequence].records;
+    setBoxDescription(initialSequence, true);
+    setBoxInteraction(initialSequence, true);
+    setHomeCaption(initialSequence);
 
     // `records` and `clickableMeshes` are the mutable views used by all
     // interaction and layout code; only the active crate's sequence is in
@@ -636,6 +1402,20 @@ async function init() {
     }
     buildRail(records.length);
 
+    // All crates are real 3D objects living in the same Three.js scene.
+    const crateStage = new THREE.Group();
+    crateStage.name = "crate-stage";
+    scene.add(crateStage);
+    const crateObjects = sequences.map((sequence) =>
+      createCrateObject(sequence),
+    );
+    crateObjects.forEach((crate) => crateStage.add(crate.group));
+    // Inactive crates hold their bottom four actual sleeves.
+    sequences.forEach((sequence) => {
+      if (sequence.id === initialSequence) return;
+      attachSequenceToCrate(sequence, crateObjects[sequence.id]);
+    });
+
     const initialIndex = clamp(INITIAL_INDEX, 0, records.length - 1);
     const state = {
       ready: false,
@@ -648,8 +1428,16 @@ async function init() {
       pagingPhase: "idle",
       pageMotion: null,
       boxActive: initialSequence,
+      homeActive: initialSequence,
       boxTransition: null,
       updateBoxTransition: null,
+      extraReveal: null,
+      crateReveal: null,
+      home: false,
+      homeTransition: null,
+      updateHomeTransition: null,
+      homeCarousel: null,
+      updateHomeCarousel: null,
     };
 
     resize();
@@ -671,12 +1459,15 @@ async function init() {
       state,
       allRecords,
       sequences,
+      crateObjects,
     });
     setupCameraPanel(camera, allRecords);
 
-    // Open the active crate on its first record, already lifted.
-    if (records.length > 0 && window.coverflow) {
-      window.coverflow.select(0);
+    // Start on the home screen with crate 2 (the middle crate) selected.
+    if (records.length > 0 && window.coverflow?.initialHome) {
+      window.coverflow.initialHome();
+    } else if (records.length > 0 && window.coverflow) {
+      window.coverflow.select(records.length - 1);
     }
 
     let elapsed = 0;
@@ -690,7 +1481,21 @@ async function init() {
       if (dt <= 0) return;
       elapsed += dt;
 
-      if (state.boxTransition) {
+      camera.getWorldDirection(scratch.forward);
+      crateStage.position
+        .copy(camera.position)
+        .addScaledVector(scratch.forward, CAMERA_FOCUS_DISTANCE);
+      crateStage.quaternion.copy(camera.quaternion);
+
+      if (state.homeTransition) {
+        if (state.updateHomeTransition) {
+          state.updateHomeTransition(now, dt, elapsed);
+        }
+        updateDust(dt, elapsed);
+      } else if (state.home) {
+        // Home carousel rest / drag / settle (the shelf code stays paused).
+        if (state.updateHomeCarousel) state.updateHomeCarousel(now);
+      } else if (state.boxTransition) {
         if (state.updateBoxTransition) {
           state.updateBoxTransition(now, dt, elapsed);
         }
@@ -704,6 +1509,55 @@ async function init() {
           time: elapsed,
           onFocusChange: (index) => setFocus(index, records),
         });
+      }
+
+      // Background fades that continue after the sequence is already
+      // interactive: extra sleeves fading in and the outgoing crate shell
+      // finishing its fade-in.
+      if (state.extraReveal) {
+        const reveal = state.extraReveal;
+        const extraElapsed = reveal.elapsedMs + (now - reveal.start);
+        const raw = clamp(extraElapsed / reveal.duration, 0, 1);
+        const opacity = raw * raw * (3 - 2 * raw);
+        const shown = extraElapsed > 0 && opacity > 0.002;
+        for (const record of reveal.records) {
+          record.group.visible = shown;
+          for (const material of record.materials) {
+            if (!material.transparent) {
+              material.transparent = true;
+              material.needsUpdate = true;
+            }
+            material.opacity = opacity;
+          }
+        }
+        if (raw >= 1) {
+          for (const record of reveal.records) {
+            record.group.visible = true;
+            for (const material of record.materials) {
+              if (material.transparent || material.opacity !== 1) {
+                material.transparent = false;
+                material.opacity = 1;
+                material.needsUpdate = true;
+              }
+            }
+          }
+          state.extraReveal = null;
+        }
+      }
+      if (state.crateReveal) {
+        const reveal = state.crateReveal;
+        const crateElapsed = reveal.elapsedMs + (now - reveal.start);
+        const raw = clamp(crateElapsed / reveal.duration, 0, 1);
+        const amount = 1 - Math.pow(1 - raw, 3);
+        const crate = crateObjects[reveal.crateId];
+        if (crate) {
+          for (const entry of crate.materials) {
+            entry.material.opacity = entry.baseOpacity * amount;
+          }
+          const core = sequences[reveal.crateId].records.slice(-4);
+          for (const record of core) setCrateOverlayMix(record, 1);
+        }
+        if (raw >= 1) state.crateReveal = null;
       }
 
       if (app.classList.contains("is-camera-open")) {
@@ -808,7 +1662,11 @@ async function init() {
       });
 
       if (force || state.selected < 0) {
-        applyTheme(record, force);
+        // `force` here only forces the focus/theme refresh; colour changes
+        // still tween over THEME_COLOR_TWEEN_MS (0.6s). Immediate colour
+        // application is requested explicitly via applyTheme(..., true)
+        // (e.g. home → detail entry).
+        applyTheme(record);
       }
     }
 
@@ -819,9 +1677,12 @@ async function init() {
       state,
       allRecords,
       sequences,
+      crateObjects,
     }) {
       const raycaster = new THREE.Raycaster();
       const ndc = new THREE.Vector2();
+      const scratchCrateAxis = new THREE.Vector3();
+      const scratchCrateUp = new THREE.Vector3();
 
       let activePointer = null;
       let pointerStart = { x: 0, y: 0, t: 0 };
@@ -830,10 +1691,15 @@ async function init() {
       let isDragging = false;
       let dragVelocity = 0;
       let wheelTimer = 0;
+      let wheelBoxAccum = 0;
+      let wheelBoxResetTimer = 0;
+      let lastBoxWheelStep = 0;
       let gestureSelected = false;
       let lastWheelStep = 0;
       let pagePhaseTimer = 0;
       let pageEndTimer = 0;
+      let pageSlideTimer = 0;
+      let homeGesture = null;
       const useNormalGeometry = (record) => {
         if (!record) return;
         record.mesh.geometry = record.normalGeometry;
@@ -841,6 +1707,7 @@ async function init() {
 
       const setSelected = (index) => {
         if (!records[index]) return;
+        if (state.home || state.homeTransition) return;
 
         if (index === state.selected) {
           clearSelected();
@@ -872,6 +1739,7 @@ async function init() {
 
       const clearSelected = () => {
         if (state.selected < 0 || state.paging) return;
+        if (state.home || state.homeTransition) return;
 
         if (records[state.selected]) {
           records[state.selected].storyOn = false;
@@ -918,6 +1786,7 @@ async function init() {
 
       const stepSelection = (direction) => {
         if (state.selected < 0 || state.paging) return false;
+        if (state.home || state.homeTransition) return false;
         const fromIndex = state.selected;
         const next = clamp(
           fromIndex + direction,
@@ -988,7 +1857,7 @@ async function init() {
             fromScale: nextRecord.group.scale.x,
             toPosition: target.position,
             toQuaternion: target.quaternion,
-            toScale: 1,
+            toScale: SELECTED_SCALE,
           };
 
           setSelected(next);
@@ -1006,15 +1875,26 @@ async function init() {
 
       /* ── neighbouring record crates ───────────────────────── */
 
-      const BOX_COLLAPSE_MS = 480;
-      const BOX_CARRY_MS = 380;
-      const BOX_OPEN_MS = 1120;
-      const BOX_OPEN_ROTATE_MS = 430;
-      const BOX_OPEN_FADE_START = 300;
-      const BOX_OPEN_FADE_MS = 340;
-      const BOX_OPEN_SPREAD_START = 260;
+      const BOX_COLLAPSE_MS = 700;
+      const BOX_SIDE_REVEAL_MS = 1750;
+      const BOX_CORE_SPREAD_MS = 820;
+      const BOX_CRATE_FADE_OUT_MS = 300;
+      const BOX_EXTRA_DELAY_MS = 50;
+      const BOX_EXTRA_FADE_MS = 640;
+      const BOX_OPEN_MS = Math.max(
+        BOX_CORE_SPREAD_MS + BOX_EXTRA_DELAY_MS + BOX_EXTRA_FADE_MS,
+        BOX_SIDE_REVEAL_MS,
+      );
       const BOX_COMPACT_SCALE = 0.48;
-      const CRATE_HALF_W = 88;
+      // Extra sleeves start fading once the collapse displacement reaches 20%
+      // (easeInOutCubic progress = 0.2 -> raw = cbrt(0.2 / 4)), then fade out
+      // over 300ms with an ease-out curve.
+      const BOX_EXTRA_FADE_START_MS =
+        BOX_COLLAPSE_MS * Math.cbrt(0.2 / 4);
+      const BOX_EXTRA_FADE_OUT_MS = 300;
+      const CRATE_SIDE_RX = 0;
+      const CRATE_CENTER_RX = 0;
+      const CRATE_SIDE_RY = 8;
 
       const smoothStep = (edge0, edge1, value) => {
         const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
@@ -1025,20 +1905,37 @@ async function init() {
       const getCrateGeometry = () => {
         const width = app.clientWidth;
         const height = app.clientHeight;
-        const peek = 33;
+        const pxPerUnit =
+          height /
+          (2 *
+            CAMERA_FOCUS_DISTANCE *
+            Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
+        const crateWidthPx = CRATE_3D.width * pxPerUnit;
+        // How much of each side crate stays inside the screen. 18px leaves
+        // about a 20px gap between the crate's inner edge and the centre
+        // sequence cover.
+        const peek = 18;
+        const leftX = -crateWidthPx / 2 + peek;
+        const rightX = width + crateWidthPx / 2 - peek;
+        // Equal slot spacing along the strip: center ↔ side ↔ off-side.
+        const slotSpacing = width / 2 - leftX;
         return {
           width,
           height,
+          pxPerUnit,
           centerX: width / 2,
           centerY: height / 2,
-          leftX: -CRATE_HALF_W + peek,
-          rightX: width + CRATE_HALF_W - peek,
-          sideY: height * 0.54,
+          leftX,
+          rightX,
+          slotSpacing,
+          offLeftX: leftX - slotSpacing,
+          offRightX: rightX + slotSpacing,
+          sideY: height * 0.5,
         };
       };
 
-      const setCratePose = (el, pose) => {
-        if (!el) return;
+      const setCratePose = (crate, pose) => {
+        if (!crate) return;
         const {
           x = 0,
           y = 0,
@@ -1047,73 +1944,111 @@ async function init() {
           scale = 1,
           opacity = 1,
         } = pose;
-        el.style.opacity = String(clamp(opacity, 0, 1));
-        el.style.transform =
-          `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) ` +
-          `translate(-50%, -50%) perspective(1000px) ` +
-          `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) ` +
-          `scale(${scale.toFixed(4)})`;
+        const g = getCrateGeometry();
+        crate.group.position.set(
+          (x - g.centerX) / g.pxPerUnit,
+          (g.centerY - y) / g.pxPerUnit,
+          0,
+        );
+        crate.group.rotation.set(
+          THREE.MathUtils.degToRad(rx),
+          THREE.MathUtils.degToRad(ry),
+          0,
+          "YXZ",
+        );
+        crate.group.scale.setScalar(scale);
+        const amount = clamp(opacity, 0, 1);
+        for (const entry of crate.materials) {
+          entry.material.opacity = entry.baseOpacity * amount;
+        }
+        crate.group.visible = amount > 0.004;
       };
 
-      const crates = sequences.map((sequence) => {
-        const el = document.createElement("div");
-        el.className = "crate-box";
-        el.dataset.sequence = String(sequence.id);
+      const crates = crateObjects;
 
-        const covers = document.createElement("div");
-        covers.className = "crate-covers";
-        const preview = sequence.records.slice(0, 4);
-        [...preview].reverse().forEach((record) => {
-          const cover = document.createElement("div");
-          cover.className = "crate-cover";
-          const img = document.createElement("img");
-          img.alt = "";
-          img.draggable = false;
-          img.src = encodeURI(record.album.file);
-          cover.appendChild(img);
-          covers.appendChild(cover);
-        });
+      const setCrateShellScaleX = (crate, scaleX) => {
+        if (crate && crate.shell) crate.shell.scale.x = scaleX;
+      };
 
-        const glass = document.createElement("div");
-        glass.className = "crate-glass";
-        el.append(covers, glass);
-        crateLayer?.appendChild(el);
-        return el;
-      });
+      const setCrateShellTilt = (crate, rxDegrees) => {
+        if (crate && crate.shell) {
+          crate.shell.rotation.x = THREE.MathUtils.degToRad(rxDegrees);
+        }
+      };
+
+      const setCrateShellScaleY = (crate, scaleY) => {
+        if (crate && crate.shell) crate.shell.scale.y = scaleY;
+      };
+
+      const setCrateShellOffsetY = (crate, offsetY) => {
+        if (crate && crate.shell) crate.shell.position.y = offsetY;
+      };
+
+      const setCrateContactShadow = (crate, amount, side = false) => {
+        if (!crate || !crate.shadowMaterial) return;
+        const mix = clamp(amount, 0, 1);
+        crate.shadowMesh.position.y = side ? CRATE_SHADOW.sideY : CRATE_SHADOW.y;
+        crate.shadowMaterial.opacity = mix;
+        crate.shadowMesh.visible = mix > 0.004;
+      };
+
+      // Where a crate sits relative to the active sequence, in equal slots:
+      // 0 = centre (hidden; the sequence is expanded there), ±1 = side slot
+      // peeking in at the screen edge, ±2 and beyond = parked off-screen.
+      const cratePoseForOffset = (g, offset) => {
+        if (offset === 0) {
+          return {
+            x: g.centerX,
+            y: g.centerY,
+            rx: CRATE_CENTER_RX,
+            ry: 0,
+            scale: 1,
+            opacity: 0,
+          };
+        }
+        if (offset === 1) {
+          return {
+            x: g.rightX,
+            y: g.sideY,
+            rx: CRATE_SIDE_RX,
+            ry: -CRATE_SIDE_RY,
+            scale: CRATE_SIDE_SCALE,
+            opacity: 1,
+          };
+        }
+        if (offset === -1) {
+          return {
+            x: g.leftX,
+            y: g.sideY,
+            rx: CRATE_SIDE_RX,
+            ry: CRATE_SIDE_RY,
+            scale: CRATE_SIDE_SCALE,
+            opacity: 1,
+          };
+        }
+        const direction = offset < 0 ? -1 : 1;
+        const steps = Math.abs(offset) - 1;
+        return {
+          x:
+            (direction < 0 ? g.leftX : g.rightX) +
+            direction * g.slotSpacing * steps,
+          y: g.sideY,
+          rx: CRATE_SIDE_RX,
+          ry: direction < 0 ? CRATE_SIDE_RY : -CRATE_SIDE_RY,
+          scale: CRATE_OFF_SCALE,
+          opacity: 0,
+        };
+      };
 
       const applyNormalCrates = (activeSequence) => {
         const g = getCrateGeometry();
-        const left = (activeSequence + 2) % 3;
-        const right = (activeSequence + 1) % 3;
         crates.forEach((el, id) => {
-          if (id === left) {
-            setCratePose(el, {
-              x: g.leftX,
-              y: g.sideY,
-              rx: 2,
-              ry: 14,
-              scale: 0.96,
-              opacity: 1,
-            });
-          } else if (id === right) {
-            setCratePose(el, {
-              x: g.rightX,
-              y: g.sideY,
-              rx: 2,
-              ry: -14,
-              scale: 0.96,
-              opacity: 1,
-            });
-          } else {
-            setCratePose(el, {
-              x: g.centerX,
-              y: g.centerY,
-              rx: 0,
-              ry: 0,
-              scale: 1,
-              opacity: 0,
-            });
-          }
+          setCratePose(el, cratePoseForOffset(g, id - activeSequence));
+          setCrateContactShadow(el, 0);
+          // Detail view never shows the home side-crate white veils.
+          crateCoreRecords(sequences[id]).forEach((record, slotIndex) => {
+            setCrateVeilMix(record, 0, slotIndex);
+          });
         });
       };
 
@@ -1121,7 +2056,29 @@ async function init() {
       window.addEventListener(
         "resize",
         () => {
-          if (!state.boxTransition) {
+          if (state.boxTransition || state.homeTransition) return;
+          if (state.home) {
+            const g = getCrateGeometry();
+            const poses = homeCratePoses(g, state.boxActive);
+            crates.forEach((crate, id) => {
+              setCratePose(crate, poses[id]);
+              const offset = Math.abs(id - state.boxActive);
+              setCrateShellTilt(
+                crate,
+                offset <= 1 ? HOME_CRATE_SHELL_RX : 0,
+              );
+              setCrateContactShadow(
+                crate,
+                offset <= 1 ? 1 : 0,
+                id !== state.boxActive,
+              );
+              if (id === state.boxActive) {
+                setCrateShellScaleX(crate, HOME_CRATE_SHELL_SCALE_X);
+                setCrateShellScaleY(crate, HOME_CRATE_SHELL_SCALE_Y);
+                setCrateShellOffsetY(crate, HOME_CRATE_SHELL_OFFSET_Y);
+              }
+            });
+          } else {
             applyNormalCrates(state.boxActive ?? 1);
           }
         },
@@ -1135,31 +2092,36 @@ async function init() {
           -0.028 * index,
         ).applyQuaternion(pose.quaternion);
 
-      const targetFinalPose = (index, centerPose) => {
-        if (index === 0) {
+      const targetFinalPose = (index, centerPose, selectedIndex) => {
+        if (index === selectedIndex) {
           return {
             position: centerPose.position.clone(),
             quaternion: centerPose.quaternion.clone(),
-            scale: 1,
+            scale: SELECTED_SCALE,
           };
         }
-        const tilt = THREE.MathUtils.degToRad(tiltLower);
+        const distance = index - selectedIndex;
+        const tilt = THREE.MathUtils.degToRad(tiltUpper);
         return {
           position: new THREE.Vector3(
             0,
-            shelfCenterY - index * shelfPitch + NEIGHBOR_PULL,
-            -Math.min(index, 4) * 0.024,
+            shelfCenterY - distance * shelfPitch - NEIGHBOR_PULL,
+            -Math.min(Math.abs(distance), 4) * 0.024,
           ),
           quaternion: new THREE.Quaternion().setFromEuler(
             new THREE.Euler(tilt, REST_YAW, 0, "YXZ"),
           ),
-          scale: 1 - Math.min(index, 3) * 0.012,
+          scale: 1 - Math.min(Math.abs(distance), 3) * 0.012,
         };
       };
 
-      const finalizeBoxTransition = (transition) => {
+      const finalizeBoxTransition = (transition, pendingExtraRecords = null) => {
         const toSeq = transition.toSeq;
+        const pendingExtraSet = pendingExtraRecords
+          ? new Set(pendingExtraRecords)
+          : null;
         const activeList = sequences[toSeq].records;
+        const selectedIndex = activeList.length - 1;
 
         records.splice(0, records.length, ...activeList);
         clickableMeshes.splice(
@@ -1176,19 +2138,46 @@ async function init() {
         for (const record of allRecords) {
           record.glow.visible = false;
           record.glowMaterial.opacity = 0;
+          record.shadowMix = 0;
+          record.shadowMaterial.opacity = 0;
+          record.shadowMesh.visible = false;
           if (activeSet.has(record)) {
             record.group.visible = true;
           } else {
-            record.group.visible = false;
             record.storyOn = false;
             record.storyMix = 0;
             record.storyMaterial.opacity = 0;
             record.storyMesh.visible = false;
+            // Inactive sleeves that live inside a crate stay visible there;
+            // only extra sleeves waiting in the shelf group are hidden.
+            record.group.visible = record.group.parent !== shelfGroup;
           }
         }
 
         activeList.forEach((record, index) => {
-          if (index === 0) {
+          const pendingExtra = pendingExtraSet && pendingExtraSet.has(record);
+          if (pendingExtra) {
+            // This sleeve is still fading in; snap it to its final slot and
+            // let the background reveal finish after input is unlocked.
+            const item = transition.toData.find(
+              (entry) => entry.record === record,
+            );
+            if (item) {
+              record.group.position.copy(item.toPosition);
+              record.group.quaternion.copy(item.toQuaternion);
+              record.group.scale.setScalar(item.toScale);
+            }
+            record.tiltCurrent = THREE.MathUtils.degToRad(tiltUpper);
+          } else {
+            for (const material of record.materials) {
+              if (material.transparent || material.opacity !== 1) {
+                material.transparent = false;
+                material.opacity = 1;
+                material.needsUpdate = true;
+              }
+            }
+          }
+          if (index === selectedIndex) {
             record.dim = 0;
             record.storyOn = false; // setSelected() turns it back on just below
             for (const material of record.materials) {
@@ -1196,7 +2185,7 @@ async function init() {
             }
           } else {
             record.dim = 1;
-            record.tiltCurrent = THREE.MathUtils.degToRad(tiltLower);
+            record.tiltCurrent = THREE.MathUtils.degToRad(tiltUpper);
             record.storyOn = false;
             record.storyMix = 0;
             record.storyMaterial.opacity = 0;
@@ -1208,9 +2197,9 @@ async function init() {
         });
 
         state.selected = -1;
-        state.scroll = 0;
-        state.scrollTarget = 0;
-        state.focus = 0;
+        state.scroll = selectedIndex;
+        state.scrollTarget = selectedIndex;
+        state.focus = selectedIndex;
         state.scrollVelocity = 0;
         state.paging = false;
         state.pagingPhase = "idle";
@@ -1221,7 +2210,33 @@ async function init() {
         window.clearTimeout(pageEndTimer);
 
         applyNormalCrates(toSeq);
-        setSelected(0);
+        setSelected(selectedIndex);
+      };
+
+      const detachIncomingCore = (transition) => {
+        if (transition.openStarted) return;
+        transition.openStarted = true;
+        const toCrate = crates[transition.toSeq];
+        if (toCrate) toCrate.content.updateWorldMatrix(true, false);
+        shelfGroup.updateWorldMatrix(true, false);
+
+        for (const item of transition.toData) {
+          const record = item.record;
+          if (item.stackIndex < 4) {
+            // These are the same physical sleeves that were sitting inside
+            // the incoming crate; preserve their world transform as they
+            // leave the crate and spread into the sequence.
+            shelfGroup.attach(record.group);
+            resetRecordForCrate(record);
+            record.group.visible = true;
+            item.fromPosition.copy(record.group.position);
+            item.fromQuaternion.copy(record.group.quaternion);
+            item.fromScale = record.group.scale.x;
+          } else {
+            resetRecordForCrate(record);
+            record.group.visible = false;
+          }
+        }
       };
 
       const updateBoxTransition = (now, dt, time) => {
@@ -1233,77 +2248,351 @@ async function init() {
         const centerPose = transition.centerPose;
         const fromEl = crates[transition.fromSeq];
         const toEl = crates[transition.toSeq];
-        const thirdEl = crates[transition.thirdSeq];
 
         const incoming =
           transition.swipeDir > 0
-            ? { x: g.rightX, ry: -14 }
-            : { x: g.leftX, ry: 14 };
+            ? { x: g.rightX, ry: -CRATE_SIDE_RY }
+            : { x: g.leftX, ry: CRATE_SIDE_RY };
         const outgoing =
           transition.swipeDir > 0
-            ? { x: g.leftX, ry: 14 }
-            : { x: g.rightX, ry: -14 };
-        const thirdOld =
-          transition.swipeDir > 0
-            ? { x: g.leftX, ry: 14 }
-            : { x: g.rightX, ry: -14 };
-        const thirdNew =
-          transition.swipeDir > 0
-            ? { x: g.rightX, ry: -14 }
-            : { x: g.leftX, ry: 14 };
+            ? { x: g.leftX, ry: CRATE_SIDE_RY }
+            : { x: g.rightX, ry: -CRATE_SIDE_RY };
+        const rotating = transition.rotatingItem;
 
-        // 1 — collapse the active sequence into its crate
+
+        const sideLocalX = (outgoing.x - g.centerX) / g.pxPerUnit;
+        const sideLocalY = (g.centerY - g.sideY) / g.pxPerUnit;
+        const sideBase = new THREE.Vector3(sideLocalX, sideLocalY, 0)
+          .applyQuaternion(transition.centerPose.quaternion)
+          .add(transition.centerPose.position);
+        const sideStackScale = (CRATE_3D.cover * 0.96) / COVER_SIZE;
+        const outgoingQuat = new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(
+            0,
+            THREE.MathUtils.degToRad(outgoing.ry),
+            0,
+            "YXZ",
+          ),
+        );
+        // World pose of a sleeve sitting in its slot of the outgoing crate
+        // (crate scale 0.96 at the side slot). Used as the collapse target so
+        // the four arrive already in their stepped crate arrangement and do
+        // not shift again while the crate fades in.
+        const sideSlotPose = (slotIndex) => {
+          const slot = crateSlotPose(slotIndex);
+          const local = slot.position.clone();
+          local.y += CRATE_CONTENT_Y;
+          local.z += CRATE_CONTENT_Z;
+          local.multiplyScalar(0.96).applyQuaternion(outgoingQuat);
+          local.applyQuaternion(transition.centerPose.quaternion);
+          return {
+            position: sideBase.clone().add(local),
+            quaternion: transition.centerPose.quaternion
+              .clone()
+              .multiply(outgoingQuat),
+            scale: 0.96 * slot.scale,
+          };
+        };
+
+        // The neighbouring crate's four sleeves set off at the very same
+        // moment the current sequence starts collapsing, so the outgoing and
+        // incoming moves run side by side. The incoming glass shell travels
+        // along with its sleeves toward the centre and fades out on the way.
+        detachIncomingCore(transition);
+
+        const spreadElapsed = elapsed;
+        const spreadRaw = clamp(spreadElapsed / BOX_CORE_SPREAD_MS, 0, 1);
+        const spreadProgress = easeInOutCubic(spreadRaw);
+        const incomingCrateAmount =
+          1 - smoothStep(0, BOX_CRATE_FADE_OUT_MS, elapsed);
+        if (toEl) {
+          // The glass box grows together with its sleeves, from crate size
+          // at the side up to the footprint of the expanded sequence.
+          setCratePose(toEl, {
+            x: lerpNumber(incoming.x, g.centerX, spreadProgress),
+            y: lerpNumber(g.sideY, g.centerY, spreadProgress),
+            rx: lerpNumber(CRATE_SIDE_RX, CRATE_CENTER_RX, spreadProgress),
+            ry: lerpNumber(incoming.ry, 0, spreadProgress),
+            scale: lerpNumber(
+              CRATE_SIDE_SCALE,
+              CRATE_SEQUENCE_SCALE,
+              spreadProgress,
+            ),
+            opacity: incomingCrateAmount,
+          });
+        }
+        const storyProgress = smoothStep(0.55, 1, spreadRaw);
+        const dimProgress = smoothStep(0.25, 0.9, spreadRaw);
+        const extraElapsed =
+          spreadElapsed - BOX_CORE_SPREAD_MS - BOX_EXTRA_DELAY_MS;
+        const extraRaw = clamp(extraElapsed / BOX_EXTRA_FADE_MS, 0, 1);
+        const extraOpacity = smoothStep(0, 1, extraRaw);
+
+        for (const item of transition.toData) {
+          const record = item.record;
+
+          if (item.stackIndex < 4) {
+            // Only the four sleeves shown in the crate expand first.
+            record.group.visible = true;
+            record.group.position.lerpVectors(
+              item.fromPosition,
+              item.toPosition,
+              spreadProgress,
+            );
+            record.group.quaternion
+              .copy(item.fromQuaternion)
+              .slerp(item.toQuaternion, spreadProgress);
+            record.group.scale.setScalar(
+              lerpNumber(item.fromScale, item.toScale, spreadProgress),
+            );
+            // Cover tints leave together with the incoming crate's glass.
+            setCrateOverlayMix(record, incomingCrateAmount);
+
+            if (item.index === transition.selectedIndex) {
+              record.storyMix = storyProgress;
+              record.storyMaterial.opacity = storyProgress;
+              record.storyMesh.visible = storyProgress > 0.002;
+              for (const material of record.materials) {
+                material.color.setScalar(1);
+              }
+              record.dim = 0;
+            } else {
+              const shade = 1 - 0.5 * dimProgress;
+              for (const material of record.materials) {
+                material.color.setScalar(shade);
+              }
+              record.dim = dimProgress;
+              record.storyMix = 0;
+              record.storyMaterial.opacity = 0;
+              record.storyMesh.visible = false;
+            }
+            continue;
+          }
+
+          // Extra sleeves appear in their final sequence slots only after
+          // the first four have arrived.
+          if (extraElapsed <= 0) {
+            record.group.visible = false;
+            continue;
+          }
+          record.group.visible = true;
+          record.group.position.copy(item.toPosition);
+          record.group.quaternion.copy(item.toQuaternion);
+          record.group.scale.setScalar(item.toScale);
+          for (const material of record.materials) {
+            if (!material.transparent) {
+              material.transparent = true;
+              material.needsUpdate = true;
+            }
+            material.opacity = extraOpacity;
+            material.color.setScalar(0.5);
+          }
+          record.dim = 1;
+          record.tiltCurrent = THREE.MathUtils.degToRad(tiltUpper);
+          record.storyMix = 0;
+          record.storyMaterial.opacity = 0;
+          record.storyMesh.visible = false;
+        }
+
+        // 1 — the current sequence starts collapsing at once, together with
+        // the fades, while every other crate stack shifts one slot along the
+        // strip.
         if (elapsed < BOX_COLLAPSE_MS) {
           const raw = clamp(elapsed / BOX_COLLAPSE_MS, 0, 1);
           const progress = easeInOutCubic(raw);
           const storyFade =
             1 - clamp(elapsed / (BOX_COLLAPSE_MS * 0.5), 0, 1);
+          // Extracted non-bottom sleeve: while it travels with the others,
+          // its X rotation turns back to the put-back-to-sequence angle over
+          // the first half, then finishes in the crate slot pose with the
+          // rest of the stack over the second half.
+          const restT = easeInOutCubic(clamp(raw / 0.5, 0, 1));
+          const landT = easeInOutCubic(clamp((raw - 0.5) / 0.5, 0, 1));
+          // Only when the second-to-last sleeve is the extracted one:
+          // temporarily widen the spacing between the bottom sleeve and the
+          // rest of the stack while they swap depth on the way into the
+          // crate. The extracted sleeve and the sleeves above it lift a
+          // little along the screen vertical and settle back into their
+          // slots at the end; the bottom sleeve keeps its normal path.
+          const spacingSelected = Boolean(
+            rotating && rotating.stackIndex === 1,
+          );
+          const spacingLift = spacingSelected
+            ? CRATE_SPACING_LIFT *
+              Math.sin(Math.PI * clamp((raw - 0.1) / 0.9, 0, 1))
+            : 0;
+          const spacingUpAxis = scratchCrateUp
+            .set(0, 1, 0)
+            .applyQuaternion(transition.centerPose.quaternion);
 
           for (const item of transition.fromData) {
             const record = item.record;
+            if (item.stackIndex >= 4) {
+              // Sleeves beyond the crate's four also travel toward the side
+              // together with the four crate-bound sleeves, staying fully
+              // opaque for the whole trip (no fade-out); they are hidden
+              // when the collapse finishes.
+              const offset = compactOffset(
+                transition.centerPose,
+                item.stackIndex,
+              );
+              const target = sideBase.clone().add(offset);
+              record.group.visible = true;
+              record.group.position.lerpVectors(
+                item.fromPosition,
+                target,
+                progress,
+              );
+              if (item === rotating) {
+                // Extracted sleeve outside the crate's four: its X rotation
+                // returns to the sequence rest angle while it travels toward
+                // the side.
+                record.group.quaternion
+                  .copy(item.fromQuaternion)
+                  .slerp(item.restQuaternion, progress);
+              } else {
+                record.group.quaternion
+                  .copy(item.fromQuaternion)
+                  .slerp(item.toQuaternion, progress);
+              }
+              record.group.scale.setScalar(
+                lerpNumber(item.fromScale, sideStackScale, progress),
+              );
+              const opacity = item.fromStory * storyFade;
+              record.storyMix = opacity;
+              record.storyMaterial.opacity = opacity;
+              record.storyMesh.visible = opacity > 0.002;
+              // Start fading once the displacement progress reaches 20%,
+              // then fade out over 300ms with ease-out (cubic).
+              record.group.visible = true;
+              const fadeRaw = clamp(
+                (elapsed - BOX_EXTRA_FADE_START_MS) / BOX_EXTRA_FADE_OUT_MS,
+                0,
+                1,
+              );
+              const fadeOut = Math.pow(1 - fadeRaw, 3);
+              if (fadeRaw > 0) {
+                for (const material of record.materials) {
+                  if (!material.transparent) {
+                    material.transparent = true;
+                    material.needsUpdate = true;
+                  }
+                  material.opacity = fadeOut;
+                }
+                if (fadeOut <= 0.002) record.group.visible = false;
+              }
+              continue;
+            }
+            const target = sideSlotPose(item.stackIndex);
             record.group.visible = true;
+            // Cover tint fades in completely while the sleeves move into the
+            // side box (0 → 100% over the 700ms collapse), so nothing changes
+            // on the covers after the displacement has arrived.
+            setCrateOverlayMix(record, progress);
             record.group.position.lerpVectors(
               item.fromPosition,
-              item.toPosition,
+              target.position,
               progress,
             );
-            record.group.quaternion
-              .copy(item.fromQuaternion)
-              .slerp(item.toQuaternion, progress);
+            // Sleeves that finish in front of the selected sleeve's crate
+            // slot lead in camera depth: they overtake the selected sleeve
+            // quickly while it is still moving fast, instead of slowly
+            // slicing through it near the end (visible clipping).
+            if (rotating && item.stackIndex < rotating.stackIndex) {
+              const depthAxis = scratchCrateAxis
+                .set(0, 0, 1)
+                .applyQuaternion(transition.centerPose.quaternion);
+              const fromDepth = item.fromPosition.dot(depthAxis);
+              const toDepth = target.position.dot(depthAxis);
+              const zLead = clamp((progress - 0.3) / 0.45, 0, 1);
+              const depthDelta =
+                lerpNumber(fromDepth, toDepth, zLead) -
+                lerpNumber(fromDepth, toDepth, progress);
+              record.group.position.addScaledVector(depthAxis, depthDelta);
+            }
+            if (spacingLift > 0 && item.stackIndex >= rotating.stackIndex) {
+              record.group.position.addScaledVector(
+                spacingUpAxis,
+                spacingLift,
+              );
+            }
+            if (item === rotating) {
+              // While moving into the crate together with the other three,
+              // rotate in X back to the put-back-to-sequence angle, then
+              // carry on with the others into the crate slot orientation.
+              record.group.quaternion
+                .copy(item.fromQuaternion)
+                .slerp(item.restQuaternion, restT)
+                .slerp(target.quaternion, landT);
+            } else {
+              record.group.quaternion
+                .copy(item.fromQuaternion)
+                .slerp(target.quaternion, progress);
+            }
             record.group.scale.setScalar(
-              lerpNumber(item.fromScale, item.toScale, progress),
+              lerpNumber(item.fromScale, target.scale, progress),
             );
             const opacity = item.fromStory * storyFade;
             record.storyMix = opacity;
             record.storyMaterial.opacity = opacity;
             record.storyMesh.visible = opacity > 0.002;
+            const shadowOpacity = (item.fromShadow || 0) * storyFade;
+            record.shadowMix = shadowOpacity;
+            record.shadowMaterial.opacity = 0.5 * shadowOpacity;
+            record.shadowMesh.visible = shadowOpacity > 0.002;
           }
 
-          const appear = smoothStep(0.68, 1, raw);
+          // Outgoing crate shell stays hidden while its sleeves travel; it
+          // shrinks together with its sleeves from sequence footprint down
+          // to crate size at the side.
           setCratePose(fromEl, {
-            x: g.centerX,
-            y: g.centerY,
-            rx: 0,
-            ry: 0,
-            scale: 0.98,
-            opacity: appear,
+            x: lerpNumber(g.centerX, outgoing.x, progress),
+            y: lerpNumber(g.centerY, g.sideY, progress),
+            rx: lerpNumber(CRATE_CENTER_RX, CRATE_SIDE_RX, progress),
+            ry: outgoing.ry * progress,
+            scale: lerpNumber(CRATE_SEQUENCE_SCALE, CRATE_SIDE_SCALE, progress),
+            opacity: 0,
           });
-          setCratePose(toEl, {
-            x: incoming.x,
-            y: g.sideY,
-            rx: 2,
-            ry: incoming.ry,
-            scale: 0.96,
-            opacity: 1,
-          });
-          setCratePose(thirdEl, {
-            x: thirdOld.x,
-            y: g.sideY,
-            rx: 2,
-            ry: thirdOld.ry,
-            scale: 0.96,
-            opacity: 1,
-          });
+
+          // Every other crate in the strip slides exactly one equal slot
+          // along with the active one (e.g. side ↔ off-side), staying lined
+          // up with the rest of the row.
+          for (let id = 0; id < crates.length; id += 1) {
+            if (id === transition.fromSeq || id === transition.toSeq) continue;
+            const el = crates[id];
+            const oldOffset = id - transition.fromSeq;
+            const newOffset = id - transition.toSeq;
+            const fromPose = cratePoseForOffset(g, oldOffset);
+            const toPose = cratePoseForOffset(g, newOffset);
+            const visibleOnTheWay =
+              Math.abs(oldOffset) <= 1 || Math.abs(newOffset) <= 1;
+            setCratePose(el, {
+              x: lerpNumber(fromPose.x, toPose.x, progress),
+              y: lerpNumber(fromPose.y, toPose.y, progress),
+              rx: lerpNumber(fromPose.rx, toPose.rx, progress),
+              ry: lerpNumber(fromPose.ry, toPose.ry, progress),
+              scale: lerpNumber(fromPose.scale, toPose.scale, progress),
+              opacity: visibleOnTheWay ? 1 : 0,
+            });
+            // Covers in the neighbouring crates fade their tint in / out with
+            // the move too (e.g. the crate sliding in from the off-side slot
+            // fades its overlay in while it enters the side slot).
+            const fromMix = Math.abs(oldOffset) <= 1 ? 1 : 0;
+            const toMix = Math.abs(newOffset) <= 1 ? 1 : 0;
+            let mix = fromMix;
+            if (toMix > fromMix) {
+              // Crate sliding in from the off-side slot: hold the tint until
+              // it actually enters the screen edge, then fade it in while it
+              // slides the last stretch into the side slot.
+              mix = smoothStep(0.55, 1, raw);
+            } else if (fromMix > toMix) {
+              mix = 1 - smoothStep(0, 0.45, raw);
+            }
+            crateCoreRecords(sequences[id]).forEach((record, slotIndex) => {
+              setCrateOverlayMix(record, mix);
+              setCrateVeilMix(record, 0, slotIndex);
+            });
+          }
           return;
         }
 
@@ -1311,178 +2600,183 @@ async function init() {
           transition.collapsed = true;
           for (const item of transition.fromData) {
             const record = item.record;
-            record.group.visible = false;
             record.storyMix = 0;
             record.storyMaterial.opacity = 0;
             record.storyMesh.visible = false;
-          }
-        }
-
-        // 2 — shift the three crates around the carousel
-        if (elapsed < BOX_COLLAPSE_MS + BOX_CARRY_MS) {
-          const raw = clamp(
-            (elapsed - BOX_COLLAPSE_MS) / BOX_CARRY_MS,
-            0,
-            1,
-          );
-          const progress = easeInOutCubic(raw);
-
-          setCratePose(fromEl, {
-            x: lerpNumber(g.centerX, outgoing.x, progress),
-            y: lerpNumber(g.centerY, g.sideY, progress),
-            rx: 2 * progress,
-            ry: outgoing.ry * progress,
-            scale: lerpNumber(0.98, 0.96, progress),
-            opacity: 1,
-          });
-          setCratePose(toEl, {
-            x: lerpNumber(incoming.x, g.centerX, progress),
-            y: lerpNumber(g.sideY, g.centerY, progress),
-            rx: 2 * (1 - progress),
-            ry: incoming.ry * (1 - progress),
-            scale: lerpNumber(0.96, 1, progress),
-            opacity: 1,
-          });
-          if (raw < 0.5) {
-            setCratePose(thirdEl, {
-              x: thirdOld.x,
-              y: g.sideY,
-              rx: 2,
-              ry: thirdOld.ry,
-              scale: 0.96,
-              opacity: 1 - raw / 0.5,
-            });
-          } else {
-            setCratePose(thirdEl, {
-              x: thirdNew.x,
-              y: g.sideY,
-              rx: 2,
-              ry: thirdNew.ry,
-              scale: 0.96,
-              opacity: (raw - 0.5) / 0.5,
-            });
-          }
-          return;
-        }
-
-        // 3 — rotate the incoming crate to the top-down view, fade it,
-        // then let its records spread into the shelf sequence.
-        if (!transition.openStarted) {
-          transition.openStarted = true;
-          for (const item of transition.toData) {
-            const record = item.record;
-            record.group.visible = true;
-            record.storyOn = false;
-            record.storyMix = 0;
-            record.storyMaterial.opacity = 0;
-            record.storyMesh.visible = false;
-            record.dim = 0;
-            record.glowMix = 0;
-            record.glow.visible = false;
-            record.glowMaterial.opacity = 0;
-            for (const material of record.materials) {
-              material.color.setScalar(1);
+            if (item.stackIndex < 4) {
+              // Make sure all four have reached their crate slots even if a
+              // long frame skipped the collapse phase entirely.
+              const target = sideSlotPose(item.stackIndex);
+              record.group.position.copy(target.position);
+              record.group.quaternion.copy(target.quaternion);
+              record.group.scale.setScalar(target.scale);
+              record.group.visible = true;
+            } else {
+              record.group.visible = false;
             }
-            record.group.position.copy(item.fromPosition);
-            record.group.quaternion.copy(item.fromQuaternion);
-            record.group.scale.setScalar(item.fromScale);
           }
         }
 
-        const openElapsed = elapsed - BOX_COLLAPSE_MS - BOX_CARRY_MS;
-        const openRaw = clamp(openElapsed / BOX_OPEN_MS, 0, 1);
+        // 3 — the outgoing stack has arrived in its side slot. Put those
+        // same four records inside the crate, then fade the crate in around
+        // them (they are already in their stepped slots).
+        const openElapsed = elapsed - BOX_COLLAPSE_MS;
 
-        const rotateRaw = clamp(openElapsed / BOX_OPEN_ROTATE_MS, 0, 1);
-        const rotateProgress = easeInOutCubic(rotateRaw);
-        const boxRx = 68 * rotateProgress;
-        const boxScale = 1 + 0.07 * rotateProgress;
-        const fadeProgress = smoothStep(
-          BOX_OPEN_FADE_START,
-          BOX_OPEN_FADE_START + BOX_OPEN_FADE_MS,
-          openElapsed,
-        );
-
-        setCratePose(toEl, {
-          x: g.centerX,
-          y: g.centerY,
-          rx: boxRx,
-          ry: 0,
-          scale: boxScale,
-          opacity: 1 - fadeProgress,
-        });
-        setCratePose(fromEl, {
+        const sideRevealRaw = clamp(openElapsed / BOX_SIDE_REVEAL_MS, 0, 1);
+        const sideReveal = 1 - Math.pow(1 - sideRevealRaw, 3);
+        const outgoingPose = {
           x: outgoing.x,
           y: g.sideY,
-          rx: 2,
+          rx: CRATE_SIDE_RX,
           ry: outgoing.ry,
           scale: 0.96,
-          opacity: 1,
-        });
-        setCratePose(thirdEl, {
-          x: thirdNew.x,
-          y: g.sideY,
-          rx: 2,
-          ry: thirdNew.ry,
-          scale: 0.96,
-          opacity: 1,
-        });
-
-        const spreadRaw = clamp(
-          (openElapsed - BOX_OPEN_SPREAD_START) /
-            (BOX_OPEN_MS - BOX_OPEN_SPREAD_START),
-          0,
-          1,
-        );
-        const spreadProgress = easeInOutCubic(spreadRaw);
-        const storyProgress = smoothStep(0.55, 1, spreadRaw);
-        const dimProgress = smoothStep(0.25, 0.9, spreadRaw);
-
-        for (const item of transition.toData) {
-          const record = item.record;
-          record.group.position.lerpVectors(
-            item.fromPosition,
-            item.toPosition,
-            spreadProgress,
-          );
-          record.group.quaternion
-            .copy(item.fromQuaternion)
-            .slerp(item.toQuaternion, spreadProgress);
-          record.group.scale.setScalar(
-            lerpNumber(item.fromScale, item.toScale, spreadProgress),
-          );
-
-          if (item.index === 0) {
-            record.storyMix = storyProgress;
-            record.storyMaterial.opacity = storyProgress;
-            record.storyMesh.visible = storyProgress > 0.002;
+        };
+        if (!transition.sideStackAttached) {
+          transition.sideStackAttached = true;
+          setCratePose(fromEl, { ...outgoingPose, opacity: 0 });
+          fromEl.content.updateWorldMatrix(true, false);
+          for (const item of transition.fromData) {
+            if (item.stackIndex >= 4) continue;
+            const record = item.record;
+            const startShade =
+              record.materials.length > 0
+                ? record.materials[0].color.r
+                : 1;
+            fromEl.content.attach(record.group);
+            item.crateStartPosition = record.group.position.clone();
+            item.crateStartQuaternion = record.group.quaternion.clone();
+            item.crateStartScale = record.group.scale.x;
+            item.crateStartShade = startShade;
+            const slot = crateSlotPose(item.stackIndex);
+            item.crateTargetPosition = slot.position;
+            item.crateTargetQuaternion = slot.quaternion;
+            item.crateTargetScale = slot.scale;
+            resetRecordForCrate(record);
             for (const material of record.materials) {
-              material.color.setScalar(1);
+              material.color.setScalar(startShade);
             }
-            record.dim = 0;
-          } else {
-            const shade = 1 - 0.5 * dimProgress;
-            for (const material of record.materials) {
-              material.color.setScalar(shade);
-            }
-            record.dim = dimProgress;
-            record.storyMix = 0;
-            record.storyMaterial.opacity = 0;
-            record.storyMesh.visible = false;
+            record.group.visible = true;
           }
         }
+        setCratePose(fromEl, { ...outgoingPose, opacity: sideReveal });
+        if (fromEl) fromEl.group.visible = true;
+        for (const item of transition.fromData) {
+          if (item.stackIndex >= 4) continue;
+          const record = item.record;
+          record.group.visible = true;
+          record.group.position.lerpVectors(
+            item.crateStartPosition,
+            item.crateTargetPosition,
+            sideReveal,
+          );
+          record.group.quaternion
+            .copy(item.crateStartQuaternion)
+            .slerp(item.crateTargetQuaternion, sideReveal);
+          record.group.scale.setScalar(
+            lerpNumber(
+              item.crateStartScale,
+              item.crateTargetScale,
+              sideReveal,
+            ),
+          );
+          const shade = lerpNumber(item.crateStartShade, 1, sideReveal);
+          for (const material of record.materials) {
+            material.color.setScalar(shade);
+          }
+          // The cover tint already finished fading in during the collapse.
+          setCrateOverlayMix(record, 1);
+        }
+        // Park every other crate in its new slot: the two new neighbours stay
+        // visible at the side slots, the rest stay hidden off-screen.
+        for (let id = 0; id < crates.length; id += 1) {
+          if (id === transition.fromSeq || id === transition.toSeq) continue;
+          setCratePose(crates[id], cratePoseForOffset(g, id - transition.toSeq));
+          const mix = Math.abs(id - transition.toSeq) <= 1 ? 1 : 0;
+          crateCoreRecords(sequences[id]).forEach((record, slotIndex) => {
+            setCrateOverlayMix(record, mix);
+            setCrateVeilMix(record, 0, slotIndex);
+          });
+        }
 
-        if (openRaw >= 1) {
-          finalizeBoxTransition(transition);
+        // As soon as the incoming sequence has finished travelling into
+        // place, hand control back to the shelf so vertical swipes work
+        // right away. Anything still fading in (extra sleeves, the outgoing
+        // crate shell) keeps animating in the background.
+        const settleMs = Math.max(BOX_COLLAPSE_MS, BOX_CORE_SPREAD_MS);
+        if (elapsed >= settleMs) {
+          const extraElapsedAtSettle =
+            elapsed - BOX_CORE_SPREAD_MS - BOX_EXTRA_DELAY_MS;
+          const extraOpacityAtSettle = smoothStep(
+            0,
+            1,
+            clamp(extraElapsedAtSettle / BOX_EXTRA_FADE_MS, 0, 1),
+          );
+          const pendingExtras = [];
+          if (extraOpacityAtSettle < 0.999) {
+            for (const item of transition.toData) {
+              if (item.stackIndex >= 4) pendingExtras.push(item.record);
+            }
+          }
+          const crateElapsedAtSettle = elapsed - BOX_COLLAPSE_MS;
+          state.extraReveal = pendingExtras.length
+            ? {
+                records: pendingExtras,
+                elapsedMs: extraElapsedAtSettle,
+                start: now,
+                duration: BOX_EXTRA_FADE_MS,
+              }
+            : null;
+          state.crateReveal =
+            crateElapsedAtSettle < BOX_SIDE_REVEAL_MS
+              ? {
+                  crateId: transition.fromSeq,
+                  elapsedMs: crateElapsedAtSettle,
+                  start: now,
+                  duration: BOX_SIDE_REVEAL_MS,
+                }
+              : null;
+          finalizeBoxTransition(transition, pendingExtras);
         }
       };
 
       state.updateBoxTransition = updateBoxTransition;
 
+      const finishBackgroundReveals = () => {
+        if (state.extraReveal) {
+          for (const record of state.extraReveal.records) {
+            record.group.visible = true;
+            for (const material of record.materials) {
+              if (material.transparent || material.opacity !== 1) {
+                material.transparent = false;
+                material.opacity = 1;
+                material.needsUpdate = true;
+              }
+            }
+          }
+          state.extraReveal = null;
+        }
+        if (state.crateReveal) {
+          const reveal = state.crateReveal;
+          const crate = crates[reveal.crateId];
+          if (crate) {
+            for (const entry of crate.materials) {
+              entry.material.opacity = entry.baseOpacity;
+            }
+            if (crate.group.visible) {
+              const core = sequences[reveal.crateId].records.slice(-4);
+              for (const record of core) setCrateOverlayMix(record, 1);
+            }
+          }
+          state.crateReveal = null;
+        }
+      };
+
       const startBoxSwipe = (swipeDir) => {
         if (!state.ready || state.boxTransition || state.paging) return false;
+        if (state.home || state.homeTransition) return false;
         const fromSeq = state.boxActive;
-        const toSeq = (fromSeq + swipeDir + 3) % 3;
-        if (toSeq === fromSeq) return false;
+        const toSeq = fromSeq + swipeDir;
+        if (toSeq < 0 || toSeq >= sequences.length) return false;
 
         const fromSequence = sequences[fromSeq];
         const toSequence = sequences[toSeq];
@@ -1495,38 +2789,62 @@ async function init() {
           return false;
         }
 
+        if (state.extraReveal || state.crateReveal) {
+          finishBackgroundReveals();
+        }
+
+        // The description art and bottom interaction bar belong to the
+        // incoming crate: fade the old ones out, then the new ones in, while
+        // the current sequence collapses.
+        setBoxDescription(toSeq);
+        setBoxInteraction(toSeq);
+
         const now = performance.now();
         const centerPose = selectedTargetPose();
 
+        const fromCount = fromSequence.records.length;
         const fromData = fromSequence.records.map((record, index) => {
-          const offset = compactOffset(centerPose, index);
-          const stackIndex = Math.min(index, 3);
+          // Bottom-most sleeve is stack slot 0 (the visible front card).
+          const stackIndex = fromCount - 1 - index;
+          const offset = compactOffset(centerPose, stackIndex);
+          const visibleSlot = Math.min(stackIndex, 3);
           return {
             record,
             index,
+            stackIndex,
             fromPosition: record.group.position.clone(),
             fromQuaternion: record.group.quaternion.clone(),
             fromScale: record.group.scale.x,
             fromStory: record.storyMix || 0,
+            fromShadow: record.shadowMix || 0,
             toPosition: centerPose.position.clone().add(offset),
             toQuaternion: centerPose.quaternion.clone(),
             toScale:
-              index < 4
-                ? BOX_COMPACT_SCALE * (1 - 0.012 * stackIndex)
+              stackIndex < 4
+                ? BOX_COMPACT_SCALE * (1 - 0.012 * visibleSlot)
                 : 0.05,
           };
         });
 
+        const toSelectedIndex = toSequence.records.length - 1;
+        const toCount = toSequence.records.length;
         const toData = toSequence.records.map((record, index) => {
-          const offset = compactOffset(centerPose, index);
-          const stackIndex = Math.min(index, 3);
-          const finalPose = targetFinalPose(index, centerPose);
+          const stackIndex = toCount - 1 - index;
+          const offset = compactOffset(centerPose, stackIndex);
+          const finalPose = targetFinalPose(
+            index,
+            centerPose,
+            toSelectedIndex,
+          );
           return {
             record,
             index,
+            stackIndex,
             fromPosition: centerPose.position.clone().add(offset),
             fromQuaternion: centerPose.quaternion.clone(),
-            fromScale: BOX_COMPACT_SCALE * (1 - 0.012 * stackIndex),
+            fromScale:
+              BOX_COMPACT_SCALE *
+              (1 - 0.012 * Math.min(stackIndex, 3)),
             toPosition: finalPose.position,
             toQuaternion: finalPose.quaternion,
             toScale: finalPose.scale,
@@ -1537,6 +2855,34 @@ async function init() {
           record.storyOn = false;
         }
 
+        // If the extracted sleeve is not the bottom-most one, remember the
+        // put-back-to-sequence rest angle so its X rotation can return to it
+        // while it travels into the crate with the other sleeves.
+        let rotatingItem = null;
+        if (
+          state.selected >= 0 &&
+          state.selected !== fromSequence.records.length - 1
+        ) {
+          rotatingItem =
+            fromData.find((item) => item.index === state.selected) || null;
+          if (rotatingItem) {
+            rotatingItem.restQuaternion = new THREE.Quaternion().setFromEuler(
+              new THREE.Euler(
+                THREE.MathUtils.degToRad(tiltLower * 0.5),
+                REST_YAW,
+                0,
+                "YXZ",
+              ),
+            );
+          }
+        }
+
+        // Start the background palette change right when the current
+        // sequence starts collapsing / moving toward the side crate (t = 0),
+        // using the incoming sequence's bottom sleeve (the one that will be
+        // selected once the switch finishes).
+        applyTheme(toSequence.records[toSelectedIndex]);
+
         window.clearTimeout(pagePhaseTimer);
         window.clearTimeout(pageEndTimer);
         state.paging = true;
@@ -1546,16 +2892,17 @@ async function init() {
           swipeDir,
           fromSeq,
           toSeq,
-          thirdSeq: 3 - fromSeq - toSeq,
+          rotatingItem,
           fromData,
           toData,
+          selectedIndex: toSelectedIndex,
           centerPose: {
             position: centerPose.position.clone(),
             quaternion: centerPose.quaternion.clone(),
           },
           collapseEnd: now + BOX_COLLAPSE_MS,
-          carryEnd: now + BOX_COLLAPSE_MS + BOX_CARRY_MS,
-          openEnd: now + BOX_COLLAPSE_MS + BOX_CARRY_MS + BOX_OPEN_MS,
+          carryEnd: now + BOX_COLLAPSE_MS,
+          openEnd: now + BOX_COLLAPSE_MS + BOX_OPEN_MS,
           collapsed: false,
           openStarted: false,
         };
@@ -1570,6 +2917,1207 @@ async function init() {
         return true;
       };
 
+
+
+      /* ── home screen transition ─────────────────────────────── */
+
+      const homeCratePoses = (g, active) => {
+        const poses = [];
+        for (let id = 0; id < crates.length; id += 1) {
+          const offset = id - active;
+          if (offset === 0) {
+            poses.push({
+              x: g.centerX,
+              y: HOME_CRATE_Y,
+              rx: CRATE_CENTER_RX,
+              ry: 0,
+              scale: HOME_CRATE_SCALE,
+              opacity: 1,
+            });
+          } else if (Math.abs(offset) === 1) {
+            poses.push({
+              x: offset < 0 ? -HOME_SIDE_INSET : g.width + HOME_SIDE_INSET,
+              y: HOME_SIDE_Y,
+              rx: CRATE_SIDE_RX,
+              ry: offset < 0 ? CRATE_SIDE_RY : -CRATE_SIDE_RY,
+              scale: HOME_SIDE_SCALE,
+              opacity: 1,
+            });
+          } else {
+            poses.push(cratePoseForOffset(g, offset));
+          }
+        }
+        return poses;
+      };
+
+      const lerpCratePose = (from, to, t) => ({
+        x: lerpNumber(from.x, to.x, t),
+        y: lerpNumber(from.y, to.y, t),
+        rx: lerpNumber(from.rx, to.rx, t),
+        ry: lerpNumber(from.ry, to.ry, t),
+        scale: lerpNumber(from.scale, to.scale, t),
+        opacity: lerpNumber(from.opacity, to.opacity, t),
+      });
+
+      const homeSideOverlayRecords = (active) => {
+        const list = [];
+        crates.forEach((_, id) => {
+          if (id === active || Math.abs(id - active) !== 1) return;
+          crateCoreRecords(sequences[id]).forEach((record, slotIndex) => {
+            list.push({ record, slotIndex });
+          });
+        });
+        return list;
+      };
+
+      const setRecordShade = (record, dim) => {
+        const shade = 1 - dim * 0.5;
+        for (const material of record.materials) {
+          material.color.setScalar(shade);
+        }
+      };
+
+      const syncCrateStageToCamera = () => {
+        const forward = new THREE.Vector3();
+        camera.updateMatrixWorld(true);
+        camera.getWorldDirection(forward);
+        crateStage.position
+          .copy(camera.position)
+          .addScaledVector(forward, CAMERA_FOCUS_DISTANCE);
+        crateStage.quaternion.copy(camera.quaternion);
+        scene.updateMatrixWorld(true);
+      };
+
+      // World pose (in shelfGroup space) of the active crate's origin when
+      // it sits at the centre of the home screen.
+      const homeBasePose = (g) => {
+        const localY = (g.centerY - HOME_CRATE_Y) / g.pxPerUnit;
+        const position = new THREE.Vector3(0, localY, 0).applyMatrix4(
+          crateStage.matrixWorld,
+        );
+        const quaternion = crateStage.getWorldQuaternion(
+          new THREE.Quaternion(),
+        );
+        return { position, quaternion };
+      };
+
+      // Shelf view -> home screen. The active crate grows / travels to its
+      // home pose while its four crate sleeves travel into its slots, the
+      // remaining sleeves gather toward the crate and fade, the neighbour
+      // crates slide up to their home slots, and the DOM crossfades from
+      // the shelf chrome to mainWithoutBoxes.png (.is-home class).
+      const enterHome = () => {
+        if (
+          !state.ready ||
+          state.paging ||
+          state.boxTransition ||
+          state.home ||
+          state.homeTransition
+        ) {
+          return false;
+        }
+        if (app.classList.contains("is-camera-open")) return false;
+        if (state.extraReveal || state.crateReveal) {
+          finishBackgroundReveals();
+        }
+        const active = state.boxActive;
+        const sequence = sequences[active];
+        if (!sequence || !sequence.records.length) return false;
+        const all = sequence.records;
+        const core = crateCoreRecords(sequence);
+        const coreSet = new Set(core);
+        const extras = all.filter((record) => !coreSet.has(record));
+        const g = getCrateGeometry();
+        const now = performance.now();
+        setHomeCaption(active);
+
+        // Drop the selection state at once; the lifted sleeve's story and
+        // shadow fade out inside the transition.
+        window.clearTimeout(pagePhaseTimer);
+        window.clearTimeout(pageEndTimer);
+        for (const record of all) record.storyOn = false;
+        state.selected = -1;
+        state.paging = true;
+        state.pagingPhase = "idle";
+        state.pageMotion = null;
+        app.classList.remove("is-selected");
+        app.classList.add("is-home");
+        if (dustField) dustField.points.visible = false;
+
+        // Park the active crate at its normal (hidden) centre pose, then
+        // re-parent the four crate sleeves into its content group while
+        // preserving their current world transforms.
+        const fromCratePoses = crates.map((_, id) =>
+          cratePoseForOffset(g, id - active),
+        );
+        const toCratePoses = homeCratePoses(g, active);
+        crates.forEach((crate, id) => setCratePose(crate, fromCratePoses[id]));
+        syncCrateStageToCamera();
+        const activeCrate = crates[active];
+
+        const coreItems = core.map((record, slotIndex) => {
+          const slot = crateSlotPose(slotIndex);
+          const fromStory = record.storyMix || 0;
+          const fromShadow = record.shadowMix || 0;
+          const fromDim = record.dim || 0;
+          setCrateOverlayMix(record, 0);
+          activeCrate.content.attach(record.group);
+          record.group.visible = true;
+          return {
+            record,
+            index: record.index,
+            slotIndex,
+            fromStory,
+            fromShadow,
+            fromDim,
+            fromPosition: record.group.position.clone(),
+            fromQuaternion: record.group.quaternion.clone(),
+            fromScale: record.group.scale.x,
+            toPosition: slot.position.clone(),
+            toQuaternion: slot.quaternion.clone(),
+            toScale: slot.scale,
+          };
+        });
+
+        const homePose = homeBasePose(g);
+        const extraItems = extras.map((record) => {
+          const stackIndex = all.length - 1 - record.index;
+          return {
+            record,
+            index: record.index,
+            stackIndex,
+            fromStory: record.storyMix || 0,
+            fromShadow: record.shadowMix || 0,
+            fromDim: record.dim || 0,
+            fromPosition: record.group.position.clone(),
+            fromQuaternion: record.group.quaternion.clone(),
+            fromScale: record.group.scale.x,
+            toPosition: homePose.position
+              .clone()
+              .add(compactOffset(homePose, stackIndex)),
+            toQuaternion: homePose.quaternion.clone(),
+            toScale:
+              BOX_COMPACT_SCALE * (1 - 0.012 * Math.min(stackIndex, 3)),
+          };
+        });
+
+        const sideOverlayRecords = homeSideOverlayRecords(active);
+
+        state.homeTransition = {
+          phase: "enter",
+          start: now,
+          duration: reducedMotion ? 30 : HOME_ENTER_MS,
+          active,
+          allCount: all.length,
+          coreItems,
+          extraItems,
+          sideOverlayRecords,
+          fromCratePoses,
+          toCratePoses,
+        };
+        return true;
+      };
+
+      // Home screen -> shelf view, mirroring enterHome: the active crate
+      // shrinks back to the centre and hides, its four sleeves fly back to
+      // the shelf column (bottom sleeve lifted as selected), the extras fade
+      // back in, and the shelf chrome returns.
+      const exitHome = () => {
+        if (state.paging || state.boxTransition || state.homeTransition) {
+          return false;
+        }
+        if (app.classList.contains("is-page-out")) return false;
+        if (!state.home) return false;
+        if (state.homeCarousel && state.homeCarousel.anim) return false;
+        if (app.classList.contains("is-camera-open")) return false;
+        // Home keeps its own selected crate; leaving home enters the detail
+        // view of that crate (independent of whichever crate was last shown
+        // in the detail view before returning home).
+        const active = clamp(
+          state.homeActive ?? 1,
+          0,
+          sequences.length - 1,
+        );
+        const sequence = sequences[active];
+        if (!sequence || !sequence.records.length) return false;
+        const targetSelectedIndex = sequence.records.length - 1;
+        // Home has no visible palette background; switch the detail background
+        // straight to the bottom sleeve's palette on click so the right colour
+        // is already there when the detail view is revealed (no flash of the
+        // previous crate's colour followed by a tween).
+        applyTheme(sequence.records[targetSelectedIndex], true);
+        state.boxActive = active;
+        records.splice(0, records.length, ...sequence.records);
+        clickableMeshes.splice(
+          0,
+          clickableMeshes.length,
+          ...sequence.records.map((record) => record.mesh),
+        );
+        sequence.records.forEach((record, index) => {
+          record.index = index;
+        });
+        buildRail(sequence.records.length);
+        const all = sequence.records;
+        const core = crateCoreRecords(sequence);
+        const coreSet = new Set(core);
+        const extras = all.filter((record) => !coreSet.has(record));
+        const g = getCrateGeometry();
+        const now = performance.now();
+        const selectedIndex = all.length - 1;
+        const centerPose = selectedTargetPose();
+
+        // Keep `.is-home` (home art, caption, hidden shelf chrome) during the
+        // fade-out phase; it is removed when the displacement phase starts.
+        app.classList.remove("is-home-swiping");
+        state.homeCarousel = null;
+        state.home = false;
+        state.paging = true;
+        state.pagingPhase = "idle";
+        state.pageMotion = null;
+        window.clearTimeout(pagePhaseTimer);
+        window.clearTimeout(pageEndTimer);
+        // Let the frosted-glass blur overlays fade out together with the
+        // middle crate's glass fade.
+        app.classList.add("is-crate-fading");
+
+        const fromCratePoses = homeCratePoses(g, active);
+        const toCratePoses = crates.map((_, id) =>
+          cratePoseForOffset(g, id - active),
+        );
+        // Make sure the active crate is exactly at its home pose while fading.
+        setCratePose(crates[active], { ...fromCratePoses[active] });
+        syncCrateStageToCamera();
+
+        const coreTargets = core.map((record, slotIndex) => {
+          const index = record.index;
+          const target = targetFinalPose(index, centerPose, selectedIndex);
+          return {
+            record,
+            index,
+            slotIndex,
+            selected: index === selectedIndex,
+            target,
+          };
+        });
+
+        const homePose = homeBasePose(g);
+        const extraItems = extras.map((record) => {
+          const index = record.index;
+          const stackIndex = all.length - 1 - index;
+          const target = targetFinalPose(index, centerPose, selectedIndex);
+          return {
+            record,
+            index,
+            stackIndex,
+            fromPosition: homePose.position
+              .clone()
+              .add(compactOffset(homePose, stackIndex)),
+            fromQuaternion: homePose.quaternion.clone(),
+            fromScale:
+              BOX_COMPACT_SCALE * (1 - 0.012 * Math.min(stackIndex, 3)),
+            toPosition: target.position.clone(),
+            toQuaternion: target.quaternion.clone(),
+            toScale: target.scale,
+          };
+        });
+
+        const sideOverlayRecords = homeSideOverlayRecords(active);
+
+        state.homeTransition = {
+          phase: "exit",
+          start: now,
+          fadeMs: reducedMotion ? 15 : HOME_CRATE_FADE_OUT_MS,
+          fadeDone: false,
+          duration: reducedMotion ? 30 : HOME_EXIT_MS,
+          active,
+          allCount: all.length,
+          coreTargets,
+          coreItems: [],
+          extraItems,
+          sideOverlayRecords,
+          fromCratePoses,
+          toCratePoses,
+        };
+        return true;
+      };
+
+      /* ── home carousel (swipe between the three shown crates) ── */
+
+      const homeCarouselPoseAt = (g, offset) => {
+        const sign = offset < 0 ? -1 : 1;
+        const ao = Math.abs(offset);
+        const center = {
+          x: g.centerX,
+          y: HOME_CRATE_Y,
+          rx: 0,
+          ry: 0,
+          scale: HOME_CRATE_SCALE,
+          opacity: 1,
+        };
+        const side = {
+          x: sign < 0 ? -HOME_SIDE_INSET : g.width + HOME_SIDE_INSET,
+          y: HOME_SIDE_Y,
+          rx: 0,
+          ry: sign < 0 ? CRATE_SIDE_RY : -CRATE_SIDE_RY,
+          scale: HOME_SIDE_SCALE,
+          opacity: 1,
+        };
+        const parked = {
+          x: side.x + sign * HOME_SWIPE_PARK_PX,
+          y: HOME_SIDE_Y,
+          rx: 0,
+          ry: side.ry,
+          scale: HOME_SIDE_SCALE * 0.82,
+          opacity: 0,
+        };
+        if (ao <= 1) {
+          return {
+            pose: lerpCratePose(center, side, ao),
+            centerWeight: 1 - ao,
+          };
+        }
+        const t = clamp(ao - 1, 0, 1);
+        return {
+          pose: lerpCratePose(side, parked, t),
+          centerWeight: 0,
+        };
+      };
+
+      const setCrateContactShadowBlend = (crate, amount, centerWeight) => {
+        if (!crate || !crate.shadowMaterial) return;
+        const mix = clamp(amount, 0, 1);
+        crate.shadowMesh.position.y = lerpNumber(
+          CRATE_SHADOW.sideY,
+          CRATE_SHADOW.y,
+          clamp(centerWeight, 0, 1),
+        );
+        crate.shadowMaterial.opacity = mix;
+        crate.shadowMesh.visible = mix > 0.004;
+      };
+
+      // Screen-space backdrop-blur rectangles matching each home crate's
+      // glass front face (unclipped): centre pose, both side poses and the
+      // parked off-screen pose. Interpolated per crate for the carousel so the
+      // frosted blur follows the crate while it is dragged / settled.
+      const HOME_BLUR_CENTER = {
+        left: 73.5,
+        top: 322.5,
+        width: 255,
+        height: 92.5,
+        radius: 11,
+      };
+      const HOME_BLUR_SIDE_LEFT = {
+        left: -66.5,
+        top: 323.2,
+        width: 101.5,
+        height: 41.2,
+        radius: 6,
+      };
+      const HOME_BLUR_SIDE_RIGHT = {
+        left: 367,
+        top: 323.2,
+        width: 101.5,
+        height: 41.2,
+        radius: 6,
+      };
+      const lerpBlurRect = (a, b, t) => ({
+        left: lerpNumber(a.left, b.left, t),
+        top: lerpNumber(a.top, b.top, t),
+        width: lerpNumber(a.width, b.width, t),
+        height: lerpNumber(a.height, b.height, t),
+        radius: lerpNumber(a.radius, b.radius, t),
+      });
+      const homeBlurForOffset = (offset) => {
+        const sign = offset < 0 ? -1 : 1;
+        const ao = Math.abs(offset);
+        if (ao >= 2) return { rect: null, alpha: 0 };
+        const side =
+          sign < 0 ? HOME_BLUR_SIDE_LEFT : HOME_BLUR_SIDE_RIGHT;
+        if (ao <= 1) {
+          return {
+            rect: lerpBlurRect(HOME_BLUR_CENTER, side, ao),
+            alpha: 1,
+          };
+        }
+        const t = ao - 1;
+        const sideCx = side.left + side.width / 2;
+        const sideCy = side.top + side.height / 2;
+        const w = side.width * 0.82;
+        const h = side.height * 0.82;
+        const parked = {
+          left: sideCx + sign * HOME_SWIPE_PARK_PX - w / 2,
+          top: sideCy - h / 2,
+          width: w,
+          height: h,
+          radius: side.radius * 0.82,
+        };
+        return {
+          rect: lerpBlurRect(side, parked, t),
+          alpha: 1 - t,
+        };
+      };
+
+      // Continuously lay out all crates for a fractional home carousel
+      // position p (e.g. 1 = sequence 1 centred; 1.4 = dragged 40% toward 2).
+      const applyHomeCarouselPosition = (p) => {
+        const g = getCrateGeometry();
+        for (let id = 0; id < crates.length; id += 1) {
+          const crate = crates[id];
+          const offset = id - p;
+          const ao = Math.abs(offset);
+          const blurEl = crateBlurEls[id];
+          if (blurEl) {
+            const blur = homeBlurForOffset(offset);
+            if (blur.rect) {
+              blurEl.style.left = `${blur.rect.left.toFixed(2)}px`;
+              blurEl.style.top = `${blur.rect.top.toFixed(2)}px`;
+              blurEl.style.width = `${blur.rect.width.toFixed(2)}px`;
+              blurEl.style.height = `${blur.rect.height.toFixed(2)}px`;
+              blurEl.style.borderRadius = `${blur.rect.radius.toFixed(2)}px`;
+            }
+            blurEl.style.setProperty(
+              "--crate-blur-alpha",
+              blur.alpha.toFixed(3),
+            );
+          }
+          const { pose, centerWeight } = homeCarouselPoseAt(g, offset);
+          setCratePose(crate, pose);
+          setCrateShellTilt(crate, HOME_CRATE_SHELL_RX);
+          setCrateShellScaleX(
+            crate,
+            lerpNumber(1, HOME_CRATE_SHELL_SCALE_X, centerWeight),
+          );
+          setCrateShellScaleY(
+            crate,
+            lerpNumber(1, HOME_CRATE_SHELL_SCALE_Y, centerWeight),
+          );
+          setCrateShellOffsetY(
+            crate,
+            lerpNumber(0, HOME_CRATE_SHELL_OFFSET_Y, centerWeight),
+          );
+          setCrateContactShadowBlend(
+            crate,
+            ao < 2 ? 1 : 0,
+            centerWeight,
+          );
+          const core = crateCoreRecords(sequences[id]);
+          const sideWeight = Math.min(1, ao);
+          core.forEach((record, slotIndex) => {
+            setCrateOverlayMix(record, 0);
+            setCrateVeilMix(record, sideWeight, slotIndex);
+            const story = slotIndex === 0 ? centerWeight : 0;
+            record.storyMix = story;
+            record.storyMaterial.opacity = story;
+            record.storyMesh.visible = story > 0.002;
+          });
+        }
+      };
+
+      const finalizeHomeCarousel = (to) => {
+        const active = clamp(Math.round(to), 0, sequences.length - 1);
+        const hc = state.homeCarousel;
+        if (hc) {
+          hc.p = active;
+          hc.anim = null;
+        }
+        applyHomeCarouselPosition(active);
+        app.classList.remove("is-home-swiping");
+        // Home has its own selected crate (`state.homeActive`); the detail
+        // view's state is only committed when leaving home via exitHome().
+        const previous = state.homeActive;
+        state.homeActive = active;
+        sequences[active].records.forEach((record, index) => {
+          record.index = index;
+        });
+        if (active !== previous) {
+          setHomeCaption(active);
+          // Keep the detail view's description / interaction-bar art in
+          // sync with home's selected crate (they are hidden while on home).
+          setBoxDescription(active);
+          setBoxInteraction(active);
+        }
+      };
+
+      const updateHomeCarousel = (now) => {
+        const hc = state.homeCarousel;
+        if (!hc || !hc.anim) return;
+        const anim = hc.anim;
+        const raw = clamp((now - anim.start) / anim.duration, 0, 1);
+        // 300ms ease-out (cubic).
+        const eased = 1 - Math.pow(1 - raw, 3);
+        hc.p = lerpNumber(anim.from, anim.to, eased);
+        applyHomeCarouselPosition(hc.p);
+        if (raw >= 1) {
+          finalizeHomeCarousel(anim.to);
+        }
+      };
+
+      state.updateHomeCarousel = updateHomeCarousel;
+
+      const startHomeSettle = (targetSeq) => {
+        const hc = state.homeCarousel;
+        if (!hc) return;
+        const to = clamp(targetSeq, 0, sequences.length - 1);
+        const from = clamp(hc.p, 0, sequences.length - 1);
+        if (to !== state.homeActive) setHomeCaption(to);
+        if (Math.abs(to - from) < 0.0005) {
+          hc.anim = null;
+          finalizeHomeCarousel(to);
+          return;
+        }
+        hc.anim = {
+          from,
+          to,
+          start: performance.now(),
+          duration: reducedMotion ? 1 : HOME_SWIPE_SETTLE_MS,
+        };
+      };
+
+      const updateHomeTransition = (now, dt, time) => {
+        const transition = state.homeTransition;
+        if (!transition) return;
+        const elapsed = now - transition.start;
+        const raw = clamp(elapsed / transition.duration, 0, 1);
+        const progress = easeInOutCubic(raw);
+        const storyFade = 1 - clamp(elapsed / HOME_STORY_FADE_MS, 0, 1);
+
+        if (transition.phase === "enter") {
+          for (const item of transition.coreItems) {
+            const record = item.record;
+            record.group.position.lerpVectors(
+              item.fromPosition,
+              item.toPosition,
+              progress,
+            );
+            record.group.quaternion
+              .copy(item.fromQuaternion)
+              .slerp(item.toQuaternion, progress);
+            record.group.scale.setScalar(
+              lerpNumber(item.fromScale, item.toScale, progress),
+            );
+            const dim = item.fromDim * (1 - progress);
+            record.dim = dim;
+            setRecordShade(record, dim);
+            const story = item.fromStory * storyFade;
+            record.storyMix = story;
+            record.storyMaterial.opacity = story;
+            record.storyMesh.visible = story > 0.002;
+            const shadow = item.fromShadow * storyFade;
+            record.shadowMix = shadow;
+            record.shadowMaterial.opacity = 0.5 * shadow;
+            record.shadowMesh.visible = shadow > 0.002;
+          }
+
+          // Extra sleeves (beyond the crate's four) gather toward the crate
+          // and fade out, like during a crate switch.
+          const fadeStart = Math.min(
+            HOME_EXTRA_FADE_START_MS,
+            transition.duration * 0.3,
+          );
+          const fadeRaw = clamp(
+            (elapsed - fadeStart) / HOME_EXTRA_FADE_OUT_MS,
+            0,
+            1,
+          );
+          const fadeOut = Math.pow(1 - fadeRaw, 3);
+          for (const item of transition.extraItems) {
+            const record = item.record;
+            if (fadeRaw > 0 && fadeOut <= 0.002) {
+              record.group.visible = false;
+              continue;
+            }
+            record.group.visible = true;
+            record.group.position.lerpVectors(
+              item.fromPosition,
+              item.toPosition,
+              progress,
+            );
+            record.group.quaternion
+              .copy(item.fromQuaternion)
+              .slerp(item.toQuaternion, progress);
+            record.group.scale.setScalar(
+              lerpNumber(item.fromScale, item.toScale, progress),
+            );
+            const dim = item.fromDim * (1 - progress);
+            record.dim = dim;
+            setRecordShade(record, dim);
+            const story = item.fromStory * storyFade;
+            record.storyMix = story;
+            record.storyMaterial.opacity = story;
+            record.storyMesh.visible = story > 0.002;
+            const shadow = item.fromShadow * storyFade;
+            record.shadowMix = shadow;
+            record.shadowMaterial.opacity = 0.5 * shadow;
+            record.shadowMesh.visible = shadow > 0.002;
+            if (fadeRaw > 0) {
+              for (const material of record.materials) {
+                if (!material.transparent) {
+                  material.transparent = true;
+                  material.needsUpdate = true;
+                }
+                material.opacity = fadeOut;
+              }
+            }
+          }
+
+          for (const item of transition.sideOverlayRecords) {
+            setCrateOverlayMix(item.record, Math.max(0, 1 - progress));
+            setCrateVeilMix(item.record, progress, item.slotIndex);
+          }
+
+          const crateFadeIn = smoothStep(0.02, 0.42, raw);
+          for (let id = 0; id < crates.length; id += 1) {
+            const pose = lerpCratePose(
+              transition.fromCratePoses[id],
+              transition.toCratePoses[id],
+              progress,
+            );
+            if (id === transition.active) {
+              pose.opacity = crateFadeIn;
+              setCrateShellScaleX(
+                crates[id],
+                lerpNumber(1, HOME_CRATE_SHELL_SCALE_X, progress),
+              );
+              setCrateShellScaleY(
+                crates[id],
+                lerpNumber(1, HOME_CRATE_SHELL_SCALE_Y, progress),
+              );
+              setCrateShellOffsetY(
+                crates[id],
+                lerpNumber(0, HOME_CRATE_SHELL_OFFSET_Y, progress),
+              );
+            }
+            if (Math.abs(id - transition.active) <= 1) {
+              setCrateShellTilt(
+                crates[id],
+                lerpNumber(0, HOME_CRATE_SHELL_RX, progress),
+              );
+              setCrateContactShadow(
+                crates[id],
+                id === transition.active ? crateFadeIn : progress,
+                id !== transition.active,
+              );
+            }
+            setCratePose(crates[id], pose);
+          }
+          if (raw < 1) return;
+
+          // Settle exactly at the home pose.
+          for (const item of transition.coreItems) {
+            const record = item.record;
+            record.group.position.copy(item.toPosition);
+            record.group.quaternion.copy(item.toQuaternion);
+            record.group.scale.setScalar(item.toScale);
+            record.dim = 0;
+            setRecordShade(record, 0);
+            record.storyOn = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+            record.shadowMix = 0;
+            record.shadowMaterial.opacity = 0;
+            record.shadowMesh.visible = false;
+            setCrateOverlayMix(record, 0);
+          }
+          for (const item of transition.extraItems) {
+            const record = item.record;
+            record.group.visible = false;
+            record.dim = 0;
+            setRecordShade(record, 0);
+            record.storyOn = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+            record.shadowMix = 0;
+            record.shadowMaterial.opacity = 0;
+            record.shadowMesh.visible = false;
+            for (const material of record.materials) {
+              if (material.transparent || material.opacity !== 1) {
+                material.transparent = false;
+                material.opacity = 1;
+                material.needsUpdate = true;
+              }
+            }
+          }
+          for (const item of transition.sideOverlayRecords) {
+            setCrateOverlayMix(item.record, 0);
+            setCrateVeilMix(item.record, 1, item.slotIndex);
+          }
+          for (let id = 0; id < crates.length; id += 1) {
+            const pose = { ...transition.toCratePoses[id] };
+            if (id === transition.active) {
+              pose.opacity = 1;
+              setCrateShellScaleX(crates[id], HOME_CRATE_SHELL_SCALE_X);
+              setCrateShellScaleY(crates[id], HOME_CRATE_SHELL_SCALE_Y);
+              setCrateShellOffsetY(crates[id], HOME_CRATE_SHELL_OFFSET_Y);
+            }
+            setCrateShellTilt(
+              crates[id],
+              Math.abs(id - transition.active) <= 1
+                ? HOME_CRATE_SHELL_RX
+                : 0,
+            );
+            setCrateContactShadow(
+              crates[id],
+              Math.abs(id - transition.active) <= 1 ? 1 : 0,
+              id !== transition.active,
+            );
+            setCratePose(crates[id], pose);
+          }
+          app.classList.remove("is-crate-fading");
+          state.homeCarousel = { p: transition.active, anim: null };
+          state.home = true;
+          state.homeTransition = null;
+          state.paging = false;
+          state.pagingPhase = "idle";
+          state.pageMotion = null;
+          state.selected = -1;
+          state.scroll = transition.allCount - 1;
+          state.scrollTarget = transition.allCount - 1;
+          state.focus = transition.allCount - 1;
+          state.scrollVelocity = 0;
+          return;
+        }
+
+        // Exit: first fade the middle crate out in place (everything else
+        // stays still); once it is completely gone, start the displacement
+        // transition back to the shelf detail view.
+        const fadeMs = transition.fadeMs || 0;
+        if (!transition.fadeDone) {
+          const fadeRaw = fadeMs > 0 ? clamp(elapsed / fadeMs, 0, 1) : 1;
+          const fadeAmount = 1 - smoothStep(0, 1, fadeRaw);
+          const pose = { ...transition.fromCratePoses[transition.active] };
+          pose.opacity = fadeAmount;
+          setCratePose(crates[transition.active], pose);
+          // Covers live inside the crate group; keep the group visible so the
+          // four sleeves stay on screen while only the glass shell fades.
+          crates[transition.active].group.visible = true;
+          setCrateContactShadow(crates[transition.active], fadeAmount, false);
+          // The side crates' covers start swapping their home white veil for
+          // the detail double overlay right on click (finishing when the
+          // displacement lands).
+          const overlayT = clamp(
+            elapsed / (fadeMs + transition.duration),
+            0,
+            1,
+          );
+          const earlyOverlayIn = 1 - Math.pow(1 - overlayT, 2);
+          for (const item of transition.sideOverlayRecords) {
+            setCrateOverlayMix(item.record, earlyOverlayIn);
+            setCrateVeilMix(item.record, 1 - earlyOverlayIn, item.slotIndex);
+          }
+          if (elapsed < fadeMs) return;
+
+          transition.fadeDone = true;
+          app.classList.remove("is-home");
+          if (dustField) dustField.points.visible = true;
+          syncCrateStageToCamera();
+
+          // Re-parent the four sleeves back to the shelf, keeping their
+          // home-slot world poses as the start of the displacement.
+          transition.coreItems = transition.coreTargets.map((entry) => {
+            const record = entry.record;
+            setCrateOverlayMix(record, 0);
+            shelfGroup.attach(record.group);
+            record.group.visible = true;
+            return {
+              record,
+              index: entry.index,
+              selected: entry.selected,
+              fromPosition: record.group.position.clone(),
+              fromQuaternion: record.group.quaternion.clone(),
+              fromScale: record.group.scale.x,
+              toPosition: entry.target.position.clone(),
+              toQuaternion: entry.target.quaternion.clone(),
+              toScale: entry.target.scale,
+            };
+          });
+
+          // The glass shell has fully faded: park the active crate at its
+          // normal hidden centre pose and restore its shell transforms.
+          setCratePose(
+            crates[transition.active],
+            transition.toCratePoses[transition.active],
+          );
+          setCrateShellScaleX(crates[transition.active], 1);
+          setCrateShellScaleY(crates[transition.active], 1);
+          setCrateShellOffsetY(crates[transition.active], 0);
+          setCrateShellTilt(crates[transition.active], 0);
+          setCrateContactShadow(crates[transition.active], 0, false);
+        }
+
+        const exitElapsed = elapsed - fadeMs;
+        const exitRaw = clamp(exitElapsed / transition.duration, 0, 1);
+        const exitProgress = easeInOutCubic(exitRaw);
+        const dimT = smoothStep(0.25, 0.85, exitRaw);
+        // The front cover's drop shadow fades in during the second half of
+        // the displacement (exitRaw 0.5 → 1), reaching full strength exactly
+        // when the sleeve lands in the lifted detail pose.
+        const shadowIn = smoothStep(0.5, 1, exitRaw);
+        for (const item of transition.coreItems) {
+          const record = item.record;
+          record.group.position.lerpVectors(
+            item.fromPosition,
+            item.toPosition,
+            exitProgress,
+          );
+          record.group.quaternion
+            .copy(item.fromQuaternion)
+            .slerp(item.toQuaternion, exitProgress);
+          record.group.scale.setScalar(
+            lerpNumber(item.fromScale, item.toScale, exitProgress),
+          );
+          if (item.selected) {
+            record.dim = 0;
+            setRecordShade(record, 0);
+            // The story print was already on in the home crate; keep it on
+            // while the sleeve flies back to the lifted centre pose.
+            record.storyMix = 1;
+            record.storyMaterial.opacity = 1;
+            record.storyMesh.visible = true;
+            record.shadowMix = shadowIn;
+            record.shadowMaterial.opacity = 0.5 * shadowIn;
+            record.shadowMesh.visible = shadowIn > 0.002;
+          } else {
+            record.dim = dimT;
+            setRecordShade(record, dimT);
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+            record.shadowMix = 0;
+            record.shadowMaterial.opacity = 0;
+            record.shadowMesh.visible = false;
+          }
+        }
+
+        const extraIn = smoothStep(0.35, 0.9, exitRaw);
+        for (const item of transition.extraItems) {
+          const record = item.record;
+          record.group.visible = extraIn > 0.002;
+          record.group.position.lerpVectors(
+            item.fromPosition,
+            item.toPosition,
+            exitProgress,
+          );
+          record.group.quaternion
+            .copy(item.fromQuaternion)
+            .slerp(item.toQuaternion, exitProgress);
+          record.group.scale.setScalar(
+            lerpNumber(item.fromScale, item.toScale, exitProgress),
+          );
+          record.dim = extraIn;
+          setRecordShade(record, extraIn);
+          record.storyOn = false;
+          record.storyMix = 0;
+          record.storyMaterial.opacity = 0;
+          record.storyMesh.visible = false;
+          record.shadowMix = 0;
+          record.shadowMaterial.opacity = 0;
+          record.shadowMesh.visible = false;
+          for (const material of record.materials) {
+            if (!material.transparent) {
+              material.transparent = true;
+              material.needsUpdate = true;
+            }
+            material.opacity = extraIn;
+          }
+        }
+
+        // Continues the crossfade started on click during phase A.
+        const overlayT = clamp(
+          elapsed / (fadeMs + transition.duration),
+          0,
+          1,
+        );
+        const sideOverlayIn = 1 - Math.pow(1 - overlayT, 2);
+        for (const item of transition.sideOverlayRecords) {
+          setCrateOverlayMix(item.record, sideOverlayIn);
+          setCrateVeilMix(item.record, 1 - sideOverlayIn, item.slotIndex);
+        }
+
+        const crateFadeOut = 1 - smoothStep(0.35, 0.85, exitRaw);
+        for (let id = 0; id < crates.length; id += 1) {
+          const offset = id - transition.active;
+          if (offset === 0) continue; // already faded out and parked hidden
+          const pose = lerpCratePose(
+            transition.fromCratePoses[id],
+            transition.toCratePoses[id],
+            exitProgress,
+          );
+          if (Math.abs(offset) === 1) {
+            setCrateShellTilt(
+              crates[id],
+              lerpNumber(HOME_CRATE_SHELL_RX, 0, exitProgress),
+            );
+            setCrateContactShadow(crates[id], crateFadeOut, true);
+          }
+          setCratePose(crates[id], pose);
+        }
+        if (exitRaw < 1) return;
+
+        // Settle into the normal shelf view.
+        for (const item of transition.coreItems) {
+          const record = item.record;
+          record.group.position.copy(item.toPosition);
+          record.group.quaternion.copy(item.toQuaternion);
+          record.group.scale.setScalar(item.toScale);
+          record.tiltCurrent = THREE.MathUtils.degToRad(tiltUpper);
+          if (item.selected) {
+            record.storyOn = true;
+            record.storyMix = 1;
+            record.storyMaterial.opacity = 1;
+            record.storyMesh.visible = true;
+            record.shadowMix = 1;
+            record.shadowMaterial.opacity = 0.5;
+            record.shadowMesh.visible = true;
+          } else {
+            record.storyOn = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+            record.shadowMix = 0;
+            record.shadowMaterial.opacity = 0;
+            record.shadowMesh.visible = false;
+          }
+          record.dim = item.selected ? 0 : 1;
+          setRecordShade(record, record.dim);
+        }
+        for (const item of transition.extraItems) {
+          const record = item.record;
+          record.group.visible = true;
+          record.group.position.copy(item.toPosition);
+          record.group.quaternion.copy(item.toQuaternion);
+          record.group.scale.setScalar(item.toScale);
+          record.tiltCurrent = THREE.MathUtils.degToRad(tiltUpper);
+          record.storyOn = false;
+          record.storyMix = 0;
+          record.storyMaterial.opacity = 0;
+          record.storyMesh.visible = false;
+          record.shadowMix = 0;
+          record.shadowMaterial.opacity = 0;
+          record.shadowMesh.visible = false;
+          record.dim = 1;
+          setRecordShade(record, 1);
+          for (const material of record.materials) {
+            if (material.transparent || material.opacity !== 1) {
+              material.transparent = false;
+              material.opacity = 1;
+              material.needsUpdate = true;
+            }
+          }
+        }
+        for (const item of transition.sideOverlayRecords) {
+          setCrateOverlayMix(item.record, 1);
+          setCrateVeilMix(item.record, 0, item.slotIndex);
+        }
+        for (let id = 0; id < sequences.length; id += 1) {
+          crateCoreRecords(sequences[id]).forEach((record, slotIndex) => {
+            setCrateVeilMix(record, 0, slotIndex);
+          });
+        }
+        for (let id = 0; id < crates.length; id += 1) {
+          if (id === transition.active) {
+            setCrateShellScaleX(crates[id], 1);
+            setCrateShellScaleY(crates[id], 1);
+            setCrateShellOffsetY(crates[id], 0);
+          }
+          setCrateShellTilt(crates[id], 0);
+          setCrateContactShadow(crates[id], 0);
+          setCratePose(crates[id], transition.toCratePoses[id]);
+        }
+        state.home = false;
+        state.homeTransition = null;
+        state.paging = false;
+        state.pagingPhase = "idle";
+        state.pageMotion = null;
+        state.scroll = transition.allCount - 1;
+        state.scrollTarget = transition.allCount - 1;
+        state.focus = transition.allCount - 1;
+        state.scrollVelocity = 0;
+        state.selected = -1;
+        app.classList.remove("is-crate-fading");
+        if (dustField) dustField.points.visible = true;
+        setSelected(transition.allCount - 1);
+      };
+
+      state.updateHomeTransition = updateHomeTransition;
+
+      // Instantly place the scene + DOM in the home end state (no animation);
+      // used when the detail page slides away to reveal the home page.
+      const snapToHome = (homeActive) => {
+        const homeSeq = sequences[homeActive];
+        const all = homeSeq.records;
+        // If the detail view was returned from mid crate-switch (the 820ms+
+        // background fade-ins still running), finish them first so their
+        // loops cannot re-show extra sleeves / re-tint crates while on home.
+        if (state.extraReveal || state.crateReveal) {
+          finishBackgroundReveals();
+        }
+        window.clearTimeout(pagePhaseTimer);
+        window.clearTimeout(pageEndTimer);
+        state.selected = -1;
+        state.pagingPhase = "idle";
+        state.pageMotion = null;
+        app.classList.remove("is-selected");
+        app.classList.remove("is-crate-fading");
+        app.classList.add("is-home");
+        if (dustField) dustField.points.visible = false;
+
+        // Put every crate's bottom four sleeves back inside its own crate and
+        // hide all extra sleeves, so home is consistent no matter which crate
+        // was active in the detail view.
+        for (let id = 0; id < sequences.length; id += 1) {
+          const seq = sequences[id];
+          const crate = crates[id];
+          const list = seq.records;
+          list.forEach((record, index) => {
+            record.index = index;
+            record.storyOn = false;
+          });
+          const core = crateCoreRecords(seq);
+          const coreSet = new Set(core);
+          core.forEach((record, slotIndex) => {
+            const slot = crateSlotPose(slotIndex);
+            setCrateOverlayMix(record, 0);
+            crate.content.add(record.group);
+            record.group.position.copy(slot.position);
+            record.group.quaternion.copy(slot.quaternion);
+            record.group.scale.setScalar(slot.scale);
+            record.group.visible = true;
+            record.dim = 0;
+            setRecordShade(record, 0);
+            record.storyOn = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+            record.shadowMix = 0;
+            record.shadowMaterial.opacity = 0;
+            record.shadowMesh.visible = false;
+            for (const material of record.materials) {
+              if (material.transparent || material.opacity !== 1) {
+                material.transparent = false;
+                material.opacity = 1;
+                material.needsUpdate = true;
+              }
+            }
+          });
+          for (const record of list) {
+            if (coreSet.has(record)) continue;
+            record.group.visible = false;
+            record.dim = 0;
+            setRecordShade(record, 0);
+            record.storyOn = false;
+            record.storyMix = 0;
+            record.storyMaterial.opacity = 0;
+            record.storyMesh.visible = false;
+            record.shadowMix = 0;
+            record.shadowMaterial.opacity = 0;
+            record.shadowMesh.visible = false;
+            for (const material of record.materials) {
+              if (material.transparent || material.opacity !== 1) {
+                material.transparent = false;
+                material.opacity = 1;
+                material.needsUpdate = true;
+              }
+            }
+          }
+        }
+
+        // Keep the detail view's art in sync with home's own selected crate
+        // (they are hidden while home is showing).
+        setBoxDescription(homeActive);
+        setBoxInteraction(homeActive);
+        setHomeCaption(homeActive);
+        state.homeActive = homeActive;
+        state.homeCarousel = { p: homeActive, anim: null };
+        app.classList.remove("is-home-swiping");
+        applyHomeCarouselPosition(homeActive);
+        state.home = true;
+        state.homeTransition = null;
+        state.scroll = all.length - 1;
+        state.scrollTarget = all.length - 1;
+        state.focus = all.length - 1;
+        state.scrollVelocity = 0;
+      };
+
+      // Detail view -> home: snapshot the current 3D frame, snap the scene and
+      // DOM to the home end state, then slide the whole detail page (atmosphere
+      // + snapshot + crate mask + UI) to the right off screen.
+      const slideToHome = () => {
+        if (
+          !state.ready ||
+          state.paging ||
+          state.boxTransition ||
+          state.home ||
+          state.homeTransition
+        ) {
+          return false;
+        }
+        if (app.classList.contains("is-camera-open")) return false;
+        if (app.classList.contains("is-page-out")) return false;
+        const active = state.boxActive;
+        const sequence = sequences[active];
+        if (!sequence || !sequence.records.length) return false;
+
+        // 1) Capture the detail view's 3D frame before switching the scene.
+        renderer.render(scene, camera);
+        stageSnap.width = canvas.width;
+        stageSnap.height = canvas.height;
+        const snapCtx = stageSnap.getContext("2d");
+        if (snapCtx) {
+          snapCtx.clearRect(0, 0, stageSnap.width, stageSnap.height);
+          snapCtx.drawImage(canvas, 0, 0);
+        }
+
+        // 2) Instantly prepare the home page underneath and redraw the live
+        //    canvas with the home crate pose. Home always shows its own
+        //    selected crate (default crate 2), not whichever crate the detail
+        //    view was switched to.
+        const homeActive = clamp(
+          state.homeActive ?? 1,
+          0,
+          sequences.length - 1,
+        );
+        snapToHome(homeActive);
+        renderer.render(scene, camera);
+
+        // 3) Slide the detail page layers right off screen.
+        window.clearTimeout(pageSlideTimer);
+        pageSlideTimer = 0;
+        state.paging = true;
+        app.classList.add("is-page-out");
+
+        // 4) Once the slide finishes, put the layers back off-screen without
+        //    transitions and leave the home state in place.
+        pageSlideTimer = window.setTimeout(() => {
+          pageSlideTimer = 0;
+          app.classList.add("is-no-page-transition");
+          app.classList.remove("is-page-out");
+          void app.offsetWidth;
+          requestAnimationFrame(() => {
+            if (!app.classList.contains("is-page-out")) {
+              app.classList.remove("is-no-page-transition");
+            }
+          });
+          state.paging = false;
+        }, HOME_PAGE_SLIDE_MS + 30);
+        return true;
+      };
+
+      // Tapping the big centre crate on the home screen opens the detail
+      // view (shelf sequence + crates) through the same reverse transition.
+      const isHomeCrateTap = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return false;
+        const g = getCrateGeometry();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        return (
+          Math.abs(x - g.centerX) <= 134 &&
+          y >= HOME_CRATE_Y - 146 &&
+          y <= HOME_CRATE_Y + 148
+        );
+      };
 
       const pickRecord = (clientX, clientY) => {
         const rect = canvas.getBoundingClientRect();
@@ -1659,7 +4207,26 @@ async function init() {
         return nearest;
       };
 
+      // Tapping the visible sliver of a neighbouring crate switches to it,
+      // just like swiping toward that side.
+      const sideCrateDirection = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return 0;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        if (y < rect.height * 0.4 || y > rect.height * 0.68) return 0;
+        const edge = rect.width * (44 / 402);
+        if (x <= edge && state.boxActive - 1 >= 0) return -1;
+        if (x >= rect.width - edge && state.boxActive + 1 < sequences.length) {
+          return 1;
+        }
+        return 0;
+      };
+
       const onTap = (clientX, clientY) => {
+        const crateDir = sideCrateDirection(clientX, clientY);
+        if (crateDir !== 0 && startBoxSwipe(crateDir)) return;
+
         // While a sleeve is lifted, the whole room acts as its close button.
         // The one exception is the printed preview control: tapping it should
         // not put the sleeve away (the audio source is not wired up yet).
@@ -1712,6 +4279,43 @@ async function init() {
       const onPointerDown = (event) => {
         if (!state.ready || state.boxTransition) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (state.home) {
+          if (state.paging || state.homeTransition) return;
+          if (activePointer !== null) return;
+          if (!state.homeCarousel) {
+            state.homeCarousel = { p: state.boxActive, anim: null };
+          }
+          if (state.homeCarousel.anim) return;
+          activePointer = event.pointerId;
+          try {
+            canvas.setPointerCapture(event.pointerId);
+          } catch {
+            /* fine without capture */
+          }
+          const nowHome = performance.now();
+          pointerStart = {
+            x: event.clientX,
+            y: event.clientY,
+            t: nowHome,
+          };
+          pointerLast = {
+            x: event.clientX,
+            y: event.clientY,
+            t: nowHome,
+          };
+          homeGesture = {
+            startX: event.clientX,
+            startY: event.clientY,
+            lastX: event.clientX,
+            lastT: nowHome,
+            baseP: state.homeCarousel.p,
+            velocity: 0,
+            dragging: false,
+            cancelled: false,
+          };
+          return;
+        }
+        if (state.homeTransition) return;
         if (activePointer !== null) return;
 
         activePointer = event.pointerId;
@@ -1739,6 +4343,40 @@ async function init() {
 
       const onPointerMove = (event) => {
         if (event.pointerId !== activePointer) return;
+
+        if (state.home) {
+          const gs = homeGesture;
+          if (!gs || !state.homeCarousel) return;
+          const nowHome = performance.now();
+          const hdx = event.clientX - gs.startX;
+          const hdy = event.clientY - gs.startY;
+          if (!gs.dragging) {
+            if (Math.abs(hdx) > 6 && Math.abs(hdx) > Math.abs(hdy) * 1.05) {
+              gs.dragging = true;
+              gs.lastX = event.clientX;
+              gs.lastT = nowHome;
+              gs.velocity = 0;
+              app.classList.add("is-home-swiping");
+            } else {
+              if (Math.abs(hdy) > 12 && Math.abs(hdy) > Math.abs(hdx)) {
+                gs.cancelled = true;
+              }
+              return;
+            }
+          }
+          const dtHome = Math.max(nowHome - gs.lastT, 1);
+          gs.velocity = (event.clientX - gs.lastX) / dtHome;
+          gs.lastX = event.clientX;
+          gs.lastT = nowHome;
+          const nextP = clamp(
+            gs.baseP - hdx / HOME_SWIPE_DISTANCE,
+            0,
+            sequences.length - 1,
+          );
+          state.homeCarousel.p = nextP;
+          applyHomeCarouselPosition(nextP);
+          return;
+        }
 
         const now = performance.now();
         const dx = event.clientX - pointerStart.x;
@@ -1768,6 +4406,47 @@ async function init() {
 
       const onPointerUp = (event) => {
         if (event.pointerId !== activePointer) return;
+
+        if (state.home) {
+          const gs = homeGesture;
+          homeGesture = null;
+          const nowHome = performance.now();
+          if (!gs) {
+            releasePointer(event);
+            return;
+          }
+          const hdx = event.clientX - gs.startX;
+          const hdy = event.clientY - gs.startY;
+          releasePointer(event);
+          if (!gs.dragging) {
+            if (!gs.cancelled && Math.hypot(hdx, hdy) <= 10) {
+              if (isHomeCrateTap(event.clientX, event.clientY)) exitHome();
+            }
+            return;
+          }
+          const base = Math.round(gs.baseP);
+          const pNow = state.homeCarousel ? state.homeCarousel.p : base;
+          const delta = pNow - gs.baseP;
+          const releaseV =
+            nowHome - gs.lastT > 90 ? 0 : gs.velocity;
+          const flick = Math.abs(releaseV) >= HOME_SWIPE_FLICK_V;
+          let dir = 0;
+          if (Math.abs(delta) >= HOME_SWIPE_COMMIT) {
+            dir = delta > 0 ? 1 : -1;
+          } else if (flick) {
+            // Swipe left (negative velocity) brings the right crate in.
+            dir = releaseV < 0 ? 1 : -1;
+          }
+          let target = base;
+          if (dir !== 0) {
+            const candidate = base + dir;
+            if (candidate >= 0 && candidate < sequences.length) {
+              target = candidate;
+            }
+          }
+          startHomeSettle(target);
+          return;
+        }
 
         const dx = event.clientX - pointerStart.x;
         const dy = event.clientY - pointerStart.y;
@@ -1810,6 +4489,17 @@ async function init() {
 
       const onPointerCancel = (event) => {
         if (event.pointerId !== activePointer) return;
+        if (state.home) {
+          const gs = homeGesture;
+          homeGesture = null;
+          releasePointer(event);
+          if (gs && gs.dragging) {
+            startHomeSettle(Math.round(gs.baseP));
+          } else {
+            app.classList.remove("is-home-swiping");
+          }
+          return;
+        }
         const wasSelectedGesture = gestureSelected;
         const wasDragging = isDragging;
         releasePointer(event);
@@ -1820,24 +4510,97 @@ async function init() {
 
       const onWheel = (event) => {
         if (!state.ready) return;
+        if (
+          event.target instanceof Element &&
+          event.target.closest(".camera-panel")
+        ) {
+          return;
+        }
         event.preventDefault();
         if (state.boxTransition) return;
+        if (state.homeTransition) return;
+
+        const wheelScale = event.deltaMode === 1 ? 16 : 1;
+        const deltaX = event.deltaX * wheelScale;
+        const deltaY = event.deltaY * wheelScale;
+
+        // A two-finger trackpad swipe (or horizontal mouse wheel) switches
+        // crates. Accumulate small pixel deltas so one gesture moves exactly
+        // one crate.
+        if (
+          Math.abs(deltaX) > 1.5 &&
+          Math.abs(deltaX) > Math.abs(deltaY) * 1.15
+        ) {
+          // On the home screen a trackpad / horizontal-wheel swipe counts as
+          // a flick: it directly settles to the neighbouring crate (300ms
+          // ease-out) regardless of how far it accumulated.
+          if (state.home) {
+            if (state.paging) return;
+            if (homeGesture && homeGesture.dragging) return;
+            if (!state.homeCarousel) {
+              state.homeCarousel = { p: state.boxActive, anim: null };
+            }
+            if (state.homeCarousel.anim) return;
+            window.clearTimeout(wheelBoxResetTimer);
+            wheelBoxResetTimer = window.setTimeout(() => {
+              wheelBoxAccum = 0;
+            }, 220);
+            wheelBoxAccum += deltaX;
+            const nowHome = performance.now();
+            if (
+              Math.abs(wheelBoxAccum) >= 24 &&
+              nowHome - lastBoxWheelStep > 500
+            ) {
+              const direction = wheelBoxAccum > 0 ? 1 : -1;
+              wheelBoxAccum = 0;
+              lastBoxWheelStep = nowHome;
+              const base = clamp(
+                Math.round(state.homeCarousel.p),
+                0,
+                sequences.length - 1,
+              );
+              const target = clamp(
+                base + direction,
+                0,
+                sequences.length - 1,
+              );
+              if (target !== base) app.classList.add("is-home-swiping");
+              startHomeSettle(target);
+            }
+            return;
+          }
+          if (state.homeTransition) return;
+          window.clearTimeout(wheelBoxResetTimer);
+          wheelBoxResetTimer = window.setTimeout(() => {
+            wheelBoxAccum = 0;
+          }, 220);
+          wheelBoxAccum += deltaX;
+          const now = performance.now();
+          if (
+            Math.abs(wheelBoxAccum) >= 24 &&
+            now - lastBoxWheelStep > 500
+          ) {
+            const direction = wheelBoxAccum > 0 ? 1 : -1;
+            wheelBoxAccum = 0;
+            lastBoxWheelStep = now;
+            startBoxSwipe(direction);
+          }
+          return;
+        }
+        wheelBoxAccum = 0;
+        if (state.home) return;
 
         if (state.selected >= 0) {
-          const delta =
-            event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
           const now = performance.now();
-          if (Math.abs(delta) > 2 && now - lastWheelStep > 240) {
+          if (Math.abs(deltaY) > 2 && now - lastWheelStep > 240) {
             lastWheelStep = now;
-            stepSelection(delta > 0 ? 1 : -1);
+            stepSelection(deltaY > 0 ? 1 : -1);
           }
           return;
         }
 
-        const delta =
-          event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
         state.scrollTarget = clamp(
-          state.scrollTarget + delta / DRAG_PX_PER_RECORD,
+          state.scrollTarget + deltaY / DRAG_PX_PER_RECORD,
           0,
           records.length - 1,
         );
@@ -1854,6 +4617,7 @@ async function init() {
 
       const onKeyDown = (event) => {
         if (!state.ready || state.boxTransition) return;
+        if (state.home || state.homeTransition) return;
 
         const target = event.target;
         if (
@@ -1908,7 +4672,9 @@ async function init() {
       canvas.addEventListener("pointermove", onPointerMove);
       canvas.addEventListener("pointerup", onPointerUp);
       canvas.addEventListener("pointercancel", onPointerCancel);
-      canvas.addEventListener("wheel", onWheel, { passive: false });
+      // Listen on the whole app (not just the canvas) so trackpad swipes work
+      // over the status header as well; the camera panel is excluded above.
+      app.addEventListener("wheel", onWheel, { passive: false });
       canvas.addEventListener("contextmenu", (event) => event.preventDefault());
       window.addEventListener("keydown", onKeyDown);
 
@@ -1923,12 +4689,12 @@ async function init() {
       // A deliberately small hook for embedding — and for testing the scene.
       window.coverflow = {
         select: (index) => {
-          if (state.boxTransition) return;
+          if (state.boxTransition || state.home || state.homeTransition) return;
           setSelected(clamp(Math.round(index), 0, records.length - 1));
         },
         close: clearSelected,
         scrollTo: (index) => {
-          if (state.boxTransition) return;
+          if (state.boxTransition || state.home || state.homeTransition) return;
           if (state.selected >= 0) clearSelected();
           state.scrollTarget = clamp(
             Math.round(index),
@@ -1937,6 +4703,14 @@ async function init() {
           );
         },
         swipeBox: (direction) => startBoxSwipe(direction >= 0 ? 1 : -1),
+        home: () => slideToHome(),
+        leaveHome: () => exitHome(),
+        back: () => slideToHome(),
+        initialHome: () => {
+          snapToHome(
+            clamp(state.homeActive ?? 1, 0, sequences.length - 1),
+          );
+        },
         state: () => ({
           selected: state.selected,
           focus: state.focus,
@@ -1944,7 +4718,10 @@ async function init() {
           scrollTarget: state.scrollTarget,
           ready: state.ready,
           boxActive: state.boxActive,
+          homeActive: state.homeActive,
           boxSwitching: Boolean(state.boxTransition),
+          home: state.home,
+          homeTransition: Boolean(state.homeTransition),
         }),
         selectedScreen: () => {
           if (state.selected < 0) return null;
@@ -2079,6 +4856,60 @@ function makeGlowTexture() {
   return texture;
 }
 
+/* Gaussian-blurred square silhouette for the extracted sleeve's drop
+   shadow (0px / 0px offset, blur 48.2px, spread 0, #000 at 50%). The
+   rectangle indicator is separable, so the blurred coverage is the product
+   of two 1-D Gaussian edge integrals. */
+function erfApprox(x) {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const y =
+    1 -
+    ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t -
+      0.284496736) *
+      t +
+      0.254829592) *
+      t *
+      Math.exp(-ax * ax);
+  return sign * y;
+}
+
+function makeSelectionShadowTexture() {
+  const size = 512;
+  const referencePxPerUnit = STORY_REFERENCE_CARD / COVER_SIZE;
+  // Figma blur is treated like a CSS blur radius: sigma = blur / 2.
+  const sigma = (48.2 * 0.5) / referencePxPerUnit;
+  const pad = sigma * 3.4;
+  const worldSize = COVER_SIZE + pad * 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const image = ctx.createImageData(size, size);
+  const data = image.data;
+  const half = COVER_SIZE / 2;
+  const inv = 1 / (sigma * Math.SQRT2);
+  const coverage = new Float32Array(size);
+  for (let i = 0; i < size; i += 1) {
+    const x = ((i + 0.5) / size - 0.5) * worldSize;
+    coverage[i] =
+      0.5 * (erfApprox((x + half) * inv) - erfApprox((x - half) * inv));
+  }
+  for (let y = 0; y < size; y += 1) {
+    const cy = coverage[y];
+    for (let x = 0; x < size; x += 1) {
+      const index = (y * size + x) * 4;
+      data[index] = 0;
+      data[index + 1] = 0;
+      data[index + 2] = 0;
+      data[index + 3] = Math.round(255 * coverage[x] * cy);
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  return { canvas, worldSize };
+}
+
 function buildDust(scene, texture) {
   const count = 86;
   const positions = new Float32Array(count * 3);
@@ -2125,12 +4956,13 @@ async function createRecord({
   storyGeometry,
   glowGeometry,
   glowTexture,
+  shadowGeometry,
+  shadowTexture,
   maxAnisotropy,
 }) {
   const image = await loadImage(encodeURI(album.file));
   const coverCanvas = makeSquareCover(image);
   const palette = extractPalette(coverCanvas);
-  const wash = makeWash(coverCanvas);
 
   const coverTexture = makeTexture(coverCanvas, maxAnisotropy);
   const edgeTextures = ["right", "left", "top", "bottom"].map((side) =>
@@ -2143,6 +4975,7 @@ async function createRecord({
 
   const coverMaterial = new THREE.MeshPhysicalMaterial({
     map: coverTexture,
+    alphaTest: 0.5,
     roughness: 0.56,
     metalness: 0.035,
     clearcoat: 0.32,
@@ -2195,6 +5028,56 @@ async function createRecord({
   storyMesh.visible = false;
   group.add(storyMesh);
 
+  // Two translucent tint layers over the front cover, shown while the
+  // sleeve sits inside a record crate: #000 at 60% and #F2F4F7 at 40%.
+  // They fade in/out in step with the crate shell (setCrateOverlayMix).
+  const crateTintBackMaterial = new THREE.MeshBasicMaterial({
+    color: 0x000000,
+    alphaMap: getRoundedCoverAlphaTexture(),
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+  });
+  const crateTintBack = new THREE.Mesh(storyGeometry, crateTintBackMaterial);
+  crateTintBack.position.z = sleeveThickness / 2 + 0.0025;
+  crateTintBack.renderOrder = 1;
+  crateTintBack.visible = false;
+  group.add(crateTintBack);
+
+  const crateTintFrontMaterial = new THREE.MeshBasicMaterial({
+    color: 0xf2f4f7,
+    alphaMap: getRoundedCoverAlphaTexture(),
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+  });
+  const crateTintFront = new THREE.Mesh(storyGeometry, crateTintFrontMaterial);
+  crateTintFront.position.z = sleeveThickness / 2 + 0.004;
+  crateTintFront.renderOrder = 1.2;
+  crateTintFront.visible = false;
+  group.add(crateTintFront);
+
+  // Extra #F2F4F7 veil used only on the home screen's side crates; its
+  // opacity is set per slot (front → back: 20% / 30% / 40% / 60%).
+  const crateVeilMaterial = new THREE.MeshBasicMaterial({
+    color: 0xf2f4f7,
+    alphaMap: getRoundedCoverAlphaTexture(),
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+  });
+  const crateVeilMesh = new THREE.Mesh(storyGeometry, crateVeilMaterial);
+  crateVeilMesh.position.z = sleeveThickness / 2 + 0.0055;
+  crateVeilMesh.renderOrder = 1.4;
+  crateVeilMesh.visible = false;
+  group.add(crateVeilMesh);
+
   const glowMaterial = new THREE.MeshBasicMaterial({
     map: glowTexture,
     color: new THREE.Color().setStyle(palette.accentCss),
@@ -2210,6 +5093,23 @@ async function createRecord({
   glow.visible = false;
   glow.renderOrder = 3;
 
+  // Drop shadow for the extracted (selected) sleeve: #000 at 50%, offset 0/0,
+  // blur 48.2px, spread 0. It sits right behind the sleeve and fades in/out
+  // with the selection (see updateShelf / box transitions).
+  const shadowMaterial = new THREE.MeshBasicMaterial({
+    map: shadowTexture,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+  });
+  const shadowMesh = new THREE.Mesh(shadowGeometry, shadowMaterial);
+  shadowMesh.position.z = -sleeveThickness / 2 - 0.035;
+  shadowMesh.renderOrder = 0;
+  shadowMesh.visible = false;
+  group.add(shadowMesh);
+
   return {
     rawIndex,
     index: rawIndex,
@@ -2224,11 +5124,49 @@ async function createRecord({
     storyMix: 0,
     glow,
     glowMaterial,
+    shadowMesh,
+    shadowMaterial,
+    shadowMix: 0,
     palette,
-    wash,
     dim: 0,
     glowMix: 0,
+    crateOverlayMix: 0,
+    crateVeilMesh,
+    crateVeilMaterial,
+    crateTintLayers: [
+      {
+        mesh: crateTintBack,
+        material: crateTintBackMaterial,
+        baseOpacity: 0.6,
+      },
+      {
+        mesh: crateTintFront,
+        material: crateTintFrontMaterial,
+        baseOpacity: 0.4,
+      },
+    ],
   };
+}
+
+function setCrateOverlayMix(record, mix) {
+  const amount = Math.max(0, Math.min(1, mix || 0));
+  record.crateOverlayMix = amount;
+  const layers = record.crateTintLayers;
+  if (!layers) return;
+  for (const layer of layers) {
+    layer.material.opacity = layer.baseOpacity * amount;
+    layer.mesh.visible = amount > 0.002;
+  }
+}
+
+// Home side-crate veil: #F2F4F7 at 20/30/40/60% from the front cover (slot 0)
+// to the back cover (slot 3), scaled by `amount` for enter/exit fades.
+function setCrateVeilMix(record, amount, slotIndex) {
+  const mix = Math.max(0, Math.min(1, amount || 0));
+  const alpha = mix * (HOME_SIDE_VEIL[slotIndex] || 0);
+  record.crateVeilMix = mix;
+  if (record.crateVeilMaterial) record.crateVeilMaterial.opacity = alpha;
+  if (record.crateVeilMesh) record.crateVeilMesh.visible = alpha > 0.002;
 }
 
 const STORY_FONT_FAMILY =
@@ -2307,7 +5245,7 @@ function drawStoryButton(ctx, cx, cy, buttonSize, scale) {
   ctx.shadowOffsetY = 5 * scale;
   ctx.beginPath();
   ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(249, 246, 238, 0.95)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
   ctx.fill();
   ctx.restore();
 
@@ -2418,6 +5356,335 @@ function makeStoryCanvas(album) {
   return canvas;
 }
 
+/* ── three-dimensional glass crates ───────────────────────── */
+
+const CRATE_3D = {
+  width: 0.78,
+  height: 0.32,
+  depth: 0.78,
+  wall: 0.0055,
+  radius: 0.065,
+  cover: 0.72,
+};
+
+const CRATE_SIDE_SCALE = 0.96;
+// When the second-to-last sleeve is the extracted one, the extracted sleeve
+// and the sleeves above it lift by up to this much (world units) mid-flight,
+// temporarily widening the gap to the bottom sleeve while they swap depth.
+const CRATE_SPACING_LIFT = 0.7;
+// Scale at which the crate's cover matches a full sequence sleeve, so the
+// box grows / shrinks with its records while it travels.
+const CRATE_SEQUENCE_SCALE = (COVER_SIZE * 0.98) / CRATE_3D.cover;
+const CRATE_OFF_SCALE = 0.86;
+
+// Home screen (mainWithoutBoxes.png) crate poses, fitted to the reference
+// 402×874 homepage: the active crate sits big in the centre and the two
+// neighbour crates sit smaller, higher and a little further inside the edges.
+const HOME_CRATE_Y = 293;        // crate group origin y, CSS px from top
+// At this scale the front sleeve projects to 230 × 230 px on the 402 × 874
+// layout; scaling the glass shell group's x by this factor brings the
+// rendered crate body (outer glass silhouette, rounded corners included) to
+// the 255.16 px home width without changing the sleeves inside it.
+const HOME_CRATE_SCALE = 1.875;
+const HOME_CRATE_SHELL_SCALE_X = 0.9596;
+// Home crates are seen from slightly above: the glass shell is pitched about
+// X (top rim tilting away) while the sleeves stay upright, facing the camera.
+const HOME_CRATE_SHELL_RX = 7;
+// The centre crate's glass shell is also drawn a little shorter on the home
+// screen (with the same front top/bottom edges as the reference: top rim
+// ~322px, bottom ~415px) so the box wraps the lower part of the cover.
+const HOME_CRATE_SHELL_SCALE_Y = 0.845;
+const HOME_CRATE_SHELL_OFFSET_Y = 0.0561;
+const HOME_SIDE_Y = 311;
+const HOME_SIDE_SCALE = 0.74;
+const HOME_SIDE_INSET = 15;      // neighbour crate centre sits 15px outside the edge
+// Home side crates: white square veil on each of the 4 covers, front to back.
+// (Front-most cover is currently tuned to 40% to preview the look.)
+const HOME_SIDE_VEIL = [0.4, 0.3, 0.4, 0.6];
+const HOME_ENTER_MS = 900;
+const HOME_EXIT_MS = 900;
+// Home -> detail: the middle crate fades out in place first; only after it
+// has completely faded does the displacement transition start.
+const HOME_CRATE_FADE_OUT_MS = 500;
+// Detail page -> home: the whole detail page slides right off screen.
+const HOME_PAGE_SLIDE_MS = 420;
+// Home carousel: dragging one crate slot (center ↔ side) takes this many px.
+const HOME_SWIPE_DISTANCE = 240;
+// Slow drags commit when dragged at least this fraction of a slot; faster
+// flicks commit regardless of distance.
+const HOME_SWIPE_COMMIT = 0.5;
+const HOME_SWIPE_FLICK_V = 0.45;
+// Settle/bounce animation after releasing the finger (ease-out cubic).
+const HOME_SWIPE_SETTLE_MS = 600;
+// Extra off-screen travel for the crate leaving / entering the strip.
+const HOME_SWIPE_PARK_PX = 170;
+const HOME_STORY_FADE_MS = 350;
+const HOME_EXTRA_FADE_START_MS = 220;
+const HOME_EXTRA_FADE_OUT_MS = 300;
+
+let crateGeometryCache = null;
+
+// Contact shadow under the home-screen crates, using 投影.png directly
+// (355 × 53 CSS px: a soft band whose darkest edge is at the bottom of the
+// image). The plane sits behind the crate (z = -0.25 local); its bottom edge
+// is aligned with the crate's bottom edge on screen, and it is drawn at its
+// natural 355 × 53 px size for the centre crate. `y` / `sideY` are the plane
+// centre y values that put the plane's bottom on the crate bottom for the
+// centre / side home poses.
+let crateProjectionTexture = null;
+const CRATE_SHADOW = {
+  width: 1.1845,
+  height: 0.1768,
+  y: -0.2936,
+  sideY: -0.328,
+  z: -0.25,
+};
+
+// Fallback (used only if 投影.png fails to load): procedural soft band with
+// the dark edge along the bottom, matching the projection PNG layout.
+let crateContactShadowTexture = null;
+
+function getCrateContactShadowTexture() {
+  if (crateContactShadowTexture) return crateContactShadowTexture;
+  const w = 355;
+  const h = 53;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d");
+  const img = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y += 1) {
+    const v = (y + 0.5) / h; // 0 top → 1 bottom (darkest)
+    const vertical = Math.pow(v, 2.2);
+    for (let x = 0; x < w; x += 1) {
+      const u = Math.abs((x + 0.5) / w - 0.5);
+      const edge = 0.5 - 0.04 * (1 - v) - u;
+      const t = Math.max(0, Math.min(1, edge / 0.18));
+      const horizontal = t * t * (3 - 2 * t);
+      const a = 0.35 * vertical * horizontal;
+      const i = (y * w + x) * 4;
+      img.data[i] = 0;
+      img.data[i + 1] = 0;
+      img.data[i + 2] = 0;
+      img.data[i + 3] = Math.round(a * 255);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const texture = new THREE.CanvasTexture(c);
+  crateContactShadowTexture = texture;
+  return texture;
+}
+
+function roundedRectPath(path, width, depth, radius) {
+  const x = -width / 2;
+  const y = -depth / 2;
+  const r = Math.min(radius, width / 2, depth / 2);
+  path.moveTo(x + r, y);
+  path.lineTo(x + width - r, y);
+  path.quadraticCurveTo(x + width, y, x + width, y + r);
+  path.lineTo(x + width, y + depth - r);
+  path.quadraticCurveTo(x + width, y + depth, x + width - r, y + depth);
+  path.lineTo(x + r, y + depth);
+  path.quadraticCurveTo(x, y + depth, x, y + depth - r);
+  path.lineTo(x, y + r);
+  path.quadraticCurveTo(x, y, x + r, y);
+  path.closePath();
+  return path;
+}
+
+function getCrateGeometries() {
+  if (crateGeometryCache) return crateGeometryCache;
+  const { width, height, depth, wall, radius, cover } = CRATE_3D;
+
+  const outer = roundedRectPath(
+    new THREE.Shape(),
+    width,
+    depth,
+    radius,
+  );
+  const hole = roundedRectPath(
+    new THREE.Path(),
+    width - wall * 2,
+    depth - wall * 2,
+    Math.max(0.02, radius - wall),
+  );
+  outer.holes.push(hole);
+
+  const walls = new THREE.ExtrudeGeometry(outer, {
+    depth: height,
+    steps: 1,
+    bevelEnabled: true,
+    bevelThickness: 0.0009,
+    bevelSize: 0.0009,
+    bevelSegments: 1,
+    curveSegments: 10,
+  });
+  walls.rotateX(-Math.PI / 2);
+
+  const bottomShape = roundedRectPath(
+    new THREE.Shape(),
+    width - 0.012,
+    depth - 0.012,
+    radius,
+  );
+  const bottom = new THREE.ExtrudeGeometry(bottomShape, {
+    depth: 0.007,
+    steps: 1,
+    bevelEnabled: false,
+    curveSegments: 10,
+  });
+  bottom.rotateX(-Math.PI / 2);
+  bottom.translate(0, 0.006, 0);
+
+  crateGeometryCache = {
+    walls,
+    bottom,
+    cover: new THREE.PlaneGeometry(cover, cover),
+  };
+  return crateGeometryCache;
+}
+
+const CRATE_CORE_Z = [0.075, 0.03, -0.015, -0.06];
+// Front-to-back staircase: each sleeve behind the front one is ~10% narrower
+// and its top edge sits higher, so all four tops stay visible in steps.
+const CRATE_CORE_COVER = [0.72, 0.648, 0.5832, 0.52488];
+const CRATE_CORE_TOP = [0.755, 0.783, 0.811, 0.839];
+const CRATE_CONTENT_Y = -0.4;
+const CRATE_CONTENT_Z = -0.04;
+
+function crateCoreRecords(sequence) {
+  // Bottom-most sleeve first: it is both the front cover in the crate and
+  // the first record extracted when the crate opens.
+  return sequence.records.slice(-4).reverse();
+}
+
+function crateSlotPose(slotIndex) {
+  const cover = CRATE_CORE_COVER[slotIndex];
+  return {
+    position: new THREE.Vector3(
+      0,
+      CRATE_CORE_TOP[slotIndex] - cover / 2,
+      CRATE_CORE_Z[slotIndex],
+    ),
+    quaternion: new THREE.Quaternion(),
+    scale: cover / COVER_SIZE,
+  };
+}
+
+function resetRecordForCrate(record) {
+  record.storyOn = false;
+  record.shadowMix = 0;
+  if (record.shadowMaterial) record.shadowMaterial.opacity = 0;
+  if (record.shadowMesh) record.shadowMesh.visible = false;
+  record.storyMix = 0;
+  record.storyMaterial.opacity = 0;
+  record.storyMesh.visible = false;
+  setCrateVeilMix(record, 0, 0);
+  record.glowMix = 0;
+  record.glow.visible = false;
+  record.glowMaterial.opacity = 0;
+  record.dim = 0;
+  for (const material of record.materials) {
+    material.color.setScalar(1);
+    if (material.transparent || material.opacity !== 1) {
+      material.transparent = false;
+      material.opacity = 1;
+      material.needsUpdate = true;
+    }
+  }
+}
+
+function attachSequenceToCrate(sequence, crate) {
+  if (!crate) return;
+  const core = crateCoreRecords(sequence);
+  const coreSet = new Set(core);
+
+  for (const record of sequence.records) {
+    resetRecordForCrate(record);
+    if (!coreSet.has(record)) {
+      record.group.visible = false;
+      setCrateOverlayMix(record, 0);
+    }
+  }
+
+  core.forEach((record, slotIndex) => {
+    const pose = crateSlotPose(slotIndex);
+    crate.content.add(record.group);
+    record.group.position.copy(pose.position);
+    record.group.quaternion.copy(pose.quaternion);
+    record.group.scale.setScalar(pose.scale);
+    record.group.visible = true;
+    setCrateOverlayMix(record, 1);
+  });
+}
+
+function createCrateObject(sequence) {
+  const geometries = getCrateGeometries();
+  const group = new THREE.Group();
+  group.name = `crate-${sequence.id}`;
+  group.rotation.order = "YXZ";
+  group.visible = false;
+
+  const content = new THREE.Group();
+  content.position.set(0, CRATE_CONTENT_Y, CRATE_CONTENT_Z);
+  group.add(content);
+
+  const glassMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xe8f1f8,
+    transparent: true,
+    opacity: 0.38,
+    roughness: 0.28,
+    metalness: 0,
+    clearcoat: 0.72,
+    clearcoatRoughness: 0.22,
+    envMapIntensity: 0.9,
+    emissive: 0x9db2c4,
+    emissiveIntensity: 0.12,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+
+  const walls = new THREE.Mesh(geometries.walls, glassMaterial);
+  walls.renderOrder = 3;
+  const bottom = new THREE.Mesh(geometries.bottom, glassMaterial);
+  bottom.renderOrder = 3;
+  // The glass shell is its own group so the home screen can subtly narrow
+  // its x axis to hit the reference crate width without moving the sleeves.
+  const shell = new THREE.Group();
+  shell.name = `crate-${sequence.id}-shell`;
+  shell.add(walls, bottom);
+  content.add(shell);
+
+  // Contact shadow on the surface under the crate (home screen only).
+  const shadowMaterial = new THREE.MeshBasicMaterial({
+    map: crateProjectionTexture || getCrateContactShadowTexture(),
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+  });
+  const shadowMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(CRATE_SHADOW.width, CRATE_SHADOW.height),
+    shadowMaterial,
+  );
+  shadowMesh.position.set(0, CRATE_SHADOW.y, CRATE_SHADOW.z);
+  shadowMesh.renderOrder = 0.5;
+  shadowMesh.visible = false;
+  group.add(shadowMesh);
+
+  return {
+    id: sequence.id,
+    group,
+    content,
+    shell,
+    shadowMesh,
+    shadowMaterial,
+    materials: [{ material: glassMaterial, baseOpacity: 0.38 }],
+    glassMaterial,
+  };
+}
+
 function loadImage(src) {
   return new Promise((resolve, reject) => {
     const image = new Image();
@@ -2428,11 +5695,59 @@ function loadImage(src) {
   });
 }
 
+let roundedCoverAlphaTexture = null;
+
+// Shared rounded-corner alpha mask (white inside, transparent corners) for
+// the crate tint planes so they follow the rounded cover silhouette.
+function getRoundedCoverAlphaTexture() {
+  if (roundedCoverAlphaTexture) return roundedCoverAlphaTexture;
+  const size = 256;
+  const radius = COVER_CORNER_RADIUS_UV * size;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "#fff";
+  ctx.beginPath();
+  ctx.moveTo(radius, 0);
+  ctx.lineTo(size - radius, 0);
+  ctx.arcTo(size, 0, size, radius, radius);
+  ctx.lineTo(size, size - radius);
+  ctx.arcTo(size, size, size - radius, size, radius);
+  ctx.lineTo(radius, size);
+  ctx.arcTo(0, size, 0, size - radius, radius);
+  ctx.lineTo(0, radius);
+  ctx.arcTo(0, 0, radius, 0, radius);
+  ctx.closePath();
+  ctx.fill();
+  roundedCoverAlphaTexture = new THREE.CanvasTexture(c);
+  return roundedCoverAlphaTexture;
+}
+
 function makeSquareCover(image) {
   const c = document.createElement("canvas");
   c.width = TEXTURE_SIZE;
   c.height = TEXTURE_SIZE;
   const ctx = c.getContext("2d");
+  const radius = COVER_CORNER_RADIUS_UV * TEXTURE_SIZE;
+
+  // Clip to a rounded square so the transparent corners cut the cover
+  // (coverMaterial uses alphaTest). Radius = 2 px at the 230 px home cover.
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(radius, 0);
+  ctx.lineTo(TEXTURE_SIZE - radius, 0);
+  ctx.arcTo(TEXTURE_SIZE, 0, TEXTURE_SIZE, radius, radius);
+  ctx.lineTo(TEXTURE_SIZE, TEXTURE_SIZE - radius);
+  ctx.arcTo(TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE - radius, TEXTURE_SIZE, radius);
+  ctx.lineTo(radius, TEXTURE_SIZE);
+  ctx.arcTo(0, TEXTURE_SIZE, 0, TEXTURE_SIZE - radius, radius);
+  ctx.lineTo(0, radius);
+  ctx.arcTo(0, 0, radius, 0, radius);
+  ctx.closePath();
+  ctx.clip();
 
   ctx.fillStyle = "#101113";
   ctx.fillRect(0, 0, TEXTURE_SIZE, TEXTURE_SIZE);
@@ -2452,6 +5767,7 @@ function makeSquareCover(image) {
     TEXTURE_SIZE,
     TEXTURE_SIZE,
   );
+  ctx.restore();
   return c;
 }
 
@@ -2538,60 +5854,160 @@ function makeTexture(source, anisotropy) {
   return texture;
 }
 
-function makeWash(coverCanvas) {
-  const c = document.createElement("canvas");
-  c.width = 72;
-  c.height = 72;
-  const ctx = c.getContext("2d");
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(coverCanvas, 0, 0, 72, 72);
-
-  try {
-    return c.toDataURL("image/jpeg", 0.64);
-  } catch {
-    return null;
-  }
-}
-
 /* ── focus & atmosphere ─────────────────────────────────────── */
 
-let activeWash = 0;
-let currentThemeWash = null;
-let washTimer = 0;
+// The old fixed crate-mask PNG is replaced by a scrim we draw ourselves:
+// the extracted background colour fading from 100% at the top and bottom of
+// the screen to 0% through the middle (and back), so the record column melts
+// into the palette colour at both ends.
+function paintCrateMask(rgb) {
+  if (!crateMaskCanvas || !crateMaskCtx) return;
+  const referenceHeight = 874;
+  const pixelWidth = 6;
+  const pixelHeight = referenceHeight * 2;
+  if (
+    crateMaskCanvas.width !== pixelWidth ||
+    crateMaskCanvas.height !== pixelHeight
+  ) {
+    crateMaskCanvas.width = pixelWidth;
+    crateMaskCanvas.height = pixelHeight;
+  }
+  const ctx = crateMaskCtx;
+  ctx.clearRect(0, 0, pixelWidth, pixelHeight);
+  const gradient = ctx.createLinearGradient(0, 0, 0, pixelHeight);
+  // Match the 10% black veil laid over the atmosphere background.
+  const shade = rgb.map((value) => Math.round(value * 0.9));
+  const color = `${shade[0]}, ${shade[1]}, ${shade[2]}`;
+  const stops = [
+    [0, 1],
+    [152 / referenceHeight, 1],
+    [160 / referenceHeight, 0.969],
+    [200 / referenceHeight, 0.714],
+    [240 / referenceHeight, 0.459],
+    [280 / referenceHeight, 0.208],
+    [315 / referenceHeight, 0],
+    [585 / referenceHeight, 0],
+    [600 / referenceHeight, 0.043],
+    [650 / referenceHeight, 0.239],
+    [700 / referenceHeight, 0.435],
+    [750 / referenceHeight, 0.627],
+    [800 / referenceHeight, 0.824],
+    [846 / referenceHeight, 1],
+    [1, 1],
+  ];
+  for (const [offset, alpha] of stops) {
+    gradient.addColorStop(offset, `rgba(${color}, ${alpha})`);
+  }
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, pixelWidth, pixelHeight);
+}
+
+const themeEaseSoft = (() => {
+  // cubic-bezier(0.4, 0, 0.2, 1) — same curve as CSS var(--ease-soft).
+  const x1 = 0.4;
+  const y1 = 0;
+  const x2 = 0.2;
+  const y2 = 1;
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t) => ((ay * t + by) * t + cy) * t;
+  const sampleDX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x) => {
+    let t = x;
+    for (let i = 0; i < 6; i += 1) {
+      const dx = sampleX(t) - x;
+      if (Math.abs(dx) < 1e-5) break;
+      const d = sampleDX(t);
+      if (Math.abs(d) < 1e-6) break;
+      t -= dx / d;
+    }
+    return sampleY(clamp(t, 0, 1));
+  };
+})();
+
+const THEME_COLOR_TWEEN_MS = 600;
+let displayedBgRgb = null;
+let bgTween = null;
+let bgTweenRaf = 0;
+
+function setBackgroundRgb(rgb) {
+  displayedBgRgb = [rgb[0], rgb[1], rgb[2]];
+  const root = document.documentElement;
+  root.style.setProperty("--bg", cssRgb(rgb));
+  root.style.setProperty("--bg-rgb", `${rgb[0]}, ${rgb[1]}, ${rgb[2]}`);
+  paintCrateMask(rgb);
+}
+
+function stepBgTween(now) {
+  if (!bgTween) return;
+  const raw = clamp((now - bgTween.start) / bgTween.duration, 0, 1);
+  const t = themeEaseSoft(raw);
+  if (raw >= 1) {
+    const target = bgTween.to;
+    bgTween = null;
+    setBackgroundRgb(target);
+    return;
+  }
+  const from = bgTween.from;
+  const to = bgTween.to;
+  setBackgroundRgb([
+    Math.round(from[0] + (to[0] - from[0]) * t),
+    Math.round(from[1] + (to[1] - from[1]) * t),
+    Math.round(from[2] + (to[2] - from[2]) * t),
+  ]);
+  bgTweenRaf = requestAnimationFrame(stepBgTween);
+}
+
+function transitionBackgroundRgb(target) {
+  if (!displayedBgRgb) {
+    setBackgroundRgb(target);
+    return;
+  }
+  if (
+    displayedBgRgb[0] === target[0] &&
+    displayedBgRgb[1] === target[1] &&
+    displayedBgRgb[2] === target[2] &&
+    !bgTween
+  ) {
+    return;
+  }
+  cancelAnimationFrame(bgTweenRaf);
+  bgTween = {
+    from: displayedBgRgb.slice(),
+    to: [target[0], target[1], target[2]],
+    start: performance.now(),
+    duration: THEME_COLOR_TWEEN_MS,
+  };
+  bgTweenRaf = requestAnimationFrame(stepBgTween);
+}
 
 function applyTheme(record, immediate = false) {
   if (!record) return;
 
   const root = document.documentElement;
+  const backgroundRgb = record.palette.accent;
+  // Background colour, the top/bottom scrim gradients and the shade/vignette
+  // layers all glide to the new palette colour together over 0.6s; the orbs
+  // follow via CSS over 0.6s. When `immediate` is true (entering the detail
+  // view from home) the colour is applied at once so the detail background is
+  // already the selected crate's palette the moment it is revealed.
+  if (immediate) {
+    cancelAnimationFrame(bgTweenRaf);
+    bgTween = null;
+    setBackgroundRgb(backgroundRgb);
+  } else {
+    transitionBackgroundRgb(backgroundRgb);
+  }
   root.style.setProperty("--accent", record.palette.accentCss);
 
   orbEls[0].style.backgroundColor = record.palette.accentCss;
   orbEls[1].style.backgroundColor = record.palette.primaryCss;
   orbEls[2].style.backgroundColor = record.palette.secondaryCss;
-
-  window.clearTimeout(washTimer);
-
-  const paintWash = () => {
-    if (!record.wash || record.wash === currentThemeWash) return;
-
-    currentThemeWash = record.wash;
-    const incomingIndex = 1 - activeWash;
-    const incoming = washEls[incomingIndex];
-    const outgoing = washEls[activeWash];
-
-    incoming.style.backgroundImage = `url("${record.wash}")`;
-    incoming.classList.add("is-active");
-    outgoing.classList.remove("is-active");
-    activeWash = incomingIndex;
-  };
-
-  if (immediate) {
-    paintWash();
-  } else {
-    // Colours react instantly; the photographic wash waits just long enough
-    // for a fast flick through the shelf not to strobe.
-    washTimer = window.setTimeout(paintWash, 190);
-  }
 }
 
 
@@ -3165,7 +6581,7 @@ function updateShelf({ records, state, camera, dt, time, onFocusChange }) {
         camera.position.y + scratch.forward.y * CAMERA_FOCUS_DISTANCE;
       targetZ =
         camera.position.z + scratch.forward.z * CAMERA_FOCUS_DISTANCE;
-      targetScale = 1;
+      targetScale = SELECTED_SCALE;
     }
 
     // All other sleeves slide away uniformly, preserving their spacing.
@@ -3282,6 +6698,11 @@ function updateShelf({ records, state, camera, dt, time, onFocusChange }) {
     record.storyMix = damp(record.storyMix, storyTarget, 7.2, dt);
     record.storyMaterial.opacity = record.storyMix;
     record.storyMesh.visible = record.storyMix > 0.002;
+
+    const shadowTarget = selected && record.storyOn ? 1 : 0;
+    record.shadowMix = damp(record.shadowMix, shadowTarget, 7.2, dt);
+    record.shadowMaterial.opacity = 0.5 * record.shadowMix;
+    record.shadowMesh.visible = record.shadowMix > 0.002;
 
     // Selection intentionally has no halo behind the sleeve.
     if (record.glow.visible) {

@@ -9,6 +9,8 @@
   --paper-dim: rgba(244, 240, 231, 0.4);
   --line: rgba(244, 240, 231, 0.16);
   --accent: #8ba4b5;
+  --bg: #15171a;
+  --bg-rgb: 21, 23, 26;
   --sans: "Helvetica Neue", "Neue Haas Grotesk Text", Helvetica, Arial,
     "PingFang SC", "Hiragino Sans GB", sans-serif;
   --serif: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC",
@@ -91,23 +93,17 @@ h1 {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #08090b;
+  background-color: var(--bg);
 }
 
-.wash {
+/* A 10% black veil over the palette-coloured background. */
+.atmosphere::after {
+  content: "";
   position: absolute;
-  inset: -22%;
-  background-position: 50% 50%;
-  background-size: cover;
-  opacity: 0;
-  filter: blur(52px) saturate(1.42) brightness(0.78);
-  transform: scale(1.18);
-  transition: opacity 1.25s var(--ease-soft);
-  will-change: opacity;
-}
-
-.wash.is-active {
-  opacity: 0.82;
+  inset: 0;
+  z-index: 6;
+  background: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
 }
 
 .orb {
@@ -117,7 +113,7 @@ h1 {
   filter: blur(72px);
   mix-blend-mode: screen;
   transition:
-    background-color 1.35s var(--ease-soft),
+    background-color 0.6s var(--ease-soft),
     opacity 1s var(--ease-soft);
   will-change: transform, background-color;
 }
@@ -187,18 +183,18 @@ h1 {
   background:
     linear-gradient(
       180deg,
-      rgba(4, 5, 7, 0.7) 0%,
-      rgba(4, 5, 7, 0.24) 18%,
-      rgba(4, 5, 7, 0) 38%,
-      rgba(4, 5, 7, 0.08) 56%,
-      rgba(4, 5, 7, 0.6) 78%,
-      rgba(4, 5, 7, 0.94) 100%
+      rgba(var(--bg-rgb), 0.7) 0%,
+      rgba(var(--bg-rgb), 0.24) 18%,
+      rgba(var(--bg-rgb), 0) 38%,
+      rgba(var(--bg-rgb), 0.08) 56%,
+      rgba(var(--bg-rgb), 0.6) 78%,
+      rgba(var(--bg-rgb), 0.94) 100%
     ),
     radial-gradient(
       84% 62% at 50% 41%,
-      rgba(3, 4, 5, 0) 0%,
-      rgba(3, 4, 5, 0.08) 70%,
-      rgba(3, 4, 5, 0.34) 100%
+      rgba(var(--bg-rgb), 0) 0%,
+      rgba(var(--bg-rgb), 0.12) 70%,
+      rgba(var(--bg-rgb), 0.45) 100%
     );
 }
 
@@ -208,8 +204,8 @@ h1 {
   background: radial-gradient(
     112% 88% at 50% 48%,
     transparent 46%,
-    rgba(1, 2, 3, 0.4) 84%,
-    rgba(1, 2, 3, 0.72) 100%
+    rgba(var(--bg-rgb), 0.38) 84%,
+    rgba(var(--bg-rgb), 0.7) 100%
   );
 }
 
@@ -234,18 +230,18 @@ h1 {
   opacity: 0;
   transition: opacity 1.5s var(--ease-soft);
 
-  /* The crate mask is never painted as an image. Only its alpha channel is
-     used to fade the rendered record container near the top and bottom. */
-  -webkit-mask-image: url("crate-mask-3.png");
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-source-type: alpha;
-  mask-image: url("crate-mask-3.png");
-  mask-mode: alpha;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: 100% 100%;
+}
+
+/* Palette-coloured gradient scrim drawn onto #crateMask in JS: fades the
+   rendered record column into the extracted background colour at the top
+   and bottom of the screen. */
+.crate-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 #stage:active {
@@ -260,26 +256,6 @@ h1 {
 
 /* The scrim sits above the 3D canvas, so typography stays legible even
    when a bright sleeve is passing behind it. */
-.ui-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(4, 5, 7, 0.86) 0%,
-      rgba(4, 5, 7, 0.6) 7%,
-      rgba(4, 5, 7, 0.28) 13%,
-      rgba(4, 5, 7, 0) 23%,
-      rgba(4, 5, 7, 0) 69%,
-      rgba(4, 5, 7, 0.36) 76%,
-      rgba(4, 5, 7, 0.82) 86%,
-      rgba(4, 5, 7, 0.96) 95%,
-      rgba(4, 5, 7, 1) 100%
-    );
-  transition: opacity 0.8s var(--ease-soft);
-}
 
 .ui {
   position: absolute;
@@ -288,8 +264,8 @@ h1 {
   pointer-events: none;
 }
 
-/* The supplied status/navigation artwork is used as-is. It is a
-   transparent PNG, so the dark cover wash stays visible behind it. */
+/* The supplied status/navigation artwork is used as-is: a transparent PNG
+   laid over the palette-coloured background. */
 .header-overlay {
   position: absolute;
   top: 0;
@@ -314,7 +290,10 @@ h1 {
   width: 402px;
   max-width: 100%;
   height: auto;
-  pointer-events: none;
+  /* Swallow taps on the status-header artwork itself: only the top-left back
+     icon (and the camera button) are interactive; the rest must not fall
+     through to the canvas. */
+  pointer-events: auto;
   -webkit-user-drag: none;
 }
 
@@ -339,7 +318,6 @@ h1 {
 .header-hit--camera {
   left: calc(91.98% - 22px);
 }
-
 .header-hit:active {
   background: rgba(255, 255, 255, 0.1);
 }
@@ -354,9 +332,9 @@ h1 {
   top: 116px;
   left: 50%;
   z-index: 1;
-  display: block;
+  display: grid;
+  justify-items: center;
   width: 362px;
-  height: 108px;
   margin: 0;
   opacity: 0;
   pointer-events: none;
@@ -372,15 +350,39 @@ h1 {
   transform: translate(-50%, 0);
 }
 
+/* Two stacked layers of the same size. When the crate changes the visible
+   description fades fully out first (`.is-leaving`, --desc-fade-out), and
+   only then does the new one fade in (`.is-current`, --desc-fade-in); the
+   durations are set from DESCRIPTION_FADE_OUT_MS / DESCRIPTION_FADE_IN_MS
+   in app.js. Each PNG keeps its own aspect ratio (362px wide; 108px for
+   collection-description.png, 88px for the box1/3/4 art). */
+.collection-art-img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 362px;
+  height: auto;
+  opacity: 0;
+  transition: opacity var(--desc-fade-in, 600ms) var(--ease-soft);
+  -webkit-user-drag: none;
+}
+
+.collection-art-img.is-leaving {
+  transition-duration: var(--desc-fade-out, 300ms);
+}
+
+.collection-art-img.is-current {
+  opacity: 1;
+}
+
 
 .interaction-art {
   position: absolute;
   left: 50%;
   bottom: 40px;
   z-index: 2;
-  display: block;
-  width: 322px;
-  height: 64px;
+  display: grid;
+  justify-items: center;
+  align-items: end;
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, 6px);
@@ -399,6 +401,38 @@ h1 {
   opacity: 0;
   transform: translate(-50%, 6px);
   transition-delay: 0s;
+}
+
+/* Two stacked layers for the bottom bar. The center crate's original PNG
+   (644×128 → 322×64) has almost no transparent margin, while the box1/3/4
+   PNGs (764×200 → 382×100) carry 17px of bottom padding and are slightly
+   larger; the larger art is pulled down 15px so the visible controls keep
+   the same ~40px bottom inset. Same sequential fade-out → fade-in as the
+   top description (animated by setBoxInteraction in app.js). */
+.interaction-art-img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 382px;
+  height: auto;
+  opacity: 0;
+  transition: opacity var(--desc-fade-in, 600ms) var(--ease-soft);
+  -webkit-user-drag: none;
+}
+
+.interaction-art-img[data-sequence="1"] {
+  width: 322px;
+}
+
+.interaction-art-img:not([data-sequence="1"]) {
+  margin-bottom: -15px;
+}
+
+.interaction-art-img.is-leaving {
+  transition-duration: var(--desc-fade-out, 300ms);
+}
+
+.interaction-art-img.is-current {
+  opacity: 1;
 }
 
 .topbar {
@@ -553,25 +587,6 @@ h1 {
   transition-delay: 0s;
 }
 
-.app.is-selected .wash.is-active {
-  opacity: 0.88;
-}
-
-.app.is-selected .ui-shade {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(4, 5, 7, 0.9) 0%,
-      rgba(4, 5, 7, 0.67) 7%,
-      rgba(4, 5, 7, 0.3) 13%,
-      rgba(4, 5, 7, 0) 22%,
-      rgba(4, 5, 7, 0) 70%,
-      rgba(4, 5, 7, 0.42) 76%,
-      rgba(4, 5, 7, 0.86) 86%,
-      rgba(4, 5, 7, 0.97) 95%,
-      rgba(4, 5, 7, 1) 100%
-    );
-}
 
 /* No circular halo behind the selected sleeve — keep the colour field
    photographic and edge-to-edge instead of a spotlight disc. */
@@ -619,162 +634,6 @@ h1 {
   opacity: 0;
   transform: translate(8px, -50%);
   transition-delay: 0s;
-}
-
-/* ── neighbouring record crates ───────────────── */
-
-.crate-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.8s var(--ease-soft) 0.2s;
-}
-
-.app.is-ready .crate-layer {
-  opacity: 1;
-}
-
-.crate-box {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 176px;
-  height: 200px;
-  opacity: 0;
-  pointer-events: none;
-  transform-origin: 50% 50%;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-.crate-box::before {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  z-index: 0;
-  border-radius: 27px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.36),
-    rgba(210, 224, 236, 0.14)
-  );
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
-  filter: blur(2px);
-}
-
-.crate-covers {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.crate-cover {
-  position: absolute;
-  left: 16px;
-  top: 40px;
-  width: 144px;
-  height: 144px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #2a3542;
-  box-shadow:
-    0 8px 18px rgba(0, 0, 0, 0.35),
-    0 0 0 1px rgba(255, 255, 255, 0.16);
-  transform-origin: 50% 50%;
-}
-
-.crate-cover img {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Two square overlays on every cover inside a crate:
-   #000 at 60%, then #F2F4F7 at 40%. */
-.crate-cover::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: #000000;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.crate-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: #f2f4f7;
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.crate-cover:nth-child(1) {
-  z-index: 1;
-  filter: brightness(0.9);
-  transform: translateY(-24px) scale(0.86);
-}
-
-.crate-cover:nth-child(2) {
-  z-index: 2;
-  filter: brightness(0.94);
-  transform: translateY(-16px) scale(0.905);
-}
-
-.crate-cover:nth-child(3) {
-  z-index: 3;
-  filter: brightness(0.97);
-  transform: translateY(-8px) scale(0.95);
-}
-
-.crate-cover:nth-child(4) {
-  z-index: 4;
-  transform: translateY(0) scale(1);
-}
-
-.crate-glass {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  border-radius: 22px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.4) 0%,
-    rgba(224, 235, 245, 0.14) 38%,
-    rgba(255, 255, 255, 0.24) 100%
-  );
-  box-shadow:
-    0 14px 38px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    inset 0 -12px 24px rgba(255, 255, 255, 0.14),
-    inset 0 0 22px rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-  /* Frost is built from layered translucent gradients so the moving crates
-     stay cheap to composite over the WebGL canvas. */
-}
-
-.crate-glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.22),
-    transparent 35%,
-    rgba(255, 255, 255, 0.05) 70%,
-    rgba(255, 255, 255, 0.16)
-  );
-  opacity: 0.7;
 }
 
 /* ── bottom editorial panel ───────────────────── */
@@ -1775,13 +1634,295 @@ h1 {
     animation: none !important;
   }
 
-  .wash,
   #stage,
   .topbar,
   .side-note,
   .rail,
   .now,
-  .loader {
+  .loader,
+  .collection-art,
+  .collection-art-img,
+  .interaction-art,
+  .interaction-art-img,
+  .home-art,
+  .home-caption,
+  .home-caption-dashes span,
+  .crate-blur,
+  .crate-mask {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Keep the frame clean: the helper note, the NOW BROWSING editorial block
+   (label, SIDE A · 12″, title, artist) and the right-hand tick rail stay
+   hidden in every state. Their DOM nodes are kept because the interaction
+   code still updates them. */
+.rail,
+.now {
+  display: none !important;
+}
+
+/* ── home screen ────────────────────────────────────────────── */
+
+/* mainWithoutBoxes.png: the homepage artwork with the crates removed. It
+   sits between the atmosphere and the 3D stage so the real 3D crate and the
+   side crates render on top of it when the room returns home. */
+.home-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s var(--ease-soft);
+  -webkit-user-drag: none;
+}
+
+.crate-mask {
+  transition: opacity 0.45s var(--ease-soft);
+}
+
+.app.is-home .home-art {
+  opacity: 1;
+}
+
+.app.is-home .crate-mask {
+  opacity: 0;
+}
+
+/* Shelf chrome leaves while the room is home. */
+.app.is-home .header-overlay,
+.app.is-home .collection-art,
+.app.is-home .interaction-art {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-soft);
+}
+
+.app.is-home .header-hit {
+  pointer-events: none;
+}
+
+.app.is-home #stage {
+  cursor: default;
+}
+
+/* ── home caption (below the home crate) ────────────────────── */
+
+.home-caption {
+  position: absolute;
+  top: 436px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s var(--ease-soft);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+}
+
+.app.is-home .home-caption {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.5s var(--ease-soft) 0.1s,
+    transform 0.6s var(--ease-out) 0.1s;
+}
+
+.home-caption-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: #e65245;
+  letter-spacing: 0.01em;
+}
+
+.home-caption-title {
+  margin: 5px 0 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: 0.01em;
+}
+
+.home-caption-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 16px;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #808080;
+}
+
+.home-caption-avatar {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #d9dce0;
+  -webkit-user-drag: none;
+}
+
+.home-caption-dashes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 2px;
+  margin-top: 20px;
+}
+
+.home-caption-dashes span {
+  display: block;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: #9ea0a5;
+  transition:
+    width 0.3s var(--ease-soft),
+    background-color 0.3s var(--ease-soft);
+}
+
+.home-caption-dashes span.is-active {
+  width: 32px;
+  background: #3d4147;
+}
+
+/* ── detail page sliding out to home ────────────────────────── */
+
+/* A snapshot of the detail 3D canvas that slides out together with the
+   atmosphere / crate mask / UI layers when the back icon returns home. */
+.stage-snap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.app.is-page-out .atmosphere,
+.app.is-page-out .stage-snap,
+.app.is-page-out .crate-mask,
+.app.is-page-out .ui {
+  transform: translateX(100%);
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app.is-page-out .atmosphere {
+  z-index: 4;
+  opacity: 1;
+  visibility: visible;
+}
+
+.app.is-page-out .stage-snap {
+  z-index: 5;
+  opacity: 1;
+  visibility: visible;
+}
+
+.app.is-page-out .crate-mask {
+  z-index: 6;
+  opacity: 1;
+}
+
+.app.is-page-out .ui {
+  z-index: 7;
+}
+
+/* Keep the sliding detail chrome opaque and show the home page beneath it
+   at full opacity right away (the page movement itself is the transition). */
+.app.is-page-out .header-overlay,
+.app.is-page-out .collection-art,
+.app.is-page-out .interaction-art {
+  opacity: 1;
+  transition: none;
+}
+
+.app.is-page-out .home-art {
+  opacity: 1;
+  transition: none;
+}
+
+.app.is-page-out .home-caption {
+  opacity: 1;
+  transform: translateY(0);
+  transition: none;
+}
+
+.app.is-home:not(.is-page-out) .atmosphere {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.app.is-no-page-transition .atmosphere,
+.app.is-no-page-transition .ui,
+.app.is-no-page-transition .ui *,
+.app.is-no-page-transition .crate-mask,
+.app.is-no-page-transition .home-art,
+.app.is-no-page-transition .home-caption,
+.app.is-no-page-transition .stage-snap {
+  transition: none !important;
+}
+
+/* ── frosted front glass on the home crates ─────────────────── */
+
+/* Backdrop blur (1px) over the glass front face of each home crate. There is
+   one overlay per crate; JS (applyHomeCarouselPosition) moves / scales it with
+   the crate's home pose, so the blur always follows the crate while the home
+   carousel is dragged or settling. Sits above the 3D canvas and below the
+   shelf UI / home caption. */
+.crate-blur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 6px;
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  background: rgba(255, 255, 255, 0.02);
+  will-change: left, top, width, height, border-radius, opacity;
+}
+
+/* On the home screen each crate's overlay is always visible at its own
+   per-crate alpha (--crate-blur-alpha, driven by JS every frame). */
+.app.is-home:not(.is-crate-fading) .crate-blur {
+  opacity: var(--crate-blur-alpha, 0);
+  transition: none;
+}
+
+/* Clicking the home crate fades the blur out together with the glass. */
+.app.is-home.is-crate-fading .crate-blur {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-soft);
+}
+
+/* Clicking the home crate starts fading the caption below it right away,
+   together with the middle crate's 500ms fade-out. */
+.app.is-home.is-crate-fading .home-caption {
+  opacity: 0;
+  transform: translateY(0);
+  transition: opacity 0.3s var(--ease-soft);
 }
